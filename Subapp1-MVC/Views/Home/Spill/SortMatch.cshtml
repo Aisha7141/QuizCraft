@@ -1,0 +1,251 @@
+@model List<WebApp.Models.SortMatch>
+
+@{
+    ViewData["Title"] = "Sort & Match";
+}
+
+<div class="sm-page">
+    <header class="sm-header">
+        <div>
+            <h1 class="sm-title">Sort &amp; <span>Match</span></h1>
+            <p class="sm-subtitle">
+                Match the terms with the right definition.
+            </p>
+        </div>
+
+        <div class="sm-progress">
+            <div class="sm-progress-top">
+                <span class="sm-progress-star">★</span>
+                <strong>
+                    <span id="sm-matched-count">0</span>
+                    of @Model.Count
+                </strong>
+            </div>
+
+            <div class="sm-progress-track">
+                <div id="sm-progress-fill" class="sm-progress-fill"></div>
+            </div>
+        </div>
+    </header>
+
+    <section class="sm-board">
+        <div class="sm-panel">
+            <div class="sm-panel-heading">
+                <span class="sm-heading-icon">⌘</span>
+                <h2>Terms</h2>
+            </div>
+
+            <div class="sm-tiles">
+                @foreach (var item in Model)
+                {
+                    <button type="button"
+                            class="sm-choice sm-term"
+                            data-id="@item.Id">
+                        <span class="sm-term-icon">&lt;/&gt;</span>
+                        <span>@item.Term</span>
+                    </button>
+                }
+            </div>
+        </div>
+
+        <div class="sm-panel">
+            <div class="sm-panel-heading">
+                <span class="sm-heading-icon">▤</span>
+                <h2>Definitions</h2>
+            </div>
+
+            <div class="sm-tiles">
+                @foreach (var item in ViewBag.ShuffledMatches)
+                {
+                    <button type="button"
+                            class="sm-choice sm-definition"
+                            data-id="@item.Id">
+                        <span class="sm-dot"></span>
+                        <span class="sm-definition-text">
+                            @item.Definition
+                        </span>
+                    </button>
+                }
+            </div>
+        </div>
+    </section>
+
+    <div id="sm-feedback"
+         class="sm-feedback"
+         role="status"
+         aria-live="polite">
+        Choose a term, then the matching definition.
+    </div>
+
+    <div class="sm-actions">
+        <a class="sm-action"
+           asp-controller="Home"
+           asp-action="SpillModul"
+           asp-route-module="@ViewBag.Module">
+            ← Back to games
+        </a>
+
+        <button type="button"
+                id="sm-reset"
+                class="sm-action sm-action-primary">
+            ↻ Start over
+        </button>
+
+        <button type="button"
+                id="sm-hint-button"
+                class="sm-action">
+            ✧ Need a hint?
+        </button>
+    </div>
+
+    <div id="sm-hint" class="sm-tip" hidden>
+        <strong>How to play:</strong>
+        Choose a term on the left and find the definition
+        that matches it on the right.
+        <div class="sm-hint">
+            You get a congratulations message when all pairs are found.
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const termButtons = Array.from(
+            document.querySelectorAll(".sm-term")
+        );
+
+        const definitionButtons = Array.from(
+            document.querySelectorAll(".sm-definition")
+        );
+
+        const feedback = document.getElementById("sm-feedback");
+        const matchedCount = document.getElementById("sm-matched-count");
+        const progressFill = document.getElementById("sm-progress-fill");
+        const hintButton = document.getElementById("sm-hint-button");
+        const hint = document.getElementById("sm-hint");
+
+        const totalPairs = termButtons.length;
+
+        let selectedTerm = null;
+        let selectedDefinition = null;
+        let matchedPairs = 0;
+
+        function updateProgress() {
+            matchedCount.textContent = matchedPairs;
+
+            const percentage = totalPairs === 0
+                ? 0
+                : (matchedPairs / totalPairs) * 100;
+
+            progressFill.style.width = percentage + "%";
+        }
+
+        function checkMatch() {
+            if (!selectedTerm || !selectedDefinition) {
+                return;
+            }
+
+            const term = selectedTerm;
+            const definition = selectedDefinition;
+
+            term.classList.remove("selected");
+            definition.classList.remove("selected");
+
+            if (term.dataset.id === definition.dataset.id) {
+                term.classList.add("matched");
+                definition.classList.add("matched");
+
+                term.disabled = true;
+                definition.disabled = true;
+
+                matchedPairs++;
+                updateProgress();
+
+                feedback.className = "sm-feedback";
+
+                if (matchedPairs === totalPairs) {
+                    feedback.textContent =
+                        "Fantastic! You found all the pairs! 🎉";
+                    feedback.classList.add("success");
+                } else {
+                    feedback.textContent =
+                        "Correct match! Well done! ✨";
+                    feedback.classList.add("success");
+                }
+            } else {
+                term.classList.add("wrong");
+                definition.classList.add("wrong");
+
+                feedback.textContent =
+                    "Not quite right. Try another pair!";
+                feedback.className = "sm-feedback error";
+
+                setTimeout(() => {
+                    term.classList.remove("wrong");
+                    definition.classList.remove("wrong");
+                }, 600);
+            }
+
+            selectedTerm = null;
+            selectedDefinition = null;
+        }
+
+        termButtons.forEach(button => {
+            button.addEventListener("click", () => {
+                if (button.disabled) return;
+
+                if (selectedTerm) {
+                    selectedTerm.classList.remove("selected");
+                }
+
+                selectedTerm = button;
+                selectedTerm.classList.add("selected");
+
+                feedback.textContent =
+                    "Now choose the matching definition.";
+                feedback.className = "sm-feedback";
+
+                checkMatch();
+            });
+        });
+
+        definitionButtons.forEach(button => {
+            button.addEventListener("click", () => {
+                if (button.disabled) return;
+
+                if (selectedDefinition) {
+                    selectedDefinition.classList.remove("selected");
+                }
+
+                selectedDefinition = button;
+                selectedDefinition.classList.add("selected");
+
+                checkMatch();
+            });
+        });
+
+        document.getElementById("sm-reset").addEventListener("click", () => {
+            selectedTerm = null;
+            selectedDefinition = null;
+            matchedPairs = 0;
+
+            [...termButtons, ...definitionButtons].forEach(button => {
+                button.disabled = false;
+                button.classList.remove("selected", "matched", "wrong");
+            });
+
+            updateProgress();
+
+            feedback.textContent =
+                "Choose a term, then the matching definition.";
+            feedback.className = "sm-feedback";
+        });
+
+        hintButton.addEventListener("click", () => {
+            hint.hidden = !hint.hidden;
+            hintButton.textContent = hint.hidden
+                ? "✧ Need a hint?"
+                : "✧ Hide hint";
+        });
+    </script>
+}

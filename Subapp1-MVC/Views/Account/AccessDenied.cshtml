@@ -1,0 +1,21 @@
+@{
+    ViewData["Title"] = "Access denied";
+}
+
+<link rel="stylesheet" href="~/css/login.css" asp-append-version="true" />
+
+<div class="login-wrapper d-flex align-items-center justify-content-center">
+    <div class="card login-card shadow-lg border-0">
+        <div class="login-card-header text-center text-white">
+            <div class="login-avatar mx-auto mb-2">🚧</div>
+            <h1 class="h3 fw-bold mb-1">Oops! Locked level</h1>
+            <p class="mb-0 small opacity-75">You don't have access to this page</p>
+        </div>
+        <div class="card-body p-4 text-center">
+            <p>This area is only for players with a different role.</p>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-login w-100 fw-bold py-2">
+                Back to home 🏠
+            </a>
+        </div>
+    </div>
+</div>

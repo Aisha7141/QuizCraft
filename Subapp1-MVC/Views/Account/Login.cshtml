@@ -1,0 +1,82 @@
+@model WebApp.Models.LoginViewModel
+@* TODO: change YourApp to your project's namespace *@
+@{
+    ViewData["Title"] = "Login";
+}
+
+<link rel="stylesheet" href="~/css/login.css" asp-append-version="true" />
+
+<div class="login-wrapper d-flex align-items-center justify-content-center">
+    <!-- Floating decorative shapes -->
+    <span class="login-bubble bubble-1">⭐</span>
+    <span class="login-bubble bubble-2">🏆</span>
+    <span class="login-bubble bubble-3">🎯</span>
+    <span class="login-bubble bubble-4">🚀</span>
+
+    <div class="card login-card shadow-lg border-0">
+        <div class="login-card-header text-center text-white">
+            <div class="login-avatar mx-auto mb-2">🎮</div>
+            <h1 class="h3 fw-bold mb-1">Welcome back, player!</h1>
+            <p class="mb-0 small opacity-75">Log in to continue your quest</p>
+        </div>
+
+        <div class="card-body p-4">
+            <form asp-controller="Account" asp-action="Login" method="post" novalidate>
+                <input type="hidden" asp-for="ReturnUrl" />
+
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-4 py-2"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Username" class="form-label fw-semibold"></label>
+                    <div class="input-group login-input">
+                        <span class="input-group-text">👤</span>
+                        <input asp-for="Username" class="form-control" placeholder="Your username"
+                               autocomplete="username" autofocus />
+                    </div>
+                    <span asp-validation-for="Username" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label fw-semibold"></label>
+                    <div class="input-group login-input">
+                        <span class="input-group-text">🔒</span>
+                        <input asp-for="Password" class="form-control" placeholder="Your secret password"
+                               autocomplete="current-password" />
+                        <button type="button" class="btn btn-toggle-password" id="togglePassword"
+                                aria-label="Show password">👁️</button>
+                    </div>
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+                <div class="form-check mb-4">
+                    <input asp-for="RememberMe" class="form-check-input" />
+                    <label asp-for="RememberMe" class="form-check-label"></label>
+                </div>
+
+                <button type="submit" class="btn btn-login w-100 fw-bold py-2">
+                    Start playing ▶
+                </button>
+            </form>
+
+            <p class="text-center mt-4 mb-0 small">
+                New here?
+                <a asp-controller="Account" asp-action="Register" class="login-link fw-bold">
+                    Create an account ✨
+                </a>
+            </p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.getElementById("togglePassword").addEventListener("click", function () {
+            const pw = document.getElementById("Password");
+            const showing = pw.type === "text";
+            pw.type = showing ? "password" : "text";
+            this.textContent = showing ? "👁️" : "🙈";
+            this.setAttribute("aria-label", showing ? "Show password" : "Hide password");
+        });
+    </script>
+}

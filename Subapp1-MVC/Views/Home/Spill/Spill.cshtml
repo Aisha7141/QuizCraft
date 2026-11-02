@@ -1,0 +1,126 @@
+@{
+    ViewData["Title"] = "Games";
+}
+
+
+<div class="spill-page">
+    <header class="spill-header">
+    <div class="spill-heading">
+        <h1>Choose a game from <span>module @ViewBag.Module</span></h1>
+        <p>Pick an activity and collect stars as you learn.</p>
+    </div>
+    </header>
+
+    <div class="spill-grid">
+
+        <!-- Quiz -->
+        <section class="spill-card">
+            <div class="spill-card-content">
+                <div class="spill-icon" aria-hidden="true">?</div>
+                <div>
+                    <h2>Quiz</h2>
+                    <p>
+                        Test your knowledge by answering
+                        questions about the module.
+                    </p>
+                </div>
+            </div>
+
+            <div class="spill-card-footer">
+                <span class="spill-level">
+                    <span class="spill-stars">★★</span> Easy
+                </span>
+
+                <a class="spill-button"
+                   asp-controller="Home"
+                   asp-action="Quiz"
+                   asp-route-module="@ViewBag.Module">
+                    ▶ Start quiz
+                </a>
+            </div>
+        </section>
+
+        <!-- Flashcards -->
+        <section class="spill-card">
+            <div class="spill-card-content">
+                <div class="spill-icon" aria-hidden="true">▤</div>
+                <div>
+                    <h2>Flashcards</h2>
+                    <p>
+                        Practice key terms and definitions
+                        with interactive cards.
+                    </p>
+                </div>
+            </div>
+
+            <div class="spill-card-footer">
+                <span class="spill-level">
+                    <span class="spill-stars">★★</span> Easy
+                </span>
+
+                <a class="spill-button"
+                   asp-controller="Home"
+                   asp-action="Flashcards"
+                   asp-route-module="@ViewBag.Module">
+                    ▶ Play flashcards
+                </a>
+            </div>
+        </section>
+
+        <!-- Fill in the Blank -->
+        <section class="spill-card">
+            <div class="spill-card-content">
+                <div class="spill-icon" aria-hidden="true">___</div>
+                <div>
+                    <h2>Fill in the Blank</h2>
+                    <p>
+                        Fill in the missing words
+                        and test what you remember.
+                    </p>
+                </div>
+            </div>
+
+            <div class="spill-card-footer">
+                <span class="spill-level">
+                    <span class="spill-stars">★★</span> Medium
+                </span>
+
+                <a class="spill-button"
+                   asp-controller="Home"
+                   asp-action="FillInBlanks"
+                   asp-route-module="@ViewBag.Module">
+                    ▶ Start exercise
+                </a>
+            </div>
+        </section>
+
+        <!-- Sort & Match -->
+        <section class="spill-card spill-card-match">
+            <span class="spill-recommended">★ Recommended</span>
+
+            <div class="spill-card-content">
+                <div class="spill-icon" aria-hidden="true">↔</div>
+                <div>
+                    <h2>Sort &amp; Match</h2>
+                    <p>
+                        Match the terms with the right definition
+                        and show what you know.
+                    </p>
+                </div>
+            </div>
+
+            <div class="spill-card-footer">
+                <span class="spill-level">
+                    <span class="spill-stars">★★</span> Medium
+                </span>
+
+                <a class="spill-button"
+                   asp-controller="Home"
+                   asp-action="SortMatch"
+                   asp-route-module="@ViewBag.Module">
+                    ▶ Play Sort &amp; Match
+                </a>
+            </div>
+        </section>
+    </div>
+</div>

@@ -1,0 +1,31 @@
+## .NET build output
+bin/
+obj/
+
+## User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Visual Studio Code
+**/wwwroot/lib/
+
+## Node.js dependencies and build output
+node_modules/
+dist/
+.npm/
+.idea/
+
+## SQLite database files
+*.db
+*.db-shm
+*.db-wal
+
+
+.DS_Store
+.vscode/
+**/bin/
+**/obj/
+**/node_modules/
+**/.vite/

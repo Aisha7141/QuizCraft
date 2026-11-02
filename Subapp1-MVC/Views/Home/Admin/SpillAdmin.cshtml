@@ -1,0 +1,25 @@
+@{
+    ViewData["Title"] = "Manage games";
+}
+
+<h1>Manage games</h1>
+<p>Choose which type of game you want to manage.</p>
+
+<div class="row row-cols-1 row-cols-md-2 g-4 mt-2">
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="card-title">Quiz</h2>
+                <a class="btn btn-primary" asp-controller="Admin" asp-action="QuizAdmin">Manage quizzes</a>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="card-title">Flashcards</h2>
+                <a class="btn btn-primary" asp-controller="Admin" asp-action="FlashAdmin">Manage flashcards</a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,40 @@
+@{
+    ViewData["Title"] = "Admin";
+}
+
+<h1>Admin</h1>
+<p>Manage the content in QuizCraft.</p>
+
+<div class="row row-cols-1 row-cols-md-3 g-3 mt-2">
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5 card-title">Games</h2>
+                <p class="card-text">Manage quizzes, flashcards and other games.</p>
+                    <a class="btn btn-primary"
+                    asp-controller="Admin"
+                    asp-action="QuizAdmin">
+                    Manage games
+                    </a>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5 card-title">Users</h2>
+                <p class="card-text">User management will be available here.</p>
+                <button class="btn btn-outline-secondary" type="button" disabled>Manage users</button>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5 card-title">Overview</h2>
+                <p class="card-text">See the status of the platform's content.</p>
+                <button class="btn btn-outline-secondary" type="button" disabled>View overview</button>
+            </div>
+        </div>
+    </div>
+</div>

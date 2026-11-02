@@ -1,0 +1,43 @@
+@model FlashCard
+@{
+    ViewData["Title"] = "Edit flashcard";
+}
+
+<nav aria-label="Breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Admin">Admin</a></li>
+        <li class="breadcrumb-item"><a asp-controller="Admin" asp-action="FlashAdmin">Flashcards</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Edit</li>
+    </ol>
+</nav>
+
+<h1 class="mb-4">Edit flashcard</h1>
+
+<div class="card">
+    <div class="card-body">
+        <form asp-controller="Admin" asp-action="Update" method="post">
+            <input type="hidden" asp-for="Id" />
+            <div class="mb-3">
+                <label asp-for="Module" class="form-label">Module</label>
+                <input asp-for="Module" type="number" min="1" class="form-control" />
+                <span asp-validation-for="Module" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Question" class="form-label">Question</label>
+                <input asp-for="Question" class="form-control" />
+                <span asp-validation-for="Question" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Answer" class="form-label">Answer</label>
+                <input asp-for="Answer" class="form-control" />
+                <span asp-validation-for="Answer" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Save changes</button>
+            <a asp-controller="Admin" asp-action="FlashAdmin" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

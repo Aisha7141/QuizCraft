@@ -1,0 +1,96 @@
+@model WebApp.Models.RegisterViewModel
+ 
+@{
+    ViewData["Title"] = "Create account";
+}
+
+<link rel="stylesheet" href="~/css/login.css" asp-append-version="true" />
+
+<div class="login-wrapper d-flex align-items-center justify-content-center">
+    <span class="login-bubble bubble-1">🌟</span>
+    <span class="login-bubble bubble-2">📚</span>
+    <span class="login-bubble bubble-3">🧩</span>
+    <span class="login-bubble bubble-4">🎉</span>
+
+    <div class="card login-card shadow-lg border-0">
+        <div class="login-card-header text-center text-white">
+            <div class="login-avatar mx-auto mb-2">🦄</div>
+            <h1 class="h3 fw-bold mb-1">Join the adventure!</h1>
+            <p class="mb-0 small opacity-75">Create your player account</p>
+        </div>
+
+        <div class="card-body p-4">
+            <form asp-controller="Account" asp-action="Register" method="post" novalidate>
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-4 py-2"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Username" class="form-label fw-semibold"></label>
+                    <div class="input-group login-input">
+                        <span class="input-group-text">👤</span>
+                        <input asp-for="Username" class="form-control" placeholder="Choose a player name"
+                               autocomplete="username" autofocus />
+                    </div>
+                    <span asp-validation-for="Username" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label fw-semibold"></label>
+                    <div class="input-group login-input">
+                        <span class="input-group-text">✉️</span>
+                        <input asp-for="Email" class="form-control" placeholder="you@example.com"
+                               autocomplete="email" />
+                    </div>
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label fw-semibold"></label>
+                    <div class="input-group login-input">
+                        <span class="input-group-text">🔒</span>
+                        <input asp-for="Password" class="form-control" placeholder="At least 8 characters"
+                               autocomplete="new-password" />
+                        <button type="button" class="btn btn-toggle-password" data-toggle-for="Password"
+                                aria-label="Show password">👁️</button>
+                    </div>
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="ConfirmPassword" class="form-label fw-semibold"></label>
+                    <div class="input-group login-input">
+                        <span class="input-group-text">🔁</span>
+                        <input asp-for="ConfirmPassword" class="form-control" placeholder="Type it again"
+                               autocomplete="new-password" />
+                        <button type="button" class="btn btn-toggle-password" data-toggle-for="ConfirmPassword"
+                                aria-label="Show password">👁️</button>
+                    </div>
+                    <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                </div>
+
+                <button type="submit" class="btn btn-login w-100 fw-bold py-2">
+                    Create account 🚀
+                </button>
+            </form>
+
+            <p class="text-center mt-4 mb-0 small">
+                Already have an account?
+                <a asp-controller="Account" asp-action="Login" class="login-link fw-bold">Log in</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.querySelectorAll("[data-toggle-for]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                const input = document.getElementById(btn.dataset.toggleFor);
+                const showing = input.type === "text";
+                input.type = showing ? "password" : "text";
+                btn.textContent = showing ? "👁️" : "🙈";
+                btn.setAttribute("aria-label", showing ? "Show password" : "Hide password");
+            });
+        });
+    </script>
+}

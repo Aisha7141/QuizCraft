@@ -1,0 +1,58 @@
+@model WebApp.ViewModels.Spill.QuizViewModel
+@{
+    ViewData["Title"] = "Edit quiz question";
+}
+
+<nav aria-label="Breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Admin">Admin</a></li>
+        <li class="breadcrumb-item"><a asp-controller="Admin" asp-action="QuizAdmin">Quiz</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Edit</li>
+    </ol>
+</nav>
+
+<h1 class="mb-4">Edit quiz question</h1>
+
+<div class="card">
+    <div class="card-body">
+        <form asp-controller="Admin" asp-action="UpdateQuiz" method="post">
+            <input type="hidden" asp-for="Id" />
+            <div class="mb-3">
+                <label asp-for="Module" class="form-label">Module</label>
+                <input asp-for="Module" type="number" min="1" class="form-control" />
+                <span asp-validation-for="Module" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Question" class="form-label">Question</label>
+                <input asp-for="Question" class="form-control" />
+                <span asp-validation-for="Question" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Answer" class="form-label">Correct answer</label>
+                <input asp-for="Answer" class="form-control" />
+                <span asp-validation-for="Answer" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Alternative1" class="form-label">Alternative 1</label>
+                <input asp-for="Alternative1" class="form-control" />
+                <span asp-validation-for="Alternative1" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Alternative2" class="form-label">Alternative 2</label>
+                <input asp-for="Alternative2" class="form-control" />
+                <span asp-validation-for="Alternative2" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Alternative3" class="form-label">Alternative 3</label>
+                <input asp-for="Alternative3" class="form-control" />
+                <span asp-validation-for="Alternative3" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Save changes</button>
+            <a asp-controller="Admin" asp-action="QuizAdmin" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

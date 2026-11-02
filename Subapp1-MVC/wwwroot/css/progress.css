@@ -1,0 +1,310 @@
+/* Spacing and heading for the progress page */
+.progress-page {
+    padding: 24px;
+}
+
+.progress-page h1 {
+    margin-bottom: 8px;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.progress-page > p {
+    margin-bottom: 24px;
+    font-size: 1rem;
+}
+
+/* Summary cards: fit as many columns as the screen allows */
+.progress-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 16px;
+}
+
+.progress-page .summary-card {
+    padding: 20px;
+    border: 1px solid #d8cff5;
+    border-radius: 12px;
+    background-color: #f5f1ff;
+    color: #1f2936;
+}
+
+.progress-page .summary-card h2 {
+    margin-bottom: 16px;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.progress-page .summary-value {
+    margin-bottom: 8px;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #5b45e0;
+}
+
+/* Card colours when dark mode is active */
+body.dark-theme .progress-page .summary-card {
+    background-color: #1d2542;
+    border-color: #30395f;
+    color: #e8eaf6;
+}
+
+body.dark-theme .progress-page .summary-value {
+    color: #b6a5ff;
+}
+
+
+/* Places the progress circle beside the completion text */
+.progress-page .summary-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Purple fills 9% of the circle; the rest is pale purple */
+.progress-page .progress-ring {
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: conic-gradient(#5b45e0 9%, #ded8ef 0);
+    display: grid;
+    place-items: center;
+}
+
+/* Creates the centre, leaving a coloured ring around it */
+.progress-page .progress-ring span {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background-color: #f5f1ff;
+    display: grid;
+    place-items: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.progress-page .summary-details strong {
+    font-size: 1.25rem;
+}
+
+.progress-page .summary-details p {
+    margin: 4px 0 0;
+    font-size: 0.875rem;
+}
+
+body.dark-theme .progress-page .progress-ring span {
+    background-color: #1d2542;
+}
+
+/* Gold star and a warm background for the stars card */
+.progress-page .summary-star {
+    color: #ffc247;
+    font-size: 5rem;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.progress-page .stars-card {
+    background-color: #fff9ed;
+    border-color: #f3dfac;
+}
+
+body.dark-theme .progress-page .stars-card {
+    background-color: #302b24;
+    border-color: #665332;
+}
+
+
+
+/* Styles the activities card */
+.progress-page .activities-card {
+    background-color: #eff6ff;
+    border-color: #d4e5ff;
+}
+
+/* Purple box containing the list icon */
+.progress-page .activities-icon {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: 12px;
+    background-color: #e1d9ff;
+}
+
+/* One row of the list icon */
+.progress-page .activities-icon > span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Dot at the start of each row */
+.progress-page .activities-icon > span::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #5b45e0;
+}
+
+/* Line beside each dot */
+.progress-page .activities-icon > span::after {
+    content: "";
+    width: 23px;
+    height: 5px;
+    border-radius: 4px;
+    background-color: #5b45e0;
+}
+
+/* Activities card in dark mode */
+body.dark-theme .progress-page .activities-card {
+    background-color: #1b2a40;
+    border-color: #344967;
+}
+
+/* Book icon inside the current module card */
+.progress-page .module-icon {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background-color: #e1d9ff;
+    color: #5b45e0;
+    font-size: 2.25rem;
+}
+
+/* Button linking to the example current module */
+.progress-page .continue-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background-color: #5b45e0;
+    color: #fff;
+    text-decoration: none;
+}
+
+.progress-page .continue-button:hover {
+    background-color: #4933c7;
+}
+
+.progress-page .continue-button:focus-visible {
+    outline: 3px solid #b6a5ff;
+    outline-offset: 3px;
+}
+
+/* Module progress section below the summary cards */
+.progress-page .module-progress {
+    margin-top: 24px;
+    padding: 20px;
+    border: 1px solid #d8cff5;
+    border-radius: 12px;
+    background-color: #f5f1ff;
+    color: #1f2936;
+}
+
+.progress-page .module-progress-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.progress-page .module-progress-header h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.progress-page .module-progress-header a {
+    color: #5b45e0;
+}
+
+.progress-page .progress-preview {
+    margin: 12px 0;
+    font-size: 0.875rem;
+}
+
+/* Keeps a wide table inside its section on small screens */
+.progress-page .module-table-wrapper {
+    overflow-x: auto;
+}
+
+.progress-page .module-table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+}
+
+.progress-page .module-table th,
+.progress-page .module-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ded8ef;
+}
+
+.progress-page .module-table thead {
+    background-color: #eae4fa;
+}
+
+.progress-page .module-progress-value {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.progress-page .module-progress-value progress {
+    width: 120px;
+    height: 12px;
+    accent-color: #5b45e0;
+}
+
+.progress-page .module-stars {
+    color: #ffc247;
+    white-space: nowrap;
+}
+
+.progress-page .module-status {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 8px;
+    white-space: nowrap;
+    font-size: 0.875rem;
+}
+
+.progress-page .status-completed {
+    background-color: #dff5eb;
+    color: #176347;
+}
+
+/* Module table in dark mode */
+body.dark-theme .progress-page .module-progress {
+    background-color: #1d2542;
+    border-color: #30395f;
+    color: #e8eaf6;
+}
+
+body.dark-theme .progress-page .module-table thead {
+    background-color: #30395f;
+}
+
+body.dark-theme .progress-page .module-table th,
+body.dark-theme .progress-page .module-table td {
+    border-color: #30395f;
+}
+
+body.dark-theme .progress-page .module-progress-header a {
+    color: #b6a5ff;
+}

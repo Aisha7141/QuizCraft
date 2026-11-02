@@ -1,0 +1,104 @@
+@model WebApp.ViewModels.Spill.QuizViewModel
+@{
+    ViewData["Title"] = "Manage quizzes";
+}
+
+<nav aria-label="Breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Admin">Admin</a></li>
+        <li class="breadcrumb-item"><a asp-controller="Home" asp-action="AdministrerSpill">Games</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Quiz</li>
+    </ol>
+</nav>
+
+<h1 class="mb-4">Manage quizzes</h1>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h2 class="h5 card-title mb-3">Create new quiz question</h2>
+        <form asp-controller="Admin" asp-action="CreateQuiz" method="post">
+            <div class="mb-3">
+                <label asp-for="Module" class="form-label">Module</label>
+                <input asp-for="Module" type="number" min="1" class="form-control" />
+                <span asp-validation-for="Module" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Question" class="form-label">Question</label>
+                <input asp-for="Question" class="form-control" />
+                <span asp-validation-for="Question" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Answer" class="form-label">Correct answer</label>
+                <input asp-for="Answer" class="form-control" />
+                <span asp-validation-for="Answer" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Alternative1" class="form-label">Alternative 1</label>
+                <input asp-for="Alternative1" class="form-control" />
+                <span asp-validation-for="Alternative1" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Alternative2" class="form-label">Alternative 2</label>
+                <input asp-for="Alternative2" class="form-control" />
+                <span asp-validation-for="Alternative2" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Alternative3" class="form-label">Alternative 3</label>
+                <input asp-for="Alternative3" class="form-control" />
+                <span asp-validation-for="Alternative3" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Create quiz question</button>
+        </form>
+    </div>
+</div>
+
+<h2 class="h5 mb-3">Quiz questions</h2>
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th scope="col">Id</th>
+                <th scope="col">Module</th>
+                <th scope="col">Question</th>
+                <th scope="col">Correct answer</th>
+                <th scope="col">Alternative 1</th>
+                <th scope="col">Alternative 2</th>
+                <th scope="col">Alternative 3</th>
+                <th scope="col" class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Quizzes.Count > 0)
+            {
+                foreach (var quiz in Model.Quizzes)
+                {
+                    <tr>
+                        <td>@quiz.Id</td>
+                        <td>@quiz.Module</td>
+                        <td>@quiz.Question</td>
+                        <td>@quiz.Answer</td>
+                        <td>@quiz.Alternative1</td>
+                        <td>@quiz.Alternative2</td>
+                        <td>@quiz.Alternative3</td>
+                        <td class="text-end text-nowrap">
+                            <a class="btn btn-sm btn-outline-primary" asp-action="UpdateQuiz" asp-route-id="@quiz.Id">Edit</a>
+                            <a class="btn btn-sm btn-outline-danger" asp-action="DeleteQuiz" asp-route-id="@quiz.Id">Delete</a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="8" class="text-center py-5">
+                        <h3 class="h5">No quiz questions to show</h3>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

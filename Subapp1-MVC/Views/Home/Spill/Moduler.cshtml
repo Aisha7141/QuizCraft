@@ -1,0 +1,173 @@
+@{
+    ViewData["Title"] = "Choose module";
+
+    // Temporary value to test unlocked modules
+    int unlockedModule = 2;
+
+
+    // Icons for modules 1-7
+    string[] moduleIcons =
+    {
+        "menu_book",        //Module 1
+        "description",      //Module 2
+        "code",             //Module 3
+        "terminal",         //Module 4
+        "database",         //Module 5
+        "web",              //Module 6
+        "quiz"              //Module 7
+
+    };
+}
+<div class="module-page">
+
+    <!-- Welcome section and learning progress -->
+    <section class="module-header">
+
+        <div class="module-welcome">
+            <p class="module-greeting">Welcome back 👋</p>
+
+            <h1>Continue your learning journey</h1>
+
+            <p class="module-description">
+                Complete each module, earn stars, and unlock the next one.
+            </p>
+        </div>
+
+        <!-- Progress summary (temporary values) -->
+        <div class="module-progress-card">
+
+            <div class="module-progress-item">
+                <div class="module-progress-circle">
+                    4%
+                </div>
+
+                <div>
+                    <strong>Overall Progress</strong>
+                    <p>1 of 11 modules</p>
+                </div>
+            </div>
+
+            <div class="module-progress-item">
+                <span class="material-symbols-outlined progress-star">
+                    star
+                </span>
+
+                <div>
+                    <strong>3</strong>
+                    <p>Total Stars</p>
+                </div>
+            </div>
+
+            <div class="module-progress-item">
+                <span class="material-symbols-outlined progress-chart">
+                    bar_chart
+                </span>
+
+                <div>
+                    <strong>1</strong>
+                    <p>Modules Completed</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="module-path">
+
+    <!-- Path connecting the modules -->
+    
+<!-- Curved path connecting the modules -->
+    <svg class="module-path-line"
+        viewBox="0 0 1000 1000"
+        preserveAspectRatio="none"
+        aria-hidden="true">
+
+        <!-- Purple road background -->
+        <path class="module-road-locked" d="
+            M 167 90
+            H 833
+            C 1050 90, 1050 350, 833 350
+            H 167
+            C -50 350, -50 645, 167 645
+            H 833
+            C 1050 645, 1050 900, 833 900 
+            H 500 
+        "
+        />
+
+        <!-- Purple road showing unlocked progress -->
+        <path class="module-road-unlocked"
+            d="M 167 90
+                H 500
+                
+        " />
+
+        <!-- White dash line -->
+        <path class="module-road-dashes" d="
+            M 167 90
+            H 833
+            C 1050 90, 1050 350, 833 350
+            H 167
+            C -50 350, -50 645, 167 645
+            H 833
+            C 1050 645, 1050 900, 833 900
+            H 500
+        " />
+    </svg>
+
+
+
+    @for (int moduleNumber = 1; moduleNumber <= 11; moduleNumber++){
+
+        //Module 8-11 are locked
+        bool isLocked = moduleNumber > unlockedModule;
+
+        //The correct icon
+        string moduleIcon = isLocked
+        ? "lock"
+        :moduleIcons [moduleNumber - 1];
+
+    <div class="module-position module-position-@moduleNumber">
+        <div class="module-level">
+
+            <span class="module-label">Module  @moduleNumber</span>
+
+            @if (isLocked){
+
+                //Locked module
+                <div class="module-circle module-locked" 
+                    aria-label = "Module @moduleNumber is locked">
+
+                    <span class="material-symbols-outlined">
+                        lock
+                    </span>
+                </div>
+
+            }else{
+                <a class="module-circle"
+                    asp-controller="Home"
+                    asp-action="SpillModul"
+                    asp-route-module="@moduleNumber"
+                    aria-label="Open module @moduleNumber">
+
+                    <span class="material-symbols-outlined">
+                        @moduleIcon
+                    </span>
+                </a>
+            }
+
+            <div class="module-stars">
+                ☆ ☆ ☆
+            </div>
+        </div>
+    </div>
+
+    }
+
+</div>
+
+</div>
+
+
+   

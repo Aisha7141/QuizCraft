@@ -1,0 +1,319 @@
+@model List<WebApp.ViewModels.Spill.FillInBlankPlayViewModel>
+
+@{
+    ViewData["Title"] = "Fill in the Blank";
+}
+
+
+<div class="fib-page">
+
+    <header class="fib-header">
+
+        @if (Model.Count > 0)
+        {
+            <div class="fib-progress">
+                <div class="fib-progress-top">
+                    <span class="fib-star">★</span>
+                    <span>
+                        Question
+                        <span data-current-question>1</span>
+                        of @Model.Count
+                    </span>
+                </div>
+
+                <div class="fib-progress-track">
+                    <div class="fib-progress-fill"
+                         data-progress-fill></div>
+                </div>
+            </div>
+        }
+    </header>
+
+    <div class="fib-heading">
+        <h1>Fill in the <span>Blank</span></h1>
+        <p>Choose the right answer and test what you remember.</p>
+    </div>
+
+    @if (Model.Count > 0)
+    {
+        <section class="fill-blank-carousel"
+                 data-fill-blank-carousel
+                 aria-label="Fill in the Blank">
+
+            <div class="fib-card">
+                @for (var index = 0; index < Model.Count; index++)
+                {
+                    var question = Model[index];
+
+                    <article class="fib-slide"
+                             data-fill-blank
+                             data-correct-answer="@question.CorrectAnswer"
+                             hidden="@(index != 0)">
+
+                        <div class="fib-badge">
+                            Question @(index + 1)
+                        </div>
+
+                        <h2 class="fib-question">
+                            @question.Question
+                        </h2>
+
+                        <label class="fib-label"
+                               for="fill-answer-@index">
+                            Choose the answer that fits best
+                        </label>
+
+                        <select class="fib-select"
+                                id="fill-answer-@index"
+                                data-answer-select>
+                            <option value="">Choose an answer ...</option>
+
+                            @foreach (var answer in question.Answers)
+                            {
+                                <option value="@answer">@answer</option>
+                            }
+                        </select>
+
+                        <button class="fib-submit"
+                                type="button"
+                                data-submit-answer>
+                            ✓ Check answer
+                        </button>
+
+                        <p class="fib-status"
+                           data-answer-status
+                           role="status"
+                           aria-live="polite"></p>
+                    </article>
+                }
+
+                <article class="fib-slide fib-result"
+                         data-result-slide
+                         hidden>
+
+                    <div class="fib-result-icon" aria-hidden="true">★</div>
+
+                    <h2>All done!</h2>
+                    <p>Here is your result.</p>
+
+                    <div class="fib-result-score">
+                        <span data-correct-count>0</span>
+                        of @Model.Count
+                    </div>
+
+                    <div class="fib-result-summary">
+                        <div class="fib-result-stat">
+                            Correct answers
+                            <strong data-correct-count-detail>0</strong>
+                        </div>
+
+                        <div class="fib-result-stat">
+                            Wrong or unanswered
+                            <strong data-wrong-count>0</strong>
+                        </div>
+                    </div>
+
+                    <button class="fib-submit"
+                            type="button"
+                            data-restart>
+                        ↻ Try again
+                    </button>
+                </article>
+            </div>
+
+            <div class="fib-navigation">
+                <button class="fib-btn fib-btn-back"
+                        type="button"
+                        data-previous
+                        disabled>
+                    ← Previous
+                </button>
+
+                <button class="fib-btn fib-btn-next"
+                        type="button"
+                        data-next>
+                    Next →
+                </button>
+            </div>
+        </section>
+
+        <div class="fib-tip">
+            <strong>✦ Tip:</strong>
+            Read each question carefully before you choose. You can go back
+            and change your answer before you see the result.
+        </div>
+    }
+    else
+    {
+        <div class="fib-empty">
+            <h2>No exercises yet</h2>
+            <p>There are no Fill in the Blank questions in this module yet.</p>
+        </div>
+    }
+
+    <a class="fib-back-link"
+       asp-controller="Home"
+       asp-action="SpillModul"
+       asp-route-module="@ViewBag.Module">
+        ← Back to games
+    </a>
+</div>
+
+@section Scripts {
+    <script>
+        const carousel =
+            document.querySelector("[data-fill-blank-carousel]");
+
+        if (carousel) {
+            const questions = Array.from(
+                carousel.querySelectorAll("[data-fill-blank]")
+            );
+
+            const previousButton =
+                carousel.querySelector("[data-previous]");
+
+            const nextButton =
+                carousel.querySelector("[data-next]");
+
+            const currentQuestionLabel =
+                carousel.querySelector("[data-current-question]");
+
+            const progressFill =
+                carousel.querySelector("[data-progress-fill]");
+
+            const resultSlide =
+                carousel.querySelector("[data-result-slide]");
+
+            const correctCount =
+                carousel.querySelector("[data-correct-count]");
+
+            const correctCountDetail =
+                carousel.querySelector("[data-correct-count-detail]");
+
+            const wrongCount =
+                carousel.querySelector("[data-wrong-count]");
+
+            const restartButton =
+                carousel.querySelector("[data-restart]");
+
+            let currentIndex = 0;
+            const results = new Array(questions.length).fill(false);
+
+            questions.forEach((question, index) => {
+                const answerSelect =
+                    question.querySelector("[data-answer-select]");
+
+                const submitButton =
+                    question.querySelector("[data-submit-answer]");
+
+                const status =
+                    question.querySelector("[data-answer-status]");
+
+                submitButton.addEventListener("click", () => {
+                    const userAnswer = answerSelect.value;
+                    const correctAnswer =
+                        question.dataset.correctAnswer.trim();
+
+                    if (userAnswer === "") {
+                        status.textContent = "Choose an answer first.";
+                        status.className = "fib-status error";
+                        return;
+                    }
+
+                    if (userAnswer.trim().toLowerCase() ===
+                        correctAnswer.toLowerCase()) {
+                        status.textContent = "Correct! Well done! 🎉";
+                        status.className = "fib-status success";
+                        results[index] = true;
+                    } else {
+                        status.textContent = "Not quite right. Try again!";
+                        status.className = "fib-status error";
+                        results[index] = false;
+                    }
+                });
+
+                answerSelect.addEventListener("change", () => {
+                    status.textContent = "";
+                    status.className = "fib-status";
+                });
+            });
+
+            function showQuestion(index) {
+                questions.forEach((question, questionIndex) => {
+                    question.hidden = questionIndex !== index;
+                });
+
+                resultSlide.hidden = true;
+                currentIndex = index;
+
+                previousButton.disabled = currentIndex === 0;
+                currentQuestionLabel.textContent = currentIndex + 1;
+
+                progressFill.style.width =
+                    ((currentIndex + 1) / questions.length * 100) + "%";
+
+                nextButton.textContent =
+                    currentIndex === questions.length - 1
+                        ? "Show result →"
+                        : "Next →";
+
+                nextButton.hidden = false;
+                previousButton.hidden = false;
+            }
+
+            function showResult() {
+                questions.forEach(question => {
+                    question.hidden = true;
+                });
+
+                resultSlide.hidden = false;
+
+                const totalCorrect =
+                    results.filter(result => result).length;
+
+                const totalWrong =
+                    questions.length - totalCorrect;
+
+                correctCount.textContent = totalCorrect;
+                correctCountDetail.textContent = totalCorrect;
+                wrongCount.textContent = totalWrong;
+
+                previousButton.hidden = true;
+                nextButton.hidden = true;
+            }
+
+            previousButton.addEventListener("click", () => {
+                if (currentIndex > 0) {
+                    showQuestion(currentIndex - 1);
+                }
+            });
+
+            nextButton.addEventListener("click", () => {
+                if (currentIndex === questions.length - 1) {
+                    showResult();
+                } else {
+                    showQuestion(currentIndex + 1);
+                }
+            });
+
+            restartButton.addEventListener("click", () => {
+                questions.forEach((question, index) => {
+                    const answerSelect =
+                        question.querySelector("[data-answer-select]");
+
+                    const status =
+                        question.querySelector("[data-answer-status]");
+
+                    answerSelect.value = "";
+                    status.textContent = "";
+                    status.className = "fib-status";
+                    results[index] = false;
+                });
+
+                showQuestion(0);
+            });
+
+            showQuestion(0);
+        }
+    </script>
+}

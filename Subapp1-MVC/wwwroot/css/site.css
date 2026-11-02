@@ -1,0 +1,1184 @@
+/* Loads the Poppins font used on the website. */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;1,500&display=swap');
+
+/* Dette er css-filen for css som er felles over flere views på siden */
+:root {
+  /* General page colours */
+  --farge-bakgrunn: #eee8ff;
+  --farge-bakgrunn-mork: #c9b8f5;
+  --farge-tekst: #1f2936;
+
+  /* QuizCraft sidebar colours */
+  --farge-sidebar: #111936;
+  --farge-sidebar-tekst: #e8eaf6;
+  --farge-sidebar-hover: #5b45e0;
+  --farge-sidebar-kant: #30395f;
+  --farge-skygge: rgb(17 25 54 / 20%);
+}
+
+
+body.dark-theme {
+  /* Dark page colours */
+  --farge-bakgrunn: #111827;
+  --farge-bakgrunn-mork: #252d4a;
+  --farge-tekst: #f1f5f9;
+
+  /* Dark QuizCraft sidebar colours */
+  --farge-sidebar: #0d132b;
+  --farge-sidebar-tekst: #e8eaf6;
+  --farge-sidebar-hover: #5b45e0;
+  --farge-sidebar-kant: #30395f;
+  --farge-skygge: rgb(0 0 0 / 30%);
+}
+
+
+
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+  background-color: var(--farge-bakgrunn);
+  font-family: "Poppins", sans-serif;
+  padding-left: 240px;
+  transition: padding-left 0.4s ease;
+  color: var(--farge-tekst);
+}
+
+/* Match the page spacing to the collapsed sidebar */
+body:has(.sidebar.collapsed) {
+  padding-left: 90px;
+}
+
+body:has(.sidebar.collapsed) .footer {
+  left: 90px;
+}
+
+.form-floating>.form-control-plaintext::placeholder,
+.form-floating>.form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating>.form-control-plaintext:focus::placeholder,
+.form-floating>.form-control:focus::placeholder {
+  text-align: start;
+}
+
+.home-placeholder-image {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  width: 100%;
+}
+
+.flashcard-carousel {
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+.flashcard-scene {
+  min-height: 280px;
+  perspective: 1000px;
+}
+
+.flashcard {
+  min-height: 280px;
+}
+
+.flashcard[hidden] {
+  display: none;
+}
+
+.flashcard-inner {
+  position: relative;
+  min-height: 280px;
+  transform-style: preserve-3d;
+  transition: transform 450ms ease;
+}
+
+.flashcard.is-flipped .flashcard-inner {
+  transform: rotateY(180deg);
+}
+
+.flashcard-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 0.375rem;
+  background: var(--bs-body-bg);
+  box-shadow: 0 0.25rem 0.75rem rgb(0 0 0 / 8%);
+  backface-visibility: hidden;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.flashcard-face p {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.flashcard-back {
+  transform: rotateY(180deg);
+  background: #e9f4ef;
+}
+
+.quiz-carousel {
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+.quiz-scene {
+  min-height: 480px;
+}
+
+.quiz-slide[hidden] {
+  display: none;
+}
+
+.quiz-answer-choice {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 64px;
+  padding: 1rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 0.375rem;
+  background: var(--bs-body-bg);
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.quiz-answer-choice:has(input:checked) {
+  border-color: var(--bs-primary);
+  background: #e8f3f0;
+}
+
+.quiz-answer-choice span {
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flashcard-inner {
+    transition: none;
+  }
+
+  .quiz-answer-choice {
+    transition: none;
+  }
+}
+
+
+
+/* Sidebar */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 240px;
+  background: var(--farge-sidebar);
+  border-right: 1px solid var(--farge-sidebar-kant);
+  box-shadow: 0 3px 9px var(--farge-skygge);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  transition: width 0.4s ease;
+}
+
+/* Sidebar header */
+.sidebar .sidebar-header {
+  display: flex;
+  padding: 20px 18px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--farge-sidebar-kant);
+}
+
+/* Logo and QuizCraft name */
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--farge-sidebar-tekst);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.sidebar-brand-text {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.sidebar-brand-text .brand-accent {
+  color: #8066ff;
+}
+
+
+.sidebar-header .header-logo {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+
+
+/* Shared styles for the mobile menu and sidebar arrow buttons */
+.site-nav .sidebar-toggle,
+.sidebar-header .sidebar-toggle {
+  height: 40px;
+  width: 40px;
+  border: none;
+  cursor: pointer;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--farge-sidebar-tekst);
+  background: var(--farge-sidebar-kant);
+  transition: 0.4s ease;
+  position: absolute;
+  right: 18px;
+}
+
+.site-nav .sidebar-toggle:hover,
+.sidebar-header .sidebar-toggle:hover {
+  background: var(--farge-sidebar-hover);
+}
+
+.site-nav .sidebar-toggle span,
+.sidebar-header .sidebar-toggle span {
+  font-size: 1.75rem;
+}
+
+
+/* Navigation area */
+.sidebar .sidebar-content {
+  padding: 20px 18px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--farge-sidebar-kant) transparent;
+}
+
+/* Menu list */
+.sidebar-content .menu-list {
+  display: flex;
+  gap: 4px;
+  flex-direction: column;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Menu links */
+.menu-list .menu-link {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+  padding: 12px 15px;
+  border-radius: 8px;
+  color: var(--farge-sidebar-tekst);
+  transition: 0.3s ease;
+}
+
+.menu-list .menu-link:is(:hover, .active) {
+  color: #fff;
+  background: var(--farge-sidebar-hover);
+}
+
+
+/* Collapsed sidebar width */
+.sidebar.collapsed {
+  width: 90px;
+}
+
+/* Fade the logo and QuizCraft name */
+.sidebar-header .sidebar-logo {
+  transition: opacity 0.4s ease;
+}
+
+/* Keep the logo visible when collapsed */
+.sidebar.collapsed .sidebar-header .sidebar-logo {
+  opacity: 1;
+  pointer-events: auto;
+  gap: 0;
+}
+
+/* Smaller arrow leaves room for the logo */
+.sidebar.collapsed .sidebar-header .sidebar-toggle {
+  height: 32px;
+  width: 28px;
+  right: 8px;
+  transform: none;
+}
+
+/* Hide only the QuizCraft name */
+.sidebar.collapsed .sidebar-brand-text {
+  display: none;
+}
+
+/* Fit the logo beside the arrow */
+.sidebar.collapsed .header-logo {
+  width: 30px;
+  height: 30px;
+}
+
+/* Animate and rotate the arrow */
+.sidebar-header .sidebar-toggle span {
+  transition: transform 0.4s ease;
+}
+
+.sidebar.collapsed .sidebar-toggle span {
+  transform: rotate(180deg);
+}
+
+/* Fade the menu text */
+.menu-link .menu-label {
+  transition: 0.3s ease;
+}
+
+.sidebar.collapsed .menu-link .menu-label {
+  opacity: 0;
+  pointer-events: none;
+}
+
+
+/* Sidebar footer */
+.sidebar .sidebar-footer {
+  padding: 20px 18px;
+  white-space: nowrap;
+  border-top: 1px solid var(--farge-sidebar-kant);
+}
+
+/* Theme button */
+.sidebar-footer .theme-toggle {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  padding: 0 15px;
+  display: flex;
+  align-items: center;
+  color: var(--farge-sidebar-tekst);
+  background: var(--farge-sidebar-kant);
+  transition: 0.3s ease;
+}
+
+.sidebar-footer .theme-toggle:hover {
+  background: var(--farge-sidebar-hover);
+}
+
+/* Moon icon and text */
+.theme-toggle .theme-label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.theme-toggle .theme-label .theme-text {
+  font-size: 1rem;
+  transition: opacity 0.4s 0.2s ease;
+}
+
+/* Switch background */
+.theme-toggle .theme-toggle-track {
+  height: 24px;
+  width: 48px;
+  position: relative;
+  border-radius: 999px;
+  margin-left: auto;
+  background: var(--farge-bakgrunn-mork);
+  transition: opacity 0.4s 0.2s ease, background-color 0.3s ease;
+}
+
+/* White circle inside the switch */
+.theme-toggle-track .theme-toggle-indicator {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  height: 18px;
+  width: 18px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.sidebar.collapsed .theme-toggle :where(.theme-text, .theme-toggle-track) {
+  width: 0;
+  opacity: 0;
+  transition: all 0.2s ease;
+}
+
+body.dark-theme .theme-toggle .theme-toggle-track {
+  background: var(--farge-sidebar-hover);
+}
+
+body.dark-theme .theme-toggle-track .theme-toggle-indicator {
+  transform: translateX(24px);
+}
+
+/* Mobile navigation bar */
+.site-nav {
+  display: none;
+  position: sticky;
+  top: 0;
+  padding: 15px 20px;
+  background: var(--farge-sidebar);
+  border-bottom: 1px solid var(--farge-sidebar-kant);
+}
+
+.site-nav .sidebar-toggle {
+  position: unset;
+}
+
+/* Small screens */
+@media (max-width: 768px) {
+
+  /* Remove the space reserved for the desktop sidebar */
+  body,
+  body:has(.sidebar.collapsed) {
+    padding-left: 0;
+  }
+
+  /* Keep the page footer aligned on mobile */
+  body .footer,
+  body:has(.sidebar.collapsed) .footer {
+    left: 0;
+    right: 0;
+  }
+
+  /* Dark overlay behind the open sidebar */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    opacity: 0;
+    pointer-events: none;
+    background: rgba(0, 0, 0, 0.6);
+    transition: 0.4s ease;
+  }
+
+  body:has(.sidebar:not(.collapsed))::before {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .site-nav {
+    display: block;
+  }
+
+  .sidebar {
+    position: fixed;
+    left: 0;
+    width: 270px;
+    height: 100%;
+    z-index: 20;
+    transition: left 0.4s ease;
+  }
+
+  .sidebar.collapsed {
+    left: -270px;
+    width: 270px;
+  }
+}
+
+/* ==== Home page: hero section ==== */
+
+/* Purple box at the top of the home page */
+.hero {
+  background: radial-gradient(circle at 80% 20%, #8066ff 0%, #3b2aa8 45%, #111936 100%);
+  color: #ffffff;
+  border-radius: 24px;
+  padding: 3rem;
+  margin-top: 1.5rem;
+}
+
+/* Small label above the title */
+.hero-chip {
+  display: inline-block;
+  background: rgb(255 255 255 / 15%);
+  border-radius: 999px;
+  padding: 0.25rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Big title */
+.hero-title {
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 1rem 0;
+}
+
+/* The yellow words in the title */
+.hero-highlight {
+  color: #ffd84d;
+}
+
+/* Text under title */
+.hero-text {
+  font-size: 1.15rem;
+  opacity: 0.9;
+  margin-bottom: 1.5rem;
+}
+
+/* Yellow main button */
+.hero-btn-primary {
+  background: #ffd84d;
+  color: #1f1300;
+  font-weight: 700;
+  border-radius: 14px;
+  padding: 0.75rem 1.5rem;
+}
+
+.hero-btn-primary:hover {
+  background: #ffcc1a;
+  color: #1f1300;
+}
+
+/* Button with white border */
+.hero-btn-outline {
+  border: 2px solid rgb(255 255 255 / 50%);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 14px;
+  padding: 0.65rem 1.4rem;
+}
+
+.hero-btn-outline:hover {
+  background: rgb(255 255 255 / 10%);
+  color: #ffffff;
+
+}
+
+/*Illustration on the right side */
+.hero-image {
+  max-width: 100%;
+  max-height: 260px;
+}
+
+/* Smaller hero on small screens */
+@media (max-width: 768px) {
+  .hero {
+    padding: 1.75rem;
+  }
+
+  .hero-title {
+    font-size: 2rem;
+  }
+}
+
+/* Keep the sidebar and page spacing still during page loading. */
+html.sidebar-loading .sidebar,
+html.sidebar-loading .sidebar *,
+html.sidebar-loading body,
+html.sidebar-loading .footer {
+  transition: none !important;
+}
+
+/* ======== MODULES PAGE ============= */
+
+/* Main page background */
+.module-page {
+    background-image: url('/images/module-background.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 650px;
+    padding: 30px;
+    margin: 0;
+    border-radius: 0;
+}
+
+/* =========== MODULE LAYOUT ================= */
+
+/* Learning path grid */
+.module-path {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 20px;
+    row-gap: 65px;
+    align-items: start;
+    margin-top: 35px;
+}
+
+/* Individual module positions */
+.module-position {
+    position: relative;
+    z-index: 1;
+}
+
+/* Zigzag layout */
+.module-position-4 {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+.module-position-5 {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.module-position-6 {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.module-position-7 {
+    grid-column: 1;
+    grid-row: 3;
+}
+
+.module-position-8 {
+    grid-column: 2;
+    grid-row: 3;
+}
+
+.module-position-9 {
+    grid-column: 3;
+    grid-row: 3;
+}
+
+.module-position-10 {
+    grid-column: 3;
+    grid-row: 4;
+}
+
+.module-position-11 {
+    grid-column: 2;
+    grid-row: 4;
+}
+
+/* ==============================
+   MODULE DESIGN
+================================= */
+
+/* Module label, icon and stars */
+.module-level {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Module number label */
+.module-label {
+    background: #5b45e0;
+    color: white;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 3px 10px rgba(45, 31, 120, 0.15);
+}
+
+/* Module circle */
+.module-circle {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: #eae5ff;
+    border: 3px solid #7561ef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #5b45e0;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Module icon */
+.module-circle .material-symbols-outlined {
+    font-size: 26px;
+}
+
+/* Unlocked module hover */
+.module-circle:not(.module-locked):hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(91, 69, 224, 0.3);
+}
+
+/* Locked modules */
+.module-locked {
+    background: #f4f1ff;
+    border-color: #c9c3dd;
+    color: #9290a8;
+    opacity: 0.75;
+    cursor: not-allowed;
+}
+
+.module-locked:hover {
+    transform: none;
+}
+
+/* Module stars */
+.module-stars {
+    color: #77718f;
+    font-size: 24px;
+    font-weight: 600;
+    text-shadow: 0 1px 3px rgba(255, 255, 255, 0.9);
+}
+
+/* ==============================
+   MODULE PATH LINE
+================================= */
+
+/* SVG path container */
+.module-path-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    overflow: visible;
+}
+
+/* Dashed white path */
+
+/* Shared styling for the module path */
+.module-path-line path {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Gray road for locked modules */
+.module-road-locked {
+    stroke: #b8b8c5;
+    stroke-width: 35;
+}
+
+/* Purple road for unlocked modules*/
+.module-road-unlocked {
+    stroke: #c5b8ff;
+    stroke-width: 35;
+}
+
+
+/* White dashed line on top */
+.module-road-dashes {
+    stroke: white;
+    stroke-width: 3;
+    stroke-dasharray: 8 8;
+}
+
+/* ==============================
+   HEADER & PROGRESS
+================================= */
+
+/* Welcome section */
+.module-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.module-welcome {
+    flex: 1;
+}
+
+.module-greeting {
+    color: #5b45e0;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.module-welcome h1 {
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.module-description {
+    color: #59566f;
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+/* Progress card */
+.module-progress-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: white;
+    padding: 18px 22px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Progress statistics */
+.module-progress-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.module-progress-item + .module-progress-item {
+    border-left: 1px solid #e5e2f3;
+    padding-left: 18px;
+}
+
+.module-progress-item strong {
+    font-size: 15px;
+    color: #222443;
+}
+
+.module-progress-item p {
+    font-size: 11px;
+    color: #77769a;
+    margin: 0;
+}
+
+/* Circular progress indicator */
+.module-progress-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 6px solid #e6e2fa;
+    border-top-color: #6550ed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #222443;
+    flex-shrink: 0;
+}
+
+/* Progress icons */
+.progress-star {
+    color: #f5b942;
+    font-size: 30px;
+}
+
+.progress-chart {
+    color: #6550ed;
+    font-size: 30px;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================= */
+
+/* Tablet */
+@media (max-width: 900px) {
+    .module-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .module-progress-card {
+        justify-content: space-around;
+        flex-wrap: wrap;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .module-path {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .module-position {
+        grid-column: 1 !important;
+        grid-row: auto !important;
+    }
+
+    .module-path-line {
+        display: none;
+    }
+}
+
+/* Keep navigation above the module page */
+body:has(.module-page) .site-nav {
+    z-index: 5;
+}
+
+
+/* ==== Home page: modules section ==== */
+
+/* Section heading */
+.section-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+/* Text under the heading */
+.section-subtitle {
+  color: #6b6390;
+  margin-bottom: 1.25rem;
+}
+
+/* Link to see all modules */
+.section-link {
+  color: #5b45e0;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.section-link:hover {
+  text-decoration: underline;
+}
+
+/* White card for each module */
+.module-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 6px 18px rgb(60 40 140 / 10%);
+  height: 100%;
+}
+
+/* Badge and text side by side */
+.module-head {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+/* Coloured square with module number */
+.module-badge {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: #5b45e0;
+  color: #ffffff;
+  font-size: 1.4rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Module name */
+.module-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+/* Short description  */
+.module-text {
+  color: #6b6390;
+  font-size: 0.9rem;
+  margin-bottom: 0;
+}
+
+/* Bottom row: games count left, button right */
+.module-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.25rem;
+}
+
+/* "4 games" text */
+.module-games {
+  color: #6b6390;
+  font-size: 0.9rem;
+}
+
+/* Purple "Open" button */
+.module-btn {
+  background: #5b45e0;
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 14px;
+  padding: 0.5rem 1.25rem;
+}
+
+/* Button hover effect */
+.module-btn:hover {
+  background: #4a36c9;
+  color: #ffffff;
+}
+
+/* Locked card: greyed out  */
+.module-card-locked {
+  background: transparent;
+  border: 2px dashed #d6cff3;
+  box-shadow: none;
+}
+
+.module-card-locked .module-badge {
+  background: #c9c4dc;
+}
+
+.module-card-locked .module-title,
+.module-card-locked .module-text,
+.module-card-locked .module-games {
+  color: #a39dba;
+}
+
+/* Dark mode: module cards */
+body.dark-theme .module-card {
+  background: #1c2340;
+}
+
+body.dark-theme .section-subtitle,
+body.dark-theme .module-text,
+body.dark-theme .module-games {
+  color: #b8b3d6;
+}
+
+body.dark-theme .module-card-locked {
+  background: transparent;
+  border-color: #3a4270;
+}
+
+body.dark-theme .module-card-locked .module-badge {
+  background: #3a4270;
+}
+
+body.dark-theme .module-card-locked .module-title,
+body.dark-theme .module-card-locked .module-text,
+body.dark-theme .module-card-locked .module-games {
+  color: #6e6a8f;
+}
+
+body.dark-theme .section-link {
+  color: #b8a9ff;
+}
+
+/* ==== Home page: how it works ==== */
+
+/* Dark purple box, same style as the hero */
+.how-section {
+  background: radial-gradient(circle at 80% 20%, #8066ff 0%, #3b2aa8 45%, #111936 100%);
+  color: #ffffff;
+  border-radius: 24px;
+  padding: 2.5rem;
+  margin-bottom: 2rem;
+}
+
+/* Heading inside the box */
+.how-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+/* Text under heading */
+.how-subtitle {
+  color: #d9d3ff;
+  margin-bottom: 2rem;
+}
+
+/* Center the content in each step */
+.how-step {
+  text-align: center;
+}
+
+/* Round coloured circle with an icon */
+.how-node {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: 4px solid #ffffff;
+  box-shadow: 0 6px 0 rgb(0 0 0 / 25%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 0.75rem;
+}
+
+/* Bigger icon inside the circle */
+.how-node .material-symbols-outlined {
+  font-size: 2.2rem;
+}
+
+/* One colour per step */
+.how-node-purple { background: #5b45e0; }
+.how-node-pink   { background: #e0457b; }
+.how-node-teal   { background: #13918a; }
+.how-node-yellow { background: #ffd84d; color: #1f1300; }
+
+/* Small yellow "STEP 1" label */
+.how-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #ffd84d;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.25rem;
+}
+
+/* Step title */
+.how-step-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin-bottom: 0.35rem;
+}
+
+/* Short description */
+.how-step-text {
+  color: #d9d3ff;
+  font-size: 0.9rem;
+  margin-bottom: 0;
+}
+
+/* Dashed part behind the circles (avalible on large screens) */
+@media (min-width: 992px) {
+  .how-path {
+    position: relative;
+  }
+
+  .how-path::before {
+    content: "";
+    position:absolute;
+    top: calc(1.5rem + 40px);
+    left: 12.5%;
+    right: 12.5%;
+    border-top: 4px dashed rgb(255 255 255 / 35%);
+  }
+
+  .how-node {
+    position: relative;
+    z-index: 1;
+  }
+
+  }
+

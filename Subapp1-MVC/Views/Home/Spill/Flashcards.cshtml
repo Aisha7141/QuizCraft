@@ -1,0 +1,210 @@
+@model List<WebApp.Models.FlashCard>
+@{
+    ViewData["Title"] = "Flashcards";
+}
+
+
+<div class="fc-page">
+
+    <header class="fc-header">
+        @if (Model.Count > 0)
+        {
+            <div class="fc-progress">
+                <div class="fc-progress-top">
+                    <span class="fc-star">★</span>
+                    <span>
+                        Card <span data-current-card>1</span>
+                        of @Model.Count
+                    </span>
+                </div>
+
+                <div class="fc-progress-track">
+                    <div class="fc-progress-fill" data-progress-fill></div>
+                </div>
+            </div>
+        }
+    </header>
+
+    <div class="fc-heading">
+        <h1>Flash<span>cards</span></h1>
+    </div>
+
+    @if (Model.Count > 0)
+    {
+        <section class="flashcard-carousel"
+                 data-flashcard-carousel
+                 aria-label="Flashcards">
+
+
+            <div class="flashcard-scene">
+                @for (var index = 0; index < Model.Count; index++)
+                {
+                    var flashcard = Model[index];
+
+                    <article class="flashcard"
+                             data-flashcard
+                             aria-label="Card @(index + 1)"
+                             hidden="@(index != 0)">
+
+                        <div class="flashcard-inner">
+                            <section class="flashcard-face flashcard-front"
+                                     data-question
+                                     aria-hidden="false">
+
+                                <div class="fc-face-icon" aria-hidden="true">?</div>
+                                <h2>Question</h2>
+                                <p>@flashcard.Question</p>
+
+                                <span class="fc-turn-hint">
+                                    Press “Flip card” to see the answer
+                                </span>
+                            </section>
+
+                            <section class="flashcard-face flashcard-back"
+                                     data-answer
+                                     aria-hidden="true">
+
+                                <div class="fc-face-icon" aria-hidden="true">★</div>
+                                <h2>Answer</h2>
+                                <p>@flashcard.Answer</p>
+
+                                <span class="fc-turn-hint">
+                                    Great job practicing!
+                                </span>
+                            </section>
+                        </div>
+                    </article>
+                }
+            </div>
+
+            <div class="fc-navigation">
+                <button class="fc-btn fc-btn-back"
+                        type="button"
+                        data-previous
+                        disabled>
+                    ← Previous
+                </button>
+
+                <button class="fc-btn fc-btn-flip"
+                        type="button"
+                        data-flip
+                        aria-pressed="false">
+                    ↻ Flip card
+                </button>
+
+                <button class="fc-btn fc-btn-next"
+                        type="button"
+                        data-next
+                        disabled="@(Model.Count == 1)">
+                    Next →
+                </button>
+            </div>
+        </section>
+
+        <div class="fc-tip">
+            <strong>✦ Remember:</strong>
+            Try to answer before you flip the card. That way you can test
+            what you remember without seeing the answer right away.
+        </div>
+    }
+    else
+    {
+        <div class="fc-empty">
+            <h2>No flashcards yet</h2>
+            <p>There are no flashcards in this module yet.</p>
+        </div>
+    }
+
+    <a class="fc-back-link"
+       asp-controller="Home"
+       asp-action="SpillModul"
+       asp-route-module="@ViewBag.Module">
+        ← Back to games
+    </a>
+</div>
+
+@section Scripts {
+    <script>
+        const carousel =
+            document.querySelector("[data-flashcard-carousel]");
+
+        if (carousel) {
+            const cards = Array.from(
+                carousel.querySelectorAll("[data-flashcard]")
+            );
+
+            const previousButton =
+                carousel.querySelector("[data-previous]");
+
+            const nextButton =
+                carousel.querySelector("[data-next]");
+
+            const flipButton =
+                carousel.querySelector("[data-flip]");
+
+            const currentCardLabel =
+                document.querySelector("[data-current-card]");
+
+            const progressFill =
+                document.querySelector("[data-progress-fill]");
+
+            let currentIndex = 0;
+
+            function showCard(index) {
+                currentIndex = index;
+
+                cards.forEach((card, cardIndex) => {
+                    card.hidden = cardIndex !== currentIndex;
+                    card.classList.remove("is-flipped");
+
+                    card.querySelector("[data-question]")
+                        .setAttribute("aria-hidden", "false");
+
+                    card.querySelector("[data-answer]")
+                        .setAttribute("aria-hidden", "true");
+                });
+
+                flipButton.setAttribute("aria-pressed", "false");
+
+                previousButton.disabled = currentIndex === 0;
+                nextButton.disabled = currentIndex === cards.length - 1;
+
+                currentCardLabel.textContent = currentIndex + 1;
+
+                progressFill.style.width =
+                    ((currentIndex + 1) / cards.length * 100) + "%";
+            }
+
+            previousButton.addEventListener("click", () => {
+                if (currentIndex > 0) {
+                    showCard(currentIndex - 1);
+                }
+            });
+
+            nextButton.addEventListener("click", () => {
+                if (currentIndex < cards.length - 1) {
+                    showCard(currentIndex + 1);
+                }
+            });
+
+            flipButton.addEventListener("click", () => {
+                const card = cards[currentIndex];
+                const isFlipped = card.classList.toggle("is-flipped");
+
+                card.querySelector("[data-question]")
+                    .setAttribute("aria-hidden", String(isFlipped));
+
+                card.querySelector("[data-answer]")
+                    .setAttribute("aria-hidden", String(!isFlipped));
+
+                flipButton.setAttribute("aria-pressed", String(isFlipped));
+
+                flipButton.textContent = isFlipped
+                    ? "↻ Show question"
+                    : "↻ Flip card";
+            });
+
+            showCard(0);
+        }
+    </script>
+}

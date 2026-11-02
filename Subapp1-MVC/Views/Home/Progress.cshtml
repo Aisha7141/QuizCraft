@@ -1,0 +1,188 @@
+@{
+    ViewData["Title"] = "My Progress";
+}
+
+<section class="progress-page">
+    <h1>My Progress</h1>
+    <p>Track your learning journey and see how far you have come.</p>
+    <!-- Example values until we connect real progress -->
+<div class="progress-summary">
+
+    <article class="summary-card">
+    <h2>Overall Progress</h2>
+
+    <div class="summary-content">
+        <div class="progress-ring">
+            <span>9%</span>
+        </div>
+
+        <div class="summary-details">
+            <strong>1 of 11</strong>
+            <p>modules completed</p>
+        </div>
+    </div>
+</article>
+
+    <article class="summary-card stars-card">
+    <h2>Total Stars</h2>
+
+    <div class="summary-content">
+        <span class="summary-star" aria-hidden="true">★</span>
+
+        <div class="summary-details">
+            <strong>6 / 55</strong>
+            <p>stars earned</p>
+        </div>
+    </div>
+</article>
+
+
+<article class="summary-card activities-card">
+    <h2>Activities Completed</h2>
+
+    <div class="summary-content">
+        <span class="activities-icon" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+        </span>
+
+        <div class="summary-details">
+            <strong>5</strong>
+            <p>activities finished</p>
+        </div>
+    </div>
+</article>
+
+
+<article class="summary-card current-module-card">
+    <h2>Current Module</h2>
+
+    <div class="summary-content">
+        <span class="module-icon material-symbols-rounded"
+                aria-hidden="true">menu_book</span>
+
+        <div class="summary-details">
+            <strong>Module 2</strong>
+            <p>Model-View-Controller (MVC)</p>
+        </div>
+    </div>
+
+    <a class="continue-button"
+        asp-controller="Home"
+        asp-action="SpillModul"
+        asp-route-module="2">
+        Continue Learning
+        <span aria-hidden="true">→</span>
+        </a>
+</article>
+</div> <!-- Ends the four summary cards -->
+
+<section class="module-progress">
+    <div class="module-progress-header">
+        <h2>Module Progress</h2>
+
+        <a asp-controller="Home" asp-action="Spill">
+            View all modules →
+        </a>
+    </div>
+    
+    <p class="progress-preview">
+    Your progress, stars and status will appear here once tracking is available.</p>
+
+    <div class="module-table-wrapper">
+        <table class="module-table">
+            <thead>
+                <tr>
+                    <th scope="col">Module</th>
+                    <th scope="col">Topic</th>
+                    <th scope="col">Progress</th>
+                    <th scope="col">Stars</th>
+                    <th scope="col">Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+    <!-- Progress, stars and status will be added with the backend -->
+    <tr>
+        <th scope="row">Module 1</th>
+        <td>Introduction</td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <th scope="row">Module 2</th>
+        <td>Model-View-Controller (MVC)</td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <th scope="row">Module 3</th>
+        <td>MVC Continued</td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <th scope="row">Module 4</th>
+        <td>Database Communication with Entity Framework</td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <th scope="row">Module 5</th>
+        <td>Entity Framework Continued</td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <th scope="row">Module 6</th>
+        <td>Accessibility and Usability</td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <th scope="row">Module 7</th>
+        <td>How to Work with AI</td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <th scope="row">Module 8</th>
+        <td>React: Building Components</td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <th scope="row">Module 9</th>
+        <td>React: HTTP GET, Conditional Rendering and TypeScript</td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <th scope="row">Module 10</th>
+        <td>React: HTTP POST, PUT and DELETE</td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <th scope="row">Module 11</th>
+        <td>React Recap and Exam Q&A</td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+</tbody>
+        </table>
+    </div>
+</section>
+</section>

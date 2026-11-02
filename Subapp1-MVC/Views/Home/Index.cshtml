@@ -1,0 +1,151 @@
+﻿@{
+    ViewData["Title"] = "Hjemmeside";
+}
+
+@* Hero: the first section the user sees on the home page*@
+<section class="hero">
+    <div class="row align-items-center g-4">
+        @*Left column: text and buttons*@
+        <div class="col-lg-7">
+            <span class="hero-chip">Gamification for ITPE3200</span>
+
+            <h1 class="hero-title">
+                Learn. Play. <span class="hero-highlight">Test yourself.</span>
+            </h1>
+
+            <p class="hero-text">
+                Each module is a new level with quizzes, flashcards and mini-games.
+                Answer correctly and see how much you know.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn hero-btn-primary" asp-controller="Home" asp-action="SpillModul" asp-route-module="1">▶ Start Module 1</a>
+                <a class="btn hero-btn-outline" asp-controller="Home" asp-action="Spill">See all modules</a>
+
+            </div>
+        </div>
+
+        @* Right column: illustration (hidden on small screens) *@
+        <div class="col-lg-5 text-center d-none d-lg-block">
+            <img src="~/images/hero-road-to-knowledge.svg" class="hero-image"
+                 alt="Person walking up a staircase of books" />
+        </div>
+
+    </div>
+</section>
+
+@* Modules: one card per module *@
+<section class="mt-5">
+    <div class="d-flex justify-content-between align-items-center">
+        <h2 class="section-title">Choose a module</h2>
+        <a class="section-link" asp-controller="Home" asp-action="Spill">See all modules &rarr;</a>
+    </div>
+    <p class="section-subtitle">Each module covers part of the course.</p>    
+
+    <div class="row g-4">
+        
+        @*Module 1 card *@
+        <div class="col-md-6 col-lg-4">
+            <div class="module-card">
+                <div class="module-head">
+                    <span class="module-badge">1</span>
+                    <div>
+                        <h3 class="module-title">Project Basics</h3>
+                        <p class="module-text">Project structure, Program.cs and MVC.</p>
+                    </div>
+                </div>
+                <div class="module-footer">
+                    <span class="module-games">4 games</span>
+                    <a class="btn module-btn" asp-controller="Home" asp-action="SpillModul" asp-route-module="1">Open &rarr;</a>
+                </div>
+                
+
+            </div>
+        </div>
+
+        @* Module 2 card *@
+        <div class="col-md-6 col-lg-4">
+            <div class="module-card">
+                <div class="module-head">
+                    <span class="module-badge">2</span>
+                    <div>
+                        <h3 class="module-title">MVC in Depth</h3>
+                        <p class="module-text">Controllers, Razor views and layouts.</p>
+                    </div>
+                </div>
+                <div class="module-footer">
+                    <span class="module-games">4 games</span>
+                    <a class="btn module-btn" asp-controller="Home" asp-action="SpillModul" asp-route-module="2">Open &rarr;</a>
+                </div>
+            </div>
+        </div>
+        
+    
+    @* Module 3 card: locked, coming soon *@
+        <div class="col-md-6 col-lg-4">
+            <div class="module-card module-card-locked">
+                <div class="module-head">
+                    <span class="module-badge">
+                        <span class="material-symbols-outlined">lock</span>
+                    </span>
+                    <div>
+                        <h3 class="module-title">Module 3</h3>
+                        <p class="module-text">Coming soon...</p>
+                    </div>
+                </div>
+                <div class="module-footer">
+                    <span class="module-games">New modules will be added by admin.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* How it works: four steps from module to score *@
+<section class="how-section mt-5">
+    <h2 class="how-title">How it works</h2>
+    <p class="how-subtitle">Follow the path - four steps to level up.</p>
+
+    <div class="row g-4 how-path">
+
+        @* Step 1 *@
+        <div class="col-md-6 col-lg-3 how-step">
+            <span class="how-node how-node-purple">
+                <span class="material-symbols-outlined">menu_book</span>
+            </span>
+            <p class="how-label">Step 1</p>
+            <h3 class="how-step-title">Choose a module</h3>
+            <p class="how-step-text">Each module covers part of the course.</p>
+        </div>
+
+        @* Step 2 *@
+        <div class="col-md-6 col-lg-3 how-step">
+            <span class="how-node how-node-pink">
+                <span class="material-symbols-outlined">local_library</span>
+            </span>
+            <p class="how-label">Step 2</p>
+            <h3 class="how-step-title">Read the material</h3>
+            <p class="how-step-text">Readings, videos and links for each module.</p>
+        </div>    
+
+        @* Step 3 *@
+        <div class="col-md-6 col-lg-3 how-step">
+            <span class="how-node how-node-teal">
+                <span class="material-symbols-outlined">sports_esports</span>
+            </span>
+            <p class="how-label">Step 3</p>
+            <h3 class="how-step-title">Play the games</h3>
+            <p class="how-step-text">Quiz, flashcards, fill in the blank and sort &amp; match.</p>
+        </div>  
+
+        @* Step 4 *@
+        <div class="col-md-6 col-lg-3 how-step">
+            <span class="how-node how-node-yellow">
+                <span class="material-symbols-outlined">emoji_events</span>
+            </span>
+            <p class="how-label">Step 4</p>
+            <h3 class="how-step-title">See your score</h3>
+            <p class="how-step-text">Get feedback and find out what to practice more.</p>
+        </div>      
+
+    </div>
+</section>

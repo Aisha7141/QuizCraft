@@ -1,0 +1,83 @@
+@model WebApp.ViewModels.Spill.FlashcardAdminViewModel
+@{
+    ViewData["Title"] = "Manage flashcards";
+}
+
+<nav aria-label="Breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Admin">Admin</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Flashcards</li>
+    </ol>
+</nav>
+
+<h1 class="mb-4">Manage flashcards</h1>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h2 class="h5 card-title mb-3">Create new flashcard</h2>
+        <form asp-controller="Admin" asp-action="CreateFlashcard" method="post">
+            <div class="mb-3">
+                <label asp-for="Module" class="form-label">Module</label>
+                <input asp-for="Module" type="number" min="1" class="form-control" />
+                <span asp-validation-for="Module" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Question" class="form-label">Question</label>
+                <input asp-for="Question" class="form-control" />
+                <span asp-validation-for="Question" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Answer" class="form-label">Answer</label>
+                <input asp-for="Answer" class="form-control" />
+                <span asp-validation-for="Answer" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Create flashcard</button>
+        </form>
+    </div>
+</div>
+
+<h2 class="h5 mb-3">Flashcards</h2>
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th scope="col">Id</th>
+                <th scope="col">Module</th>
+                <th scope="col">Question</th>
+                <th scope="col">Answer</th>
+                <th scope="col" class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Flashcards.Count > 0)
+            {
+                foreach (var item in Model.Flashcards)
+                {
+                    <tr>
+                        <td>@item.Id</td>
+                        <td>@item.Module</td>
+                        <td>@item.Question</td>
+                        <td>@item.Answer</td>
+                        <td class="text-end text-nowrap">
+                            <a class="btn btn-sm btn-outline-primary" asp-action="Update" asp-route-id="@item.Id">Edit</a>
+                            <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="5" class="text-center py-5">
+                        <h3 class="h5">No flashcards to show</h3>
+                        <p class="text-muted mb-0">Flashcards you create will appear here.</p>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

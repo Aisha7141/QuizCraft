@@ -1,0 +1,170 @@
+@model WebApp.ViewModels.Spill.QuizResultViewModel
+
+@{
+    ViewData["Title"] = "Result";
+
+    var percentage = Model.Total > 0
+        ? (int)Math.Round((double)Model.Score * 100 / Model.Total)
+        : 0;
+
+    var wrongCount = Math.Max(0, Model.Total - Model.Score);
+}
+
+
+
+<div class="result-page">
+
+    <header class="result-heading">
+        <h1>Quiz <span>complete!</span></h1>
+        <p>Well done – here is your result.</p>
+    </header>
+
+    <section class="result-summary" aria-label="Result summary">
+
+        <div class="result-main-score">
+            <div class="result-star" aria-hidden="true">★</div>
+
+            <div style="flex: 1; min-width: 0;">
+                <div class="result-score-number">
+                    @Model.Score of @Model.Total correct
+                </div>
+
+                <div class="result-progress-track"
+                     role="progressbar"
+                     aria-label="Quiz result"
+                     aria-valuemin="0"
+                     aria-valuemax="100"
+                     aria-valuenow="@percentage">
+                    <div class="result-progress-fill"
+                         style="width: @(percentage)%;">
+                    </div>
+                </div>
+
+                <div class="result-percentage">@percentage % correct</div>
+            </div>
+        </div>
+
+        <div class="result-stat result-stat-correct">
+            <strong>@Model.Score</strong>
+            <span>Correct answers</span>
+        </div>
+
+        <div class="result-stat result-stat-wrong">
+            <strong>@wrongCount</strong>
+            <span>Wrong answers</span>
+        </div>
+
+        <div class="result-stat result-stat-total">
+            <strong>@Model.Total</strong>
+            <span>Questions</span>
+        </div>
+
+    </section>
+
+    <div class="result-actions">
+        <a class="result-btn result-btn-retry"
+           asp-controller="Home"
+           asp-action="Quiz"
+           asp-route-module="@Model.Module">
+            ↻ Try again
+        </a>
+
+        <a class="result-btn result-btn-back"
+           asp-controller="Home"
+           asp-action="SpillModul"
+           asp-route-module="@Model.Module">
+            ← Back to games
+        </a>
+    </div>
+
+    <section aria-labelledby="result-review-title">
+
+        <header class="result-review-heading">
+            <div>
+                <h2 id="result-review-title">Answer review</h2>
+                <p>See what you answered and what the correct answer is.</p>
+            </div>
+        </header>
+
+        @if (Model.Items.Count > 0)
+        {
+            <div class="result-review-list">
+
+                @for (var i = 0; i < Model.Items.Count; i++)
+                {
+                    var item = Model.Items[i];
+
+                    <article class="result-item @(item.IsCorrect
+                        ? "result-item-correct"
+                        : "result-item-wrong")">
+
+                        <div class="result-item-number">
+                            @(i + 1)
+                        </div>
+
+                        <div class="result-item-icon"
+                             aria-label="@(item.IsCorrect ? "Correct answer" : "Wrong answer")">
+                            @(item.IsCorrect ? "✓" : "✕")
+                        </div>
+
+                        <div class="result-item-content">
+
+                            <h3 class="result-question">
+                                @item.Question
+                            </h3>
+
+                            <div class="result-answer-grid">
+
+                                <div class="result-answer">
+                                    <span class="result-answer-label">Your answer</span>
+
+                                    <span class="@(item.IsCorrect
+                                        ? "result-answer-your-correct"
+                                        : "result-answer-your-wrong")">
+                                        @(string.IsNullOrEmpty(item.YourAnswer)
+                                            ? "Not answered"
+                                            : item.YourAnswer)
+                                    </span>
+                                </div>
+
+                                @if (!item.IsCorrect)
+                                {
+                                    <div class="result-answer">
+                                        <span class="result-answer-label">
+                                            Correct answer
+                                        </span>
+
+                                        <span class="result-answer-correct">
+                                            @item.CorrectAnswer
+                                        </span>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="result-answer">
+                                        <span class="result-answer-label">
+                                            Result
+                                        </span>
+
+                                        <span class="result-answer-correct">
+                                            Correct! Well done.
+                                        </span>
+                                    </div>
+                                }
+
+                            </div>
+                        </div>
+                    </article>
+                }
+
+            </div>
+        }
+        else
+        {
+            <div class="result-empty">
+                There are no answers to show.
+            </div>
+        }
+
+    </section>
+</div>
