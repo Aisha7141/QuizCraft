@@ -623,6 +623,12 @@ html.sidebar-loading .footer {
     padding: 30px;
     margin: 0;
     border-radius: 0;
+
+    /*extended the background to cover the spaces around the page*/
+    width: calc(100% 2rem);
+    margin-left: -1rem;
+    margin-right: -1rem;
+    margin-bottom: -1rem;
 }
 
 /* =========== MODULE LAYOUT ================= */
