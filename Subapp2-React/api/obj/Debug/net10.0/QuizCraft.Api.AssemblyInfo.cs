@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("QuizCraft.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+77eb365275480a04e28827e5af4903a82a05eb7e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2f59761bddc9306d687e01414b4e407939ecbd13")]
 [assembly: System.Reflection.AssemblyProductAttribute("QuizCraft.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("QuizCraft.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

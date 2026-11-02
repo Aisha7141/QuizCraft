@@ -1,6 +1,160 @@
-@QuizCraft.Api_HostAddress = http://localhost:5246
+### QuizCraft API - test requests (open in VS Code with the REST Client extension, or in Rider / Visual Studio)
+### 1. Run "Log in as admin" and copy the token into @adminToken below.
+### 2. Run "Register a player" and copy that token into @userToken.
 
-GET {{QuizCraft.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+@host = http://localhost:5290
+@adminToken = paste-admin-token-here
+@userToken = paste-user-token-here
+
+### ---------- Auth ----------
+
+### Log in as admin (seeded from appsettings.json)
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "userName": "admin", "password": "Admin123!" }
+
+### Register a player
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{ "userName": "player1", "email": "player1@example.com", "password": "secret1", "confirmPassword": "secret1" }
+
+### Who am I?
+GET {{host}}/api/auth/me
+Authorization: Bearer {{userToken}}
+
+### ---------- Playing (open for everyone) ----------
+
+### Quiz round for module 1 (no correct answers in the response)
+GET {{host}}/api/quizzes/play?module=1
+Authorization: Bearer {{userToken}}
+
+### Submit answers (use ids from the round above). Scored on the server.
+POST {{host}}/api/quizzes/submit
+Authorization: Bearer {{userToken}}
+Content-Type: application/json
+
+{
+  "module": 1,
+  "answers": [
+    { "questionId": 1, "answer": "To store static assets that can be served directly to the browser." },
+    { "questionId": 2, "answer": "Starts listening for incoming HTTP requests." }
+  ]
+}
+
+### My progress: points, passed and unlocked modules
+GET {{host}}/api/progress
+Authorization: Bearer {{userToken}}
+
+### My attempts
+GET {{host}}/api/progress/attempts
+Authorization: Bearer {{userToken}}
+
+### Other games
+GET {{host}}/api/flashcards/play?module=1
 
 ###
+GET {{host}}/api/fillinblanks/play?module=1
+
+###
+GET {{host}}/api/sortmatches/play?module=1
+
+### ---------- Search and filtering ----------
+
+### Search everything (module, text and type are all optional)
+GET {{host}}/api/search?module=1&text=view&type=Quiz
+
+### Materials: module + text + type
+GET {{host}}/api/materials?module=1&search=mvc&type=Reading
+
+### Flashcards: module + text
+GET {{host}}/api/flashcards?module=2&search=view
+
+### Tags (with number of quiz questions per tag)
+GET {{host}}/api/tags
+
+### ---------- Admin CRUD ----------
+
+### Quiz questions: module + text + tag (admin only, includes answers)
+GET {{host}}/api/quizzes?module=1&search=route&tagId=2
+Authorization: Bearer {{adminToken}}
+
+### Create a quiz question with tags
+POST {{host}}/api/quizzes
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "module": 3,
+  "question": "Which HTTP method is normally used to create a resource?",
+  "answer": "POST",
+  "alternative1": "GET",
+  "alternative2": "DELETE",
+  "alternative3": "HEAD",
+  "tagIds": [1, 2]
+}
+
+### Validation error example (400 with field errors)
+POST {{host}}/api/quizzes
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "module": 20, "question": "Hi", "answer": "A", "alternative1": "A", "alternative2": "", "alternative3": "C" }
+
+### Update a quiz question (replaces its tags)
+PUT {{host}}/api/quizzes/1
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "module": 1,
+  "question": "What is the main purpose of the wwwroot folder in an ASP.NET Core MVC project?",
+  "answer": "To store static assets that can be served directly to the browser.",
+  "alternative1": "To store database migration files.",
+  "alternative2": "To define controller routes.",
+  "alternative3": "To hold Razor view models.",
+  "tagIds": [1]
+}
+
+### Delete a quiz question
+DELETE {{host}}/api/quizzes/11
+Authorization: Bearer {{adminToken}}
+
+### Create a flashcard
+POST {{host}}/api/flashcards
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "module": 3, "question": "What does REST stand for?", "answer": "Representational State Transfer." }
+
+### Create a fill-in-the-blank (needs exactly one ____)
+POST {{host}}/api/fillinblanks
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "module": 3, "question": "A ____ returns data as JSON instead of HTML.", "answer": "Web API", "alternative1": "View", "alternative2": "Layout", "alternative3": "Partial view" }
+
+### Create a sort & match pair
+POST {{host}}/api/sortmatches
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "module": 2, "term": "Controller", "definition": "Handles requests and decides what to return." }
+
+### Create a material
+POST {{host}}/api/materials
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "module": 2, "order": 1, "title": "MVC overview", "type": "Reading", "url": "https://learn.microsoft.com/aspnet/core/mvc/overview" }
+
+### Create a tag
+POST {{host}}/api/tags
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "name": "Entity Framework" }
+
+### OpenAPI document
+GET {{host}}/openapi/v1.json

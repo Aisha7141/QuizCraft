@@ -1,4 +1,4 @@
-namespace QuizCraft.Api.Models; 
+namespace QuizCraft.Api.Models;
 
 public static class Roles
 {

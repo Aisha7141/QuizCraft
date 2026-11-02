@@ -2,15 +2,19 @@ using Microsoft.EntityFrameworkCore;
 
 namespace QuizCraft.Api.Models;
 
+// Runs at startup: applies migrations and fills the game database with starter content.
+// Every block checks first, so running it again never creates duplicates.
 public static class DBInit
 {
-    public static void Seed(IApplicationBuilder app)
+    public static async Task SeedAsync(IServiceProvider services)
     {
-        using var ServiceScope = app.ApplicationServices.CreateScope();
-        SpillDbContext context = ServiceScope.ServiceProvider.GetRequiredService<SpillDbContext>();
-        context.Database.Migrate();
+        using var serviceScope = services.CreateScope();
+        var context = serviceScope.ServiceProvider.GetRequiredService<SpillDbContext>();
+        var logger = serviceScope.ServiceProvider.GetRequiredService<ILoggerFactory>().CreateLogger("DBInit");
 
-        if (!context.Spill.Any(f => f.Module == 1))
+        await context.Database.MigrateAsync();
+
+        if (!await context.Spill.AnyAsync(f => f.Module == 1))
         {
             context.Spill.AddRange(
                 new FlashCard { Question = "What is the purpose of the wwwroot folder in an ASP.NET Core MVC project?", Answer = "It is the public folder used to store and serve static assets directly to the browser.", Module = 1 },
@@ -19,42 +23,22 @@ public static class DBInit
                 new FlashCard { Question = "What is the purpose of _ViewStart.cshtml?", Answer = "It sets default layout configurations (such as Layout = \"_Layout\";) for views before individual .cshtml files are executed.", Module = 1 },
                 new FlashCard { Question = "What function does Dependency Injection (DI) serve during the application building phase in Program.cs?", Answer = "It provides a way to inject dependencies into classes, making the code more modular and easier to test.", Module = 1 }
             );
-            context.SaveChanges();
+            await context.SaveChangesAsync();
         }
 
-        if (!context.Spill.Any(f => f.Module == 2))
+        if (!await context.Spill.AnyAsync(f => f.Module == 2))
         {
             context.Spill.AddRange(
-                new FlashCard { 
-                Question = "What is a dynamic web application?", 
-                Answer = "A web application where content can change based on data or user interaction.", 
-                Module = 2 
-                },
-                new FlashCard { 
-                Question = "What pattern separates an application into Model, View, and Controller?", 
-                Answer = "MVC (Model-View-Controller).", 
-                Module = 2 
-                },
-                new FlashCard { 
-                Question = "What is the role of the View in MVC", 
-                Answer = "The View is responsible for displaying the user interface.", 
-                Module = 2 
-                },
-                new FlashCard { 
-                Question = "What is ViewModel used for?", 
-                Answer = "A ViewModel is used to pass specifically prepared data from a controller to a view.", 
-                Module = 2 
-                },
-                new FlashCard { 
-                Question = "What is a partial view?", 
-                Answer = "A partial view is a reusable section of a view.", 
-                Module = 2 
-                }
+                new FlashCard { Question = "What is a dynamic web application?", Answer = "A web application where content can change based on data or user interaction.", Module = 2 },
+                new FlashCard { Question = "What pattern separates an application into Model, View, and Controller?", Answer = "MVC (Model-View-Controller).", Module = 2 },
+                new FlashCard { Question = "What is the role of the View in MVC", Answer = "The View is responsible for displaying the user interface.", Module = 2 },
+                new FlashCard { Question = "What is ViewModel used for?", Answer = "A ViewModel is used to pass specifically prepared data from a controller to a view.", Module = 2 },
+                new FlashCard { Question = "What is a partial view?", Answer = "A partial view is a reusable section of a view.", Module = 2 }
             );
-            context.SaveChanges();
+            await context.SaveChangesAsync();
         }
 
-        if (!context.Quiz.Any(q => q.Module == 1))
+        if (!await context.Quiz.AnyAsync(q => q.Module == 1))
         {
             context.Quiz.AddRange(
                 new Quiz
@@ -103,9 +87,10 @@ public static class DBInit
                     Module = 1
                 }
             );
-            context.SaveChanges();
+            await context.SaveChangesAsync();
         }
-        if (!context.Quiz.Any(q => q.Module == 2))
+
+        if (!await context.Quiz.AnyAsync(q => q.Module == 2))
         {
             context.Quiz.AddRange(
                 new Quiz
@@ -153,151 +138,46 @@ public static class DBInit
                     Alternative3 = "A CSS file used by only one page.",
                     Module = 2
                 }
-                
             );
-            context.SaveChanges();
+            await context.SaveChangesAsync();
         }
 
-        
-        if (!context.FillInBlanks.Any(f => f.Module == 1))
-    {
-        context.FillInBlanks.AddRange(
-            new FillInBlank
-            {
-                Question = "The ____ folder in an ASP.NET Core MVC project is used to store and serve static asset directly to the browser.",
-                Answer = "wwwroot",
-                Alternative1 = "Views",
-                Alternative2 = "Controllers",
-                Alternative3 = "Models",
-                Module = 1
-            },
-            new FillInBlank
-            {
-                Question = "The ____ file in the Views/Shared folder acts as a global master layout template for views.",
-                Answer = "_Layout.cshtml",
-                Alternative1 = "_ViewStart.cshtml",
-                Alternative2 = "_ViewImports.cshtml",
-                Alternative3 = "Program.cs",
-                Module = 1
-            },
-            new FillInBlank
-            {
-                Question = "The ____ file sets the default layout configuration for views.",
-                Answer = "_ViewStart.cshtml",
-                Alternative1 = "_Layout.cshtml",
-                Alternative2 = "_ViewImports.cshtml",
-                Alternative3 = "Program.cs",
-                Module = 1
-            },
-            new FillInBlank
-            {
-                Question = "ASP.NET Core uses Dependency ____ to provide dependencies to classes.",
-                Answer = "Injection",
-                Alternative1 = "Routing",
-                Alternative2 = "Configuration",
-                Alternative3 = "Validation",
-                Module = 1
-            },
-            new FillInBlank
-            {
-                Question = "In the default MVC route, {id?} means that the id parameter is ____.",
-                Answer = "optional",
-                Alternative1 = "required",
-                Alternative2 = "default",
-                Alternative3 = "static",
-                Module = 1
-            }
-
-        );
-
-        context.SaveChanges();
-    }
-
-    if (!context.FillInBlanks.Any(f => f.Module == 2))
-    {
-        context.FillInBlanks.AddRange(
-            new FillInBlank
-            {
-                Question = "A web application where the content can change based on data or user interaction is called a ____ web application.",
-                Answer = "dynamic",
-                Alternative1 = "static",
-                Alternative2 = "local",
-                Alternative3 = "fixed",
-                Module = 2
-            },
-            new FillInBlank
-            {
-                Question = "The ____ pattern separates an application into Model, View, and Controller.",
-                Answer = "MVC",
-                Alternative1 = "API",
-                Alternative2 = "HTTP",
-                Alternative3 = "HTML",
-                Module = 2
-            },
-            new FillInBlank
-            {
-                Question = "In MVC, the ____ is responsible for displaying the user interface.",
-                Answer = "View",
-                Alternative1 = "Model",
-                Alternative2 = "Controller",
-                Alternative3 = "Database",
-                Module = 2
-            },
-            new FillInBlank
-            {
-                Question = "A ____ is used to pass specifically prepared data from a controller to a view.",
-                Answer = "ViewModel",
-                Alternative1 = "Controller",
-                Alternative2 = "Partial View",
-                Alternative3 = "Layout",
-                Module = 2
-            },
-            new FillInBlank
-            {
-                Question = "A reusable section of a view is called a ____ view.",
-                Answer = "partial",
-                Alternative1 = "dynamic",
-                Alternative2 = "layout",
-                Alternative3 = "controller",
-                Module = 2
-            }
-        );
-
-        context.SaveChanges();
-    }
-
-
-
-    if (!context.SortMatches.Any(s => s.Module == 1))
-    {
-            context.SortMatches.AddRange(
-                new SortMatch
-                {
-                    Term = "HTML",
-                    Definition = "Used to structure content on web pages.",
-                    Module = 1
-                },
-                new SortMatch
-                {
-                    Term = "CSS",
-                    Definition = "Used to style and design web pages.",
-                    Module = 1
-                },
-                new SortMatch
-                {
-                    Term = "MVC",
-                    Definition = "A pattern that separates an application into Model, View and Controller.",
-                    Module = 1
-                }
+        if (!await context.FillInBlanks.AnyAsync(f => f.Module == 1))
+        {
+            context.FillInBlanks.AddRange(
+                new FillInBlank { Question = "The ____ folder in an ASP.NET Core MVC project is used to store and serve static asset directly to the browser.", Answer = "wwwroot", Alternative1 = "Views", Alternative2 = "Controllers", Alternative3 = "Models", Module = 1 },
+                new FillInBlank { Question = "The ____ file in the Views/Shared folder acts as a global master layout template for views.", Answer = "_Layout.cshtml", Alternative1 = "_ViewStart.cshtml", Alternative2 = "_ViewImports.cshtml", Alternative3 = "Program.cs", Module = 1 },
+                new FillInBlank { Question = "The ____ file sets the default layout configuration for views.", Answer = "_ViewStart.cshtml", Alternative1 = "_Layout.cshtml", Alternative2 = "_ViewImports.cshtml", Alternative3 = "Program.cs", Module = 1 },
+                new FillInBlank { Question = "ASP.NET Core uses Dependency ____ to provide dependencies to classes.", Answer = "Injection", Alternative1 = "Routing", Alternative2 = "Configuration", Alternative3 = "Validation", Module = 1 },
+                new FillInBlank { Question = "In the default MVC route, {id?} means that the id parameter is ____.", Answer = "optional", Alternative1 = "required", Alternative2 = "default", Alternative3 = "static", Module = 1 }
             );
+            await context.SaveChangesAsync();
+        }
 
-            context.SaveChanges();
-    }
+        if (!await context.FillInBlanks.AnyAsync(f => f.Module == 2))
+        {
+            context.FillInBlanks.AddRange(
+                new FillInBlank { Question = "A web application where the content can change based on data or user interaction is called a ____ web application.", Answer = "dynamic", Alternative1 = "static", Alternative2 = "local", Alternative3 = "fixed", Module = 2 },
+                new FillInBlank { Question = "The ____ pattern separates an application into Model, View, and Controller.", Answer = "MVC", Alternative1 = "API", Alternative2 = "HTTP", Alternative3 = "HTML", Module = 2 },
+                new FillInBlank { Question = "In MVC, the ____ is responsible for displaying the user interface.", Answer = "View", Alternative1 = "Model", Alternative2 = "Controller", Alternative3 = "Database", Module = 2 },
+                new FillInBlank { Question = "A ____ is used to pass specifically prepared data from a controller to a view.", Answer = "ViewModel", Alternative1 = "Controller", Alternative2 = "Partial View", Alternative3 = "Layout", Module = 2 },
+                new FillInBlank { Question = "A reusable section of a view is called a ____ view.", Answer = "partial", Alternative1 = "dynamic", Alternative2 = "layout", Alternative3 = "controller", Module = 2 }
+            );
+            await context.SaveChangesAsync();
+        }
 
-    
-    // Learning materials for module 1 (links to course pages on canvas)
-    
-        if (!context.Materials.Any(m => m.Module == 1))
+        if (!await context.SortMatches.AnyAsync(s => s.Module == 1))
+        {
+            context.SortMatches.AddRange(
+                new SortMatch { Term = "HTML", Definition = "Used to structure content on web pages.", Module = 1 },
+                new SortMatch { Term = "CSS", Definition = "Used to style and design web pages.", Module = 1 },
+                new SortMatch { Term = "MVC", Definition = "A pattern that separates an application into Model, View and Controller.", Module = 1 }
+            );
+            await context.SaveChangesAsync();
+        }
+
+        // Learning materials for module 1 (links to course pages on canvas)
+        if (!await context.Materials.AnyAsync(m => m.Module == 1))
         {
             context.Materials.AddRange(
                 new Material { Module = 1, Order = 1, Type = MaterialType.Lecture, Title = "Introduction (Quiz)", Url = "https://oslomet.instructure.com/courses/34659/pages/lecture-introduction-quiz?module_item_id=933246" },
@@ -309,11 +189,35 @@ public static class DBInit
                 new Material { Module = 1, Order = 7, Type = MaterialType.Reading, Title = "Introduction to GitHub (for collaboration and version control)", Url = "https://oslomet.instructure.com/courses/34659/pages/reading-introduction-to-github-for-collaboration-and-version-control?module_item_id=933252" },
                 new Material { Module = 1, Order = 8, Type = MaterialType.Info, Title = "How to learn the course", Url = "https://oslomet.instructure.com/courses/34659/pages/info-how-to-learn-the-course?module_item_id=933253" }
             );
-            context.SaveChanges();
+            await context.SaveChangesAsync();
         }
 
-    
-}
+        // Tags (many-to-many with Quiz). Each starter tag is linked to the quiz questions whose text matches one of its keywords.
+        if (!await context.Tags.AnyAsync())
+        {
+            var tagKeywords = new Dictionary<string, string[]>
+            {
+                ["Project structure"] = ["wwwroot", "Program.cs", "AddControllersWithViews"],
+                ["Routing"] = ["route", "{id?}"],
+                ["Middleware"] = ["middleware"],
+                ["Views"] = ["View", "_Layout", "partial"],
+                ["MVC basics"] = ["MVC", "dynamic web application", "ViewModel"],
+                ["Dependency injection"] = ["dependency injection", "AddControllersWithViews"]
+            };
 
+            var quizzes = await context.Quiz.ToListAsync();
+            foreach (var (name, keywords) in tagKeywords)
+            {
+                var tag = new Tag { Name = name };
+                tag.Quizzes.AddRange(quizzes.Where(quiz =>
+                    keywords.Any(keyword =>
+                        quiz.Question.Contains(keyword, StringComparison.OrdinalIgnoreCase) ||
+                        quiz.Answer.Contains(keyword, StringComparison.OrdinalIgnoreCase))));
+                context.Tags.Add(tag);
+            }
+            await context.SaveChangesAsync();
+        }
 
+        logger.LogInformation("Game database is migrated and seeded.");
+    }
 }

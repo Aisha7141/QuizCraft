@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using QuizCraft.Api.Models; // TODO: change to your project's namespace
+using QuizCraft.Api.Models;
 
-namespace QuizCraft.Api.Data; // TODO: change to your project's namespace
+namespace QuizCraft.Api.Data;
 
 // Runs at startup: makes sure the two roles exist and that there is at least one admin.
 public static class IdentitySeeder
@@ -57,6 +57,7 @@ public static class IdentitySeeder
                     string.Join(", ", result.Errors.Select(e => e.Description)));
                 return;
             }
+            logger.LogInformation("Seed admin {UserName} was created.", adminUserName);
         }
 
         if (!await userManager.IsInRoleAsync(admin, Roles.Admin))
