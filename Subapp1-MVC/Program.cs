@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using WebApp.Models;
 using Microsoft.AspNetCore.Identity;
 using WebApp.Data;
+using WebApp.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,6 +13,9 @@ builder.Services.AddDbContext<SpillDbContext>(options =>
     options.UseLazyLoadingProxies()
         .UseSqlite(
         builder.Configuration["ConnectionStrings:SpillDbContextConnection"]));
+
+// Repositories (Data Access Layer)
+builder.Services.AddScoped<IMaterialRepository, MaterialRepository>();
 
 // Database
 builder.Services.AddDbContext<WebApp.Data.ApplicationDbContext>(options =>
