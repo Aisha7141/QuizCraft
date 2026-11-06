@@ -1,0 +1,18 @@
+@model WebApp.ViewModels.Materials.MaterialIndexViewModel
+
+@{
+    ViewData["Title"] = "Materials";
+}
+
+<h1>Materials</h1>
+<p>Lecture @Model.CurrentModule</p>
+
+<ul>
+    @foreach (var material in Model.Materials)
+    {
+        <li>
+            @material.Type:
+            <a href="@material.Url" target="_blank" rel="noopener">@material.Title</a>
+        </li>    
+    } 
+</ul>    
