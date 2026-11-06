@@ -12,12 +12,12 @@ namespace WebApp.Models
     }
 
     // One learning resource for a module.
-    // Modules 1-11 follow the lectures, 12-13 are the extra sections.
+    // Module 0 is the FAQ, 1-11 follow the lectures, 12-13 are the extra sections.
     public class Material
     {
         public int Id { get; set; }
 
-        [Range(1, 13)]
+        [Range(0, 13)]
         public int Module { get; set; }
 
         // Position in the list, so material show in the same order as on Canvas.

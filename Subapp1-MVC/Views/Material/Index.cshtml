@@ -4,15 +4,59 @@
     ViewData["Title"] = "Materials";
 }
 
-<h1>Materials</h1>
-<p>Lecture @Model.CurrentModule</p>
+<h1 class="section-title">Materials</h1>
+<p class="section-subtitle">Study the material, then test yourself in the games.</p>
 
-<ul>
-    @foreach (var material in Model.Materials)
-    {
-        <li>
-            @material.Type:
-            <a href="@material.Url" target="_blank" rel="noopener">@material.Title</a>
-        </li>    
-    } 
-</ul>    
+<div class="row g-4">
+
+    <!-- Left: list of lectures -->
+    <div class="col-lg-3">
+        <nav class="lecture-list">
+
+            <!-- Start here (FAQ) -->
+            <a class="lecture-item @(Model.CurrentModule == 0 ? "lecture-item-active" : "")" asp-controller="Material"
+               asp-action="Index" asp-route-module="0">
+                <span class="lecture-number">?</span>
+                <span class="lecture-name">@LectureNames.All[0]</span>
+            </a>
+
+            <!-- Lectures 1-11 -->
+            <div class="lecture-sep">Lectures</div>
+            @for (int i = 1; i <= 11; i++)
+            {
+                <a class="lecture-item @(i == Model.CurrentModule ? "lecture-item-active" : "")" asp-controller="Material"
+                   asp-action="Index" asp-route-module="@i">
+                    <span class="lecture-number">@i.ToString("00")</span>
+                    <span class="lecture-name">@LectureNames.All[i]</span>
+                </a>
+            }
+
+            <!-- Extra sections 12-13 -->
+            <div class="lecture-sep">Extra</div>
+            @for (int i = 12; i <= 13; i++)
+            {
+                <a class="lecture-item @(i == Model.CurrentModule ? "lecture-item-active" : "")" asp-controller="Material"
+                   asp-action="Index" asp-route-module="@i">
+                    <span class="lecture-number">+</span>
+                    <span class="lecture-name">@LectureNames.All[i]</span>
+                </a>
+            }
+
+        </nav>
+        
+    </div>
+
+    <!-- Right: materials for the selected lecture -->
+    <div class="col-lg-9">
+        <ul>
+            @foreach (var material in Model.Materials)
+            {
+                <li>
+                    @material.Type:
+                    <a href="@material.Url" target="_blank" rel="noopener">@material.Title</a>
+                </li>
+            }
+        </ul>
+    </div>
+
+</div>
