@@ -146,7 +146,7 @@ return (
     </div>
   </section>
 
-<ModuleProgress/>
+<ModuleProgress token={token} />
 
   <section className="how-section" id="how-it-works">
     <div className="section-heading">
