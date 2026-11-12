@@ -2,6 +2,11 @@
 
 @{
     ViewData["Title"] = "Materials";
+    
+    // Small label over the lecture name
+    string label = "Lecture " + Model.CurrentModule;
+    if (Model.CurrentModule == 0) { label = "Start here"; }
+    if (Model.CurrentModule >= 12) { label = "Extra"; }
 }
 
 <h1 class="section-title">Materials</h1>
@@ -48,6 +53,12 @@
 
     <!-- Right: materials for the selected lecture -->
     <div class="col-lg-9">
+        <!-- Header: which lecture is open -->
+        <div class="lecture-head">
+            <small class="lecture-head-label">@label</small>
+            <h2 class="lecture-head-title">@LectureNames.All[Model.CurrentModule]</h2>
+        </div>        
+        
         <ul>
             @foreach (var material in Model.Materials)
             {
