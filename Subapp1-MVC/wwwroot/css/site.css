@@ -1281,3 +1281,32 @@ body.dark-theme .lecture-sep {
   color: #8a86ad;
   border-top-color: #2f3760;
 }
+
+/* Material page: header above the materials */
+.lecture-head {
+  background: #ddd6ff;
+  border-radius: 20px;
+  padding: 1rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.lecture-head-label {
+  font-size: .8rem;
+  color: #4a4368;
+}
+.lecture-head-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+body.dark-theme .lecture-head {
+  background: #2a2360;
+}
+
+body.dark-theme .lecture-head-label {
+  color: #b8b3d6;
+}
+
+
+
