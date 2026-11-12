@@ -1,4 +1,7 @@
+import { useState, useEffect } from 'react';
 import './App.css'
+import { getProgress } from './services/progressService';
+import ModuleProgress from './components/ModuleProgress';
 
 const modules = [
 {
@@ -52,6 +55,7 @@ description: 'Get feedback and find out what to practice more.',
 ]
 
 function App() {
+  
 return (
 <main className="page">
 <header className="navbar">
@@ -141,6 +145,8 @@ return (
       ))}
     </div>
   </section>
+
+<ModuleProgress/>
 
   <section className="how-section" id="how-it-works">
     <div className="section-heading">
