@@ -1,8 +1,29 @@
+import './ModuleProgress.css';
 // Temporary data to test the progress display.
+
 const moduleProgress = [
-    { module: 1, unlocked: true, passed: true },
-    { module: 2, unlocked: true, passed: false },
-    { module: 3, unlocked: false, passed: false }
+    {
+        module: 1,
+        unlocked: true,
+        passed: true,
+        bestPercentage: 100,
+        pointsEarned: 70
+    },
+    {
+        module: 2,
+        unlocked: true,
+        passed: false,
+        bestPercentage: 40,
+        pointsEarned: 0
+    },
+    {
+        module: 3,
+        unlocked: false,
+        passed: false,
+        bestPercentage: 0,
+        pointsEarned: 0
+    }
+
 ];
 
 function ModuleProgress() {
@@ -29,6 +50,10 @@ function ModuleProgress() {
                                 ? '🔓 Unlocked'
                                 : '🔒 Locked'}
                     </span>
+                    <div className="progress-details">
+                        <p>Best score: {item.bestPercentage}%</p>
+                        <p>Points earned: {item.pointsEarned}</p>
+                    </div>
                 </div>
             ))}
         </div>
