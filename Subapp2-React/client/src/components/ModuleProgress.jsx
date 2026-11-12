@@ -1,3 +1,5 @@
+import { useState, useEffect } from 'react';
+import { getProgress } from '../services/progressService';
 import './ModuleProgress.css';
 // Temporary data to test the progress display.
 
@@ -26,7 +28,44 @@ const moduleProgress = [
 
 ];
 
-function ModuleProgress() {
+function ModuleProgress({ token }) {
+    const [progress, setProgress] = useState(null);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState(null);
+
+    useEffect(() => {
+    if (!token) return;
+
+    let active = true;
+
+    async function loadProgress() {
+        setLoading(true);
+        setError(null);
+
+        try {
+            const data = await getProgress(token);
+
+            if (active) {
+                setProgress(data);
+            }
+        } catch {
+            if (active) {
+                setError('Could not load module progress.');
+            }
+        } finally {
+            if (active) {
+                setLoading(false);
+            }
+        }
+    }
+
+    loadProgress();
+
+    return () => {
+        active = false;
+    };
+}, [token]);
+
     return (
         <section className="module-progress">
             <h2>My Module Progress</h2>
