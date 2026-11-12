@@ -5,7 +5,7 @@
     
     // Small label over the lecture name
     string label = "Lecture " + Model.CurrentModule;
-    if (Model.CurrentModule == 0) { label = "Course info"; }
+    if (Model.CurrentModule == 0) { label = "Course"; }
     if (Model.CurrentModule >= 12) { label = "Extra"; }
 }
 
@@ -57,17 +57,25 @@
         <div class="lecture-head">
             <small class="lecture-head-label">@label</small>
             <h2 class="lecture-head-title">@LectureNames.All[Model.CurrentModule]</h2>
-        </div>        
-        
-        <ul>
-            @foreach (var material in Model.Materials)
+        </div>  
+
+        @if (Model.Materials.Count == 0)
+        {
+            <p class="lecture-empty">No materials available for this lecture yet.</p>
+        } 
+        else
             {
-                <li>
-                    @material.Type:
-                    <a href="@material.Url" target="_blank" rel="noopener">@material.Title</a>
-                </li>
-            }
-        </ul>
+            <ul>
+                @foreach (var material in Model.Materials)
+                {
+                    <li>
+                        @material.Type:
+                        <a href="@material.Url" target="_blank" rel="noopener">@material.Title</a>
+                    </li>
+                }
+            </ul>  
+        }   
+       
     </div>
 
 </div>

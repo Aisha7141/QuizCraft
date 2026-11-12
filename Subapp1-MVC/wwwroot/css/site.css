@@ -1308,5 +1308,18 @@ body.dark-theme .lecture-head-label {
   color: #b8b3d6;
 }
 
+/* Materials page: shown when a lecture has no materials */
+.lecture-empty {
+  border: 2px dashed #d6cff3;
+  border-radius: 16px;
+  padding: 1.25rem;
+  text-align: center;
+  color: #6b6390;
+}
+
+body.dark-theme .lecture-empty {
+  border-color: #3a4270;
+  color: #b8b3d6;
+}
 
 
