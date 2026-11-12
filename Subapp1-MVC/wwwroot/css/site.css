@@ -1250,3 +1250,34 @@ body.dark-theme .section-link {
   border-top: 1px solid #eee8ff;
 }
 
+/* Materials page - dark mode */
+body.dark-theme .lecture-list {
+  background: #1c2340;
+}
+
+body.dark-theme .lecture-item {
+  color: #e6e3f5;
+}
+
+body.dark-theme .lecture-item:hover {
+  background: #252d4a;
+}
+
+body.dark-theme .lecture-number {
+  color: #8a86ad;
+}
+
+body.dark-theme .lecture-item-active,
+body.dark-theme .lecture-item-active:hover {
+  background: #5b45e0;
+  color: #fff;
+}
+
+body.dark-theme .lecture-item-active .lecture-number {
+  color: #d9d3ff;
+}
+
+body.dark-theme .lecture-sep {
+  color: #8a86ad;
+  border-top-color: #2f3760;
+}
