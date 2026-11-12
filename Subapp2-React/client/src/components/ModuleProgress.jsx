@@ -11,18 +11,27 @@ function ModuleProgress() {
             <h2>My Module Progress</h2>
             <p>Track your progress through the modules.</p>
 
-            <div>
-                {moduleProgress.map((item) => (
-                    <p key={item.module}>
-                        Module {item.module}: {' '}
+        <div className="progress-grid">
+            {moduleProgress.map((item) => (
+                <div className="progress-card" key={item.module}>
+                    <h3>Module {item.module}</h3>
+
+                    <span className={
+                        item.passed
+                            ? 'progress-completed'
+                            : item.unlocked
+                                ? 'progress-unlocked'
+                                : 'progress-locked'
+                    }>
                         {item.passed
-                            ? '✅ Completed'
+                            ? '✓ Completed'
                             : item.unlocked
                                 ? '🔓 Unlocked'
                                 : '🔒 Locked'}
-                    </p>
-                ))}
-            </div>
+                    </span>
+                </div>
+            ))}
+        </div>
         </section>
     );
 }
