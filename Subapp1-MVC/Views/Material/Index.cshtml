@@ -64,16 +64,19 @@
             <p class="lecture-empty">No materials available for this lecture yet.</p>
         } 
         else
-            {
-            <ul>
+        {
+            <div class="material-rows">
                 @foreach (var material in Model.Materials)
                 {
-                    <li>
-                        @material.Type:
-                        <a href="@material.Url" target="_blank" rel="noopener">@material.Title</a>
-                    </li>
+                    <a class="material-row material-row-@material.Type.ToString().ToLower()"
+                       href="@material.Url" target="_blank" rel="noopener">
+                        <span class="material-type">@material.Type</span>
+                        <span class="material-title">@material.Title</span>
+                        <span class="material-open">Open ↗</span>
+                    </a>
                 }
-            </ul>  
+            </div>
+            <p class="material-note">Opens in Canvas (OsloMet login required)</p>
         }   
        
     </div>

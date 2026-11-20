@@ -1322,4 +1322,105 @@ body.dark-theme .lecture-empty {
   color: #b8b3d6;
 }
 
+/* Materials page: one row per material */
+.material-rows {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+
+.material-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: .65rem 1rem;
+  background: #fff;
+  border-left: 5px solid #5b45e0;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgb(60 40 140 / 6%);
+  color: #1d1640;
+  text-decoration: none;
+  transition: transform .15s;
+}
+
+.material-row:hover {
+  color: #1d1640;
+  transform: translateX(4px);
+}
+
+/* Small coloured label with the type */
+.material-type {
+  min-width: 72px;
+  flex-shrink: 0;
+  text-align: center;
+  font-size: .7rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: .2rem .5rem;
+}
+
+.material-title {
+  flex: 1;
+}
+
+.material-open {
+  flex-shrink: 0;
+  background: #1d1640;
+  color: #fff;
+  border-radius: 999px;
+  padding: .3rem .8rem;
+  font-size: .8rem;
+  font-weight: 600;
+}
+
+/* One colour per type: the left border and the label */
+.material-row-lecture { border-left-color: #5b45e0; }
+.material-row-lecture .material-type { background: #ece8ff; color: #5b45e0; }
+
+.material-row-demo { border-left-color: #13918a; }
+.material-row-demo .material-type { background: #dcf2f0; color: #0d6e69; }
+
+.material-row-reading { border-left-color: #e0457b; }
+.material-row-reading .material-type { background: #fde4ee; color: #b3245a; }
+
+.material-row-info { border-left-color: #d49a00; }
+.material-row-info .material-type { background: #fff4cf; color: #8a6200; }
+
+.material-note {
+  margin-top: .75rem;
+  font-size: .8rem;
+  color: #6b6390;
+}
+
+/* Materials rows – dark mode */
+body.dark-theme .material-row {
+  background: #1c2340;
+  color: #f1f5f9;
+  box-shadow: none;
+}
+
+body.dark-theme .material-row:hover {
+  color: #f1f5f9;
+}
+
+body.dark-theme .material-open {
+  background: #5b45e0;
+}
+
+body.dark-theme .material-row-lecture { border-left-color: #8a78ff; }
+body.dark-theme .material-row-lecture .material-type { background: #2e2766; color: #cfc6ff; }
+
+body.dark-theme .material-row-demo { border-left-color: #2cc2b8; }
+body.dark-theme .material-row-demo .material-type { background: #11403d; color: #9ff0e9; }
+
+body.dark-theme .material-row-reading { border-left-color: #ff6fa3; }
+body.dark-theme .material-row-reading .material-type { background: #4a2038; color: #ffc2d8; }
+
+body.dark-theme .material-row-info { border-left-color: #ffd84d; }
+body.dark-theme .material-row-info .material-type { background: #463a12; color: #ffe58a; }
+
+body.dark-theme .material-note {
+  color: #b8b3d6;
+}
+
 
