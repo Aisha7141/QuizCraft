@@ -7,6 +7,11 @@
     string label = "Lecture " + Model.CurrentModule;
     if (Model.CurrentModule == 0) { label = "Course"; }
     if (Model.CurrentModule >= 12) { label = "Extra"; }
+
+    // Small badge to the left of the lecture name: ?, 01-11 or +
+    string badge = Model.CurrentModule.ToString("00");
+    if (Model.CurrentModule == 0) { badge = "?"; }
+    if (Model.CurrentModule >= 12) { badge = "+"; }
 }
 
 <!-- Page banner -->
@@ -62,12 +67,20 @@
 
     <!-- Right: materials for the selected lecture -->
     <div class="col-lg-9">
-        <!-- Header: which lecture is open -->
+         <!-- Header: which lecture is open -->
         <div class="lecture-head">
-            <small class="lecture-head-label">@label</small>
-            <h2 class="lecture-head-title">@LectureNames.All[Model.CurrentModule]</h2>
-        </div>  
+            <span class="lecture-head-badge">@badge</span>
+            <div class="lecture-head-text">
+                <small class="lecture-head-label">@label</small>
+                <h2 class="lecture-head-title">@LectureNames.All[Model.CurrentModule]</h2>
+            </div>
 
+            @if (Model.Materials.Count > 0)
+            {
+                <span class="lecture-head-count">@Model.Materials.Count @(Model.Materials.Count == 1 ? "material" : "materials")</span>
+            }
+        </div>
+        
         @if (Model.Materials.Count == 0)
         {
             <p class="lecture-empty">No materials available for this lecture yet.</p>
