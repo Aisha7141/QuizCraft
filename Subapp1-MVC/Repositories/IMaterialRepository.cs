@@ -8,5 +8,10 @@ namespace WebApp.Repositories
     {
         // All materials for one module, same order as on Canvas
         Task<List<Material>> GetByModuleAsync(int module);
+        
+        // Materials for one module, filtered by type and search text (both optional)
+        Task<List<Material>> SearchAsync(int module, MaterialType? type, string? search);
+
     }
+
 }    

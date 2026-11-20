@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using WebApp.Repositories;
 using WebApp.ViewModels.Materials;
+using WebApp.Models;
 
 namespace WebApp.Controllers
 {
@@ -19,8 +20,8 @@ namespace WebApp.Controllers
             _logger = logger;
         }
 
-        // GET: /Material?module=1
-        public async Task<IActionResult> Index(int module = 1)
+        // GET: /Material?module=1&type=Demo&search=mvc
+        public async Task<IActionResult> Index(int module = 1, MaterialType? type = null, string? search = null)
         {
             // Only modules 0-13 exist
             if (module < 0 || module > 13)
@@ -38,12 +39,14 @@ namespace WebApp.Controllers
                     new { returnUrl = Url.Action(nameof(Index), new { module }) });
             }
 
-            var materials = await _materialRepository.GetByModuleAsync(module);
+            var materials = await _materialRepository.SearchAsync(module, type, search);
 
             var viewModel = new MaterialIndexViewModel
             {
                 CurrentModule  = module,
-                Materials = materials
+                Materials = materials,
+                Type = type,
+                Search = search
             };
 
 
