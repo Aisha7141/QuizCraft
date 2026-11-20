@@ -1373,7 +1373,7 @@ body.dark-theme .lecture-empty {
   font-weight: 600;
 }
 
-/* One colour per type: the left border and the label */
+/* One colour per type: left border and the label */
 .material-row-lecture { border-left-color: #5b45e0; }
 .material-row-lecture .material-type { background: #ece8ff; color: #5b45e0; }
 
@@ -1421,6 +1421,45 @@ body.dark-theme .material-row-info .material-type { background: #463a12; color: 
 
 body.dark-theme .material-note {
   color: #b8b3d6;
+}
+
+/* Materials page: banner at the top */
+.materials-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background: radial-gradient(circle at 85% 20%, #7c63ff 0%, #5b45e0 35%, #3a2aa8 100%);
+  color: #fff;
+  border-radius: 22px;
+  padding: 1.75rem 2rem;
+  margin: 1.5rem 0;
+}
+
+.materials-banner-label {
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #ffd84d;
+  margin-bottom: .25rem;
+}
+
+.materials-banner-title {
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.materials-banner-text {
+  color: #e4defd;
+  margin: .25rem 0 0;
+}
+
+/* Reuse the pink circle from "How it works", without its centering margin */
+.materials-banner .how-node {
+  margin: 0;
+  flex-shrink: 0;
 }
 
 
