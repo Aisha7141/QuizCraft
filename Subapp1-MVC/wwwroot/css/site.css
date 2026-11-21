@@ -1503,4 +1503,82 @@ body.dark-theme .material-note {
   flex-shrink: 0;
 }
 
+/* Materials page: type filter + search */
+.material-filter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-bottom: 1rem;
+}
+
+.material-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+.material-pill {
+  background: #fff;
+  color: #1d1640;
+  border-radius: 999px;
+  padding: .35rem .9rem;
+  font-size: .85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.material-pill:hover {
+  background: #ece8ff;
+  color: #1d1640;
+}
+
+.material-pill-active,
+.material-pill-active:hover {
+  background: #1d1640;
+  color: #fff;
+}
+
+.material-search {
+  width: 240px;
+  max-width: 100%;
+  background: #fff;
+  color: #1d1640;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  padding: .4rem 1rem;
+  font-size: .85rem;
+}
+
+.material-search:focus {
+  outline: none;
+  border-color: #5b45e0;
+}
+
+/* Filter + search – dark mode */
+body.dark-theme .material-pill {
+  background: #1c2340;
+  color: #e6e3f5;
+}
+
+body.dark-theme .material-pill:hover {
+  background: #252d4a;
+  color: #fff;
+}
+
+body.dark-theme .material-pill-active,
+body.dark-theme .material-pill-active:hover {
+  background: #5b45e0;
+  color: #fff;
+}
+
+body.dark-theme .material-search {
+  background: #1c2340;
+  color: #f1f5f9;
+}
+
+body.dark-theme .material-search::placeholder {
+  color: #8a86ad;
+}
 

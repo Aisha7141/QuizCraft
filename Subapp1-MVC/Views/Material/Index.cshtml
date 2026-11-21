@@ -80,10 +80,39 @@
                 <span class="lecture-head-count">@Model.Materials.Count @(Model.Materials.Count == 1 ? "material" : "materials")</span>
             }
         </div>
+            
+         <!-- Filter by type + search -->
+        <form class="material-filter" method="get" asp-controller="Material" asp-action="Index">
+            <input type="hidden" name="module" value="@Model.CurrentModule" />
+            @if (Model.Type != null)
+            {
+                <input type="hidden" name="type" value="@Model.Type" />
+            }
+
+            <div class="material-pills">
+                <a class="material-pill @(Model.Type == null ? "material-pill-active" : "")"
+                   asp-action="Index" asp-route-module="@Model.CurrentModule" asp-route-search="@Model.Search">All</a>
+                @foreach (var t in Enum.GetValues<MaterialType>())
+                {
+                    <a class="material-pill @(Model.Type == t ? "material-pill-active" : "")"
+                       asp-action="Index" asp-route-module="@Model.CurrentModule"
+                       asp-route-type="@t" asp-route-search="@Model.Search">@t</a>
+                }
+            </div>
+
+            <input class="material-search" type="search" name="search" value="@Model.Search"
+                   placeholder="Search in this lecture..." aria-label="Search materials" />
+        </form>
+
+
         
         @if (Model.Materials.Count == 0)
         {
-            <p class="lecture-empty">No materials available for this lecture yet.</p>
+            <p class="lecture-empty">
+                @(Model.Type == null && string.IsNullOrWhiteSpace(Model.Search)
+                    ? "No materials available for this lecture yet."
+                    : "No materials match your filter. Try All or another search.")
+            </p>
         } 
         else
         {
