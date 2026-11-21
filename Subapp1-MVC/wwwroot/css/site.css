@@ -1582,3 +1582,101 @@ body.dark-theme .material-search::placeholder {
   color: #8a86ad;
 }
 
+/* Materials admin: form and delete page */
+.material-form-page {
+  max-width: 760px;
+  margin: 1.5rem auto;
+}
+
+.material-back {
+  color: #5b45e0;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.material-form-title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin: .5rem 0 1rem;
+}
+
+.material-form {
+  background: #fff;
+  border-radius: 18px;
+  padding: 1.5rem;
+  box-shadow: 0 6px 20px rgb(60 40 140 / 8%);
+}
+
+.material-form-actions {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-top: 1.25rem;
+}
+
+.material-btn {
+  background: #5b45e0;
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: .55rem 1.3rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.material-btn:hover {
+  background: #4a36c9;
+  color: #fff;
+}
+
+.material-btn-danger {
+  background: #d63b5c;
+}
+
+.material-btn-danger:hover {
+  background: #b82e4b;
+}
+
+.material-btn-cancel {
+  color: #6b6390;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.material-delete-info {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: .4rem 1rem;
+  margin: 1rem 0 0;
+}
+
+.material-delete-info dt {
+  color: #6b6390;
+  font-weight: 600;
+}
+
+.material-delete-info dd {
+  margin: 0;
+}
+
+/* Admin form – dark mode */
+body.dark-theme .material-form {
+  background: #1c2340;
+  box-shadow: none;
+}
+
+body.dark-theme .material-form .form-control,
+body.dark-theme .material-form .form-select {
+  background: #111827;
+  color: #f1f5f9;
+  border-color: #2f3760;
+}
+
+body.dark-theme .material-back {
+  color: #b8a9ff;
+}
+
+body.dark-theme .material-btn-cancel,
+body.dark-theme .material-delete-info dt {
+  color: #b8b3d6;
+}

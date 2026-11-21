@@ -1,0 +1,67 @@
+@model WebApp.ViewModels.Materials.MaterialFormViewModel
+
+@{
+    bool isNew = Model.Id == 0;
+    ViewData["Title"] = isNew ? "Add material" : "Edit material";
+}
+
+<section class="material-form-page">
+    <a class="material-back" asp-action="Index" asp-route-module="@Model.Module">&larr; Back to materials</a>
+    <h1 class="material-form-title">@ViewData["Title"]</h1>
+
+    <form asp-action="@(isNew ? "Create" : "Edit")" method="post" class="material-form">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <input type="hidden" asp-for="Id" />
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="Module" class="form-label"></label>
+                <select asp-for="Module" class="form-select">
+                    @foreach (var lecture in LectureNames.All)
+                    {
+                        <option value="@lecture.Key">@lecture.Key - @lecture.Value</option>
+                    }
+                </select>
+                <span asp-validation-for="Module" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-3">
+                <label asp-for="Type" class="form-label"></label>
+                <select asp-for="Type" asp-items="Html.GetEnumSelectList<MaterialType>()" class="form-select"></select>
+            </div>
+
+            <div class="col-md-3">
+                <label asp-for="Order" class="form-label"></label>
+                <input asp-for="Order" class="form-control" />
+                <span asp-validation-for="Order" class="text-danger"></span>
+            </div>
+
+            <div class="col-12">
+                <label asp-for="Title" class="form-label"></label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div class="col-12">
+                <label asp-for="Url" class="form-label"></label>
+                <input asp-for="Url" class="form-control" placeholder="https://oslomet.instructure.com/..." />
+                <span asp-validation-for="Url" class="text-danger"></span>
+            </div>
+
+            <div class="col-12">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="material-form-actions">
+            <button type="submit" class="material-btn">@(isNew ? "Add material" : "Save changes")</button>
+            <a class="material-btn-cancel" asp-action="Index" asp-route-module="@Model.Module">Cancel</a>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

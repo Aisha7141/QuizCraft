@@ -1,0 +1,31 @@
+@model WebApp.ViewModels.Materials.MaterialFormViewModel
+
+@{
+    ViewData["Title"] = "Delete material";
+}
+
+<section class="material-form-page">
+    <a class="material-back" asp-action="Index" asp-route-module="@Model.Module">&larr; Back to materials</a>
+    <h1 class="material-form-title">Delete material</h1>
+
+    <div class="material-form">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <p>Are you sure you want to delete this material? This cannot be undone.</p>
+
+        <dl class="material-delete-info">
+            <dt>Title</dt>
+            <dd>@Model.Title</dd>
+            <dt>Type</dt>
+            <dd>@Model.Type</dd>
+            <dt>Lecture</dt>
+            <dd>@Model.Module - @LectureNames.All[Model.Module]</dd>
+        </dl>
+
+        <form asp-action="Delete" method="post" class="material-form-actions">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="material-btn material-btn-danger">Yes, delete</button>
+            <a class="material-btn-cancel" asp-action="Index" asp-route-module="@Model.Module">Cancel</a>
+        </form>
+    </div>
+</section>
