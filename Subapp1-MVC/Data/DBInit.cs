@@ -312,6 +312,22 @@ public static class DBInit
             context.SaveChanges();
         }
 
+        
+            // FAQ (module 0): course info pages on Canvas. The Zoom link is left out on purpose (it contains a password).
+            if (!context.Materials.Any(m => m.Module == 0))
+            {
+                context.Materials.AddRange(
+                    new Material { Module = 0, Order = 1, Type = MaterialType.Info, Title = "FAQ about Tools", Url = "https://oslomet.instructure.com/courses/34659/pages/faq-about-tools-last-updated-13-aug-2026?module_item_id=933236" },
+                    new Material { Module = 0, Order = 2, Type = MaterialType.Info, Title = "FAQ: Examination & Mandatory Assignments", Url = "https://oslomet.instructure.com/courses/34659/pages/faq-examination-and-mandatory-assignments-obligs-last-updated-25-august-2026?module_item_id=933801" },
+                    new Material { Module = 0, Order = 3, Type = MaterialType.Info, Title = "Using .gitignore to avoid unnecessary sync", Url = "https://oslomet.instructure.com/courses/34659/pages/info-using-gitignore-to-avoid-unnecessary-sync-between-group-members-push?module_item_id=933239" },
+                    new Material { Module = 0, Order = 4, Type = MaterialType.Reading, Title = "How to work as a group", Url = "https://oslomet.instructure.com/courses/34659/pages/reading-how-to-work-as-a-group?module_item_id=933242" },
+                    new Material { Module = 0, Order = 5, Type = MaterialType.Info, Title = "FAQ: Can I use Generative AI for the course?", Url = "https://oslomet.instructure.com/courses/34659/pages/faq-can-i-use-generative-ai-for-the-course?module_item_id=947706" },
+                    new Material { Module = 0, Order = 6, Type = MaterialType.Info, Title = "Project Documentation Template (2026H)", Url = "https://oslomet.instructure.com/courses/34659/pages/itpe3200-project-documentation-template-2026h-updated-27-oct-2026-regarding-discrepancy-of-unit-testing-number?module_item_id=946520" },
+                    new Material { Module = 0, Order = 7, Type = MaterialType.Reading, Title = "Detailed Explanations & Examples", Url = "https://oslomet.instructure.com/courses/34659/pages/detailed-explanations-and-examples?module_item_id=946527" }
+                );
+                context.SaveChanges();
+            }
+
     
 }
 
