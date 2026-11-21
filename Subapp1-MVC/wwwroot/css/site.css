@@ -1742,3 +1742,79 @@ body.dark-theme .footer.text-muted {
 .sidebar .nav-link:hover {
   color: #fff;
 }
+
+/* Guests: locked lectures and the "more" box */
+.lecture-item-locked {
+  color: #b3acd0;
+}
+
+.lecture-item-locked .lecture-number {
+  color: #cfc8e8;
+}
+
+.lecture-lock {
+  margin-left: auto;
+  font-size: 1rem;
+  color: #ef8fb2;
+}
+
+.lecture-more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .4rem;
+  margin: .5rem .25rem .25rem;
+  border: 2px dashed #d6cff3;
+  border-radius: 14px;
+  padding: .9rem;
+  text-align: center;
+  font-size: .85rem;
+  color: #6b6390;
+}
+
+/* Pink circle with the lock, same pink as the banner icon */
+.lecture-more-icon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fde4ee;
+  color: #e0457b;
+}
+
+.lecture-more-icon .material-symbols-outlined {
+  font-size: 1.4rem;
+}
+
+.lecture-more-title {
+  color: #1d1640;
+  font-size: .95rem;
+}
+
+body.dark-theme .lecture-item-locked {
+  color: #6e6a8f;
+}
+
+body.dark-theme .lecture-item-locked .lecture-number {
+  color: #4a4f73;
+}
+
+body.dark-theme .lecture-lock {
+  color: #ff6fa3;
+}
+
+body.dark-theme .lecture-more {
+  border-color: #3a4270;
+  color: #b8b3d6;
+}
+
+body.dark-theme .lecture-more-icon {
+  background: #4a2038;
+  color: #ff8aa8;
+}
+
+body.dark-theme .lecture-more-title {
+  color: #f1f5f9;
+}

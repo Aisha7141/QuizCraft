@@ -15,6 +15,11 @@
 
     // Only admins see the add, edit and delete buttons
     bool isAdmin = User.IsInRole(Roles.Admin);
+
+    
+    // Guests only see a short preview of the lecture list
+    bool isLoggedIn = User.Identity?.IsAuthenticated == true;
+    int lastLecture = isLoggedIn ? 11 : 3; 
 }
 
 <!-- Page banner -->
@@ -44,25 +49,49 @@
 
             <!-- Lectures 1-11 -->
             <div class="lecture-sep">Lectures</div>
-            @for (int i = 1; i <= 11; i++)
+
+             @for (int i = 1; i <= lastLecture; i++)
             {
-                <a class="lecture-item @(i == Model.CurrentModule ? "lecture-item-active" : "")" asp-controller="Material"
-                   asp-action="Index" asp-route-module="@i">
+                bool locked = !isLoggedIn && i > 1;
+                <a class="lecture-item @(i == Model.CurrentModule ? "lecture-item-active" : "") @(locked ? "lecture-item-locked" : "")"
+                   asp-controller="Material" asp-action="Index" asp-route-module="@i"
+                   title="@(locked ? "Log in to see this lecture" : "")">
                     <span class="lecture-number">@i.ToString("00")</span>
                     <span class="lecture-name">@LectureNames.All[i]</span>
+                    @if (locked)
+                    {
+                        <span class="material-symbols-outlined lecture-lock" aria-hidden="true">lock</span>
+                    }
                 </a>
             }
 
-            <!-- Extra sections 12-13 -->
-            <div class="lecture-sep">Extra</div>
-            @for (int i = 12; i <= 13; i++)
+             @if (isLoggedIn)
             {
-                <a class="lecture-item @(i == Model.CurrentModule ? "lecture-item-active" : "")" asp-controller="Material"
-                   asp-action="Index" asp-route-module="@i">
-                    <span class="lecture-number">+</span>
-                    <span class="lecture-name">@LectureNames.All[i]</span>
-                </a>
+                <!-- Extra sections 12-13 -->
+                <div class="lecture-sep">Extra</div>
+                @for (int i = 12; i <= 13; i++)
+                {
+                    <a class="lecture-item @(i == Model.CurrentModule ? "lecture-item-active" : "")"
+                       asp-controller="Material" asp-action="Index" asp-route-module="@i">
+                        <span class="lecture-number">+</span>
+                        <span class="lecture-name">@LectureNames.All[i]</span>
+                    </a>
+                }
             }
+            else
+            {
+                <!-- Guests: one box instead of the rest of the list -->
+                <div class="lecture-more">
+                    <span class="lecture-more-icon">
+                        <span class="material-symbols-outlined" aria-hidden="true">lock</span>
+                    </span>
+                    <strong class="lecture-more-title">More to unlock</strong>
+                    <span>Log in to see all lectures and extras.</span>
+                    <a class="material-btn" asp-controller="Account" asp-action="Login" asp-route-returnUrl="/Material">Log in</a>
+                </div>
+            }
+            
+
 
         </nav>
         
