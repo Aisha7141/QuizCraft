@@ -58,7 +58,74 @@ namespace WebApp.Repositories
                 _logger.LogError(e, "[MaterialRepository] SearchAsync failed for module {Module}", module);
                 return new List<Material>();
             }
-        }   
+        } 
+
+        public async Task<Material?> GetByIdAsync(int id)
+        {
+            try
+            {
+                return await _db.Materials.FindAsync(id);
+            }
+            catch (Exception e)
+            {
+                _logger.LogError(e, "[MaterialRepository] GetByIdAsync failed for id {Id}", id);
+                return null;
+            }
+        }
+
+        public async Task<bool> CreateAsync(Material material)
+        {
+            try
+            {
+                _db.Materials.Add(material);
+                await _db.SaveChangesAsync();
+                return true;
+            }
+            catch (Exception e)
+            {
+                _logger.LogError(e, "[MaterialRepository] CreateAsync failed for {Title}", material.Title);
+                return false;
+            }
+        }
+
+        public async Task<bool> UpdateAsync(Material material)
+        {
+            try
+            {
+                _db.Materials.Update(material);
+                await _db.SaveChangesAsync();
+                return true;
+            }
+            catch (Exception e)
+            {
+                _logger.LogError(e, "[MaterialRepository] UpdateAsync failed for id {Id}", material.Id);
+                return false;
+            }
+        }
+
+        public async Task<bool> DeleteAsync(int id)
+        {
+            try
+            {
+                var material = await _db.Materials.FindAsync(id);
+                if (material == null)
+                {
+                    _logger.LogWarning("[MaterialRepository] DeleteAsync: material {Id} not found", id);
+                    return false;
+                }
+
+                _db.Materials.Remove(material);
+                await _db.SaveChangesAsync();
+                return true;
+            }
+            catch (Exception e)
+            {
+                _logger.LogError(e, "[MaterialRepository] DeleteAsync failed for id {Id}", id);
+                return false;
+            }
+        }
+        
+
 
     }
 } 
