@@ -72,7 +72,8 @@ namespace WebApp.Repositories
                 return null;
             }
         }
-
+        
+        //One material by id, null if it does not exist
         public async Task<bool> CreateAsync(Material material)
         {
             try
@@ -87,7 +88,8 @@ namespace WebApp.Repositories
                 return false;
             }
         }
-
+        
+        // Admin: save changes to an existing material
         public async Task<bool> UpdateAsync(Material material)
         {
             try
@@ -103,6 +105,7 @@ namespace WebApp.Repositories
             }
         }
 
+        // Admin: delete a material, returns false if it does not exist.
         public async Task<bool> DeleteAsync(int id)
         {
             try
