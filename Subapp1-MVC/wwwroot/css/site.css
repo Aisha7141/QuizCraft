@@ -1680,3 +1680,65 @@ body.dark-theme .material-btn-cancel,
 body.dark-theme .material-delete-info dt {
   color: #b8b3d6;
 }
+
+/* Materials: admin buttons next to each row */
+.material-item {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.material-item .material-row {
+  flex: 1;
+}
+
+.material-admin {
+  display: flex;
+  gap: .35rem;
+  flex-shrink: 0;
+}
+
+.material-admin a {
+  background: #fff;
+  color: #5b45e0;
+  border-radius: 10px;
+  padding: .45rem .75rem;
+  font-size: .8rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.material-admin a:hover {
+  background: #ece8ff;
+}
+
+.material-admin .material-admin-delete {
+  color: #d63b5c;
+}
+
+body.dark-theme .material-admin a {
+  background: #1c2340;
+  color: #cfc6ff;
+}
+
+body.dark-theme .material-admin a:hover {
+  background: #252d4a;
+}
+
+body.dark-theme .material-admin .material-admin-delete {
+  color: #ff8aa8;
+}
+
+/* Page footer – readable in dark mode */
+body.dark-theme .footer.text-muted {
+  color: #b8b3d6 !important;
+}
+
+/* Sidebar: login and logout links readable in light mode too */
+.sidebar .nav-link {
+  color: #cfd3ea;
+}
+
+.sidebar .nav-link:hover {
+  color: #fff;
+}

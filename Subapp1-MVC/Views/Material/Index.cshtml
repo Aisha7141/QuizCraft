@@ -12,6 +12,9 @@
     string badge = Model.CurrentModule.ToString("00");
     if (Model.CurrentModule == 0) { badge = "?"; }
     if (Model.CurrentModule >= 12) { badge = "+"; }
+
+    // Only admins see the add, edit and delete buttons
+    bool isAdmin = User.IsInRole(Roles.Admin);
 }
 
 <!-- Page banner -->
@@ -79,6 +82,11 @@
             {
                 <span class="lecture-head-count">@Model.Materials.Count @(Model.Materials.Count == 1 ? "material" : "materials")</span>
             }
+            
+            @if (isAdmin)
+            {
+                <a class="material-btn" asp-action="Create" asp-route-module="@Model.CurrentModule">+ Add material</a>
+            }
         </div>
             
          <!-- Filter by type + search -->
@@ -119,12 +127,23 @@
             <div class="material-rows">
                 @foreach (var material in Model.Materials)
                 {
-                    <a class="material-row material-row-@material.Type.ToString().ToLower()"
-                       href="@material.Url" target="_blank" rel="noopener">
-                        <span class="material-type">@material.Type</span>
-                        <span class="material-title">@material.Title</span>
-                        <span class="material-open">Open ↗</span>
-                    </a>
+                    <div class="material-item">
+                        <a class="material-row material-row-@material.Type.ToString().ToLower()"
+                           href="@material.Url" target="_blank" rel="noopener">
+                            <span class="material-type">@material.Type</span>
+                            <span class="material-title">@material.Title</span>
+                            <span class="material-open">Open ↗</span>
+                        </a>
+
+                        @if (isAdmin)
+                        {
+                            <div class="material-admin">
+                                <a asp-action="Edit" asp-route-id="@material.Id">Edit</a>
+                                <a class="material-admin-delete" asp-action="Delete" asp-route-id="@material.Id">Delete</a>
+                            </div>
+                        }
+                    </div>
+
                 }
             </div>
             <p class="material-note">Opens in Canvas (OsloMet login required)</p>
