@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using WebApp.Models;
 using WebApp.ViewModels.Spill;
@@ -190,12 +191,14 @@ public class HomeController : Controller
             (items[index], items[otherIndex]) = (items[otherIndex], items[index]);
         }
     }
-
+    
+    [Authorize(Roles = Roles.Admin)]
     public IActionResult Admin()
     {
         return View("~/Views/Home/Admin/Admin.cshtml");
     }
-
+    
+    [Authorize(Roles = Roles.Admin)]
     public IActionResult AdministrerSpill()
     {
         return View("~/Views/Home/Admin/SpillAdmin.cshtml");
