@@ -165,6 +165,104 @@ namespace WebApp.Tests.Controllers
             _repoMock.Verify(r => r.DeleteAsync(3), Times.Once);
         }
 
-       
+        // ---------- Negative tests ----------
+
+        // NT-01: A guest who opens a locked lecture is sent to the login page
+        [Fact]
+        public async Task Index_GuestOpensLockedLecture_RedirectsToLogin()
+        {
+            // Arrange
+            var controller = CreateController();
+
+            // Act
+            var result = await controller.Index(5);
+
+            // Assert
+            var redirect = Assert.IsType<RedirectToActionResult>(result);
+            Assert.Equal("Login", redirect.ActionName);
+            Assert.Equal("Account", redirect.ControllerName);
+            _repoMock.Verify(r => r.SearchAsync(It.IsAny<int>(), It.IsAny<MaterialType?>(), It.IsAny<string?>()), Times.Never);
+        }
+
+        // NT-02: A module number that is too high is sent back to Lecture 1
+        [Fact]
+        public async Task Index_ModuleTooHigh_RedirectsToLecture1()
+        {
+            // Arrange
+            var controller = CreateController(loggedIn: true);
+
+            // Act
+            var result = await controller.Index(99);
+
+            // Assert
+            var redirect = Assert.IsType<RedirectToActionResult>(result);
+            Assert.Equal("Index", redirect.ActionName);
+            Assert.Equal(1, redirect.RouteValues!["module"]);
+        }
+
+        // NT-03: A negative module number is sent back to Lecture 1
+        [Fact]
+        public async Task Index_NegativeModule_RedirectsToLecture1()
+        {
+            // Arrange
+            var controller = CreateController(loggedIn: true);
+
+            // Act
+            var result = await controller.Index(-1);
+
+            // Assert
+            var redirect = Assert.IsType<RedirectToActionResult>(result);
+            Assert.Equal(1, redirect.RouteValues!["module"]);
+        }
+
+        // NT-04: An invalid form (no title) shows the form again and saves nothing
+        [Fact]
+        public async Task Create_InvalidForm_ReturnsFormAndDoesNotSave()
+        {
+            // Arrange
+            var form = new MaterialFormViewModel { Module = 1, Title = "", Url = "" };
+            var controller = CreateController(loggedIn: true);
+            controller.ModelState.AddModelError("Title", "Title is required.");
+
+            // Act
+            var result = await controller.Create(form);
+
+            // Assert
+            var view = Assert.IsType<ViewResult>(result);
+            Assert.Equal("Form", view.ViewName);
+            Assert.Same(form, view.Model);
+            _repoMock.Verify(r => r.CreateAsync(It.IsAny<Material>()), Times.Never);
+        }
+
+        // NT-05: Editing a material that does not exist returns 404 Not Found
+        [Fact]
+        public async Task Edit_UnknownId_ReturnsNotFound()
+        {
+            // Arrange
+            _repoMock.Setup(r => r.GetByIdAsync(99)).ReturnsAsync((Material?)null);
+            var controller = CreateController(loggedIn: true);
+
+            // Act
+            var result = await controller.Edit(99);
+
+            // Assert
+            Assert.IsType<NotFoundResult>(result);
+        }
+
+        // NT-06: Deleting a material that does not exist returns 404 and deletes nothing
+        [Fact]
+        public async Task DeleteConfirmed_UnknownId_ReturnsNotFound()
+        {
+            // Arrange
+            _repoMock.Setup(r => r.GetByIdAsync(99)).ReturnsAsync((Material?)null);
+            var controller = CreateController(loggedIn: true);
+
+            // Act
+            var result = await controller.DeleteConfirmed(99);
+
+            // Assert
+            Assert.IsType<NotFoundResult>(result);
+            _repoMock.Verify(r => r.DeleteAsync(It.IsAny<int>()), Times.Never);
+        }
     }
 }
