@@ -55,8 +55,11 @@ description: 'Get feedback and find out what to practice more.',
 ]
 
 function App() {
+  // No login yet, so there is no token. Will be set when login is added.
+  const token = null;
   
 return (
+
 <main className="page">
 <header className="navbar">
 <a className="brand" href="#home">
