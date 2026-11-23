@@ -1818,3 +1818,35 @@ body.dark-theme .lecture-more-icon {
 body.dark-theme .lecture-more-title {
   color: #f1f5f9;
 }
+
+.hero-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+}
+
+.hero-btn-outline .material-symbols-outlined {
+  font-size: 1.3rem;
+}
+
+/* Home page: coloured lock on locked module cards */
+.module-card-locked .module-badge {
+  background: #fff4cf;
+  color: #d49a00;
+}
+
+body.dark-theme .module-card-locked .module-badge {
+  background: #463a12;
+  color: #ffd84d;
+}
+
+/* Module cards: the footer (games + button) always sits at the bottom */
+.module-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.module-footer {
+  margin-top: auto;
+  padding-top: 1.25rem;
+}

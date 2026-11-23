@@ -1,5 +1,6 @@
 ﻿@{
-    ViewData["Title"] = "Hjemmeside";
+    ViewData["Title"] = "Home";
+    bool isLoggedIn = User.Identity?.IsAuthenticated == true;
 }
 
 @* Hero: the first section the user sees on the home page*@
@@ -19,7 +20,7 @@
             </p>
             <div class="d-flex flex-wrap gap-2">
                 <a class="btn hero-btn-primary" asp-controller="Home" asp-action="SpillModul" asp-route-module="1">▶ Start Module 1</a>
-                <a class="btn hero-btn-outline" asp-controller="Home" asp-action="Spill">See all modules</a>
+                <a class="btn hero-btn-outline" asp-controller="Material" asp-action="Index"><span class="material-symbols-outlined" aria-hidden="true">menu_book</span> Read materials</a>
 
             </div>
         </div>
@@ -49,8 +50,8 @@
                 <div class="module-head">
                     <span class="module-badge">1</span>
                     <div>
-                        <h3 class="module-title">Project Basics</h3>
-                        <p class="module-text">Project structure, Program.cs and MVC.</p>
+                        <h3 class="module-title">Introduction</h3>
+                        <p class="module-text">Project structure and your first MVC app.</p>
                     </div>
                 </div>
                 <div class="module-footer">
@@ -62,42 +63,74 @@
             </div>
         </div>
 
-        @* Module 2 card *@
+        @* Module 2 card: guests must log in to open it *@
         <div class="col-md-6 col-lg-4">
-            <div class="module-card">
+            <div class="module-card @(isLoggedIn ? "" : "module-card-locked")">
                 <div class="module-head">
-                    <span class="module-badge">2</span>
+                    <span class="module-badge">
+                        @if (isLoggedIn)
+                        {
+                            <text>2</text>
+                        }
+                        else
+                        {
+                            <span class="material-symbols-outlined" aria-hidden="true">lock</span>
+                        }
+                    </span>
                     <div>
-                        <h3 class="module-title">MVC in Depth</h3>
-                        <p class="module-text">Controllers, Razor views and layouts.</p>
+                        <h3 class="module-title">Model-View-Controller</h3>
+                        <p class="module-text">Controllers, views and routing.</p>
                     </div>
                 </div>
                 <div class="module-footer">
-                    <span class="module-games">4 games</span>
-                    <a class="btn module-btn" asp-controller="Home" asp-action="SpillModul" asp-route-module="2">Open &rarr;</a>
+                    @if (isLoggedIn)
+                    {
+                        <span class="module-games">4 games</span>
+                        <a class="btn module-btn" asp-controller="Home" asp-action="SpillModul" asp-route-module="2">Open &rarr;</a>
+                    }
+                    else
+                    {
+                        <span class="module-games">Log in to unlock</span>
+                        <a class="btn module-btn" asp-controller="Account" asp-action="Login" asp-route-returnUrl="/">Log in</a>
+                    }
                 </div>
             </div>
         </div>
         
     
-    @* Module 3 card: locked, coming soon *@
+        @* Module 3 card: guests must log in to open it *@
         <div class="col-md-6 col-lg-4">
-            <div class="module-card module-card-locked">
+            <div class="module-card @(isLoggedIn ? "" : "module-card-locked")">
                 <div class="module-head">
                     <span class="module-badge">
-                        <span class="material-symbols-outlined">lock</span>
+                        @if (isLoggedIn)
+                        {
+                            <text>3</text>
+                        }
+                        else
+                        {
+                            <span class="material-symbols-outlined" aria-hidden="true">lock</span>
+                        }
                     </span>
                     <div>
-                        <h3 class="module-title">Module 3</h3>
-                        <p class="module-text">Coming soon...</p>
+                        <h3 class="module-title">MVC continued</h3>
+                        <p class="module-text">More on controllers, views and models.</p>
                     </div>
                 </div>
                 <div class="module-footer">
-                    <span class="module-games">New modules will be added by admin.</span>
+                    @if (isLoggedIn)
+                    {
+                        <span class="module-games">4 games</span>
+                        <a class="btn module-btn" asp-controller="Home" asp-action="SpillModul" asp-route-module="3">Open &rarr;</a>
+                    }
+                    else
+                    {
+                        <span class="module-games">Log in to unlock</span>
+                        <a class="btn module-btn" asp-controller="Account" asp-action="Login" asp-route-returnUrl="/">Log in</a>
+                    }
                 </div>
             </div>
         </div>
-    </div>
 </section>
 
 @* How it works: four steps from module to score *@
@@ -124,7 +157,7 @@
             </span>
             <p class="how-label">Step 2</p>
             <h3 class="how-step-title">Read the material</h3>
-            <p class="how-step-text">Readings, videos and links for each module.</p>
+            <p class="how-step-text">Lectures, demos and readings for each module.</p>
         </div>    
 
         @* Step 3 *@

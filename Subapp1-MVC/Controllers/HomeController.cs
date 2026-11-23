@@ -32,7 +32,8 @@ public class HomeController : Controller
     return View();
 }
 
-
+// All modules page shows the user's progress, so it needs login
+[Authorize]
     public IActionResult Spill()
     {
         return View("~/Views/Home/Spill/Moduler.cshtml");
@@ -45,7 +46,14 @@ public class HomeController : Controller
             return NotFound();
         }
 
-        ViewBag.Module = module;
+
+    // Guests can only play Module 1. The rest needs login (same rule as Materials).
+    if (User.Identity?.IsAuthenticated != true && module > 1)
+    {
+        return RedirectToAction("Login", "Account", new { returnUrl = Url.Action(nameof(SpillModul), new { module }) });
+    }
+    
+    ViewBag.Module = module;
 
         return View("~/Views/Home/Spill/Spill.cshtml");
     }
