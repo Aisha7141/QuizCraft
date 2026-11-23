@@ -1,4 +1,6 @@
 import ModuleProgress from '../components/ModuleProgress';
+import { Link } from 'react-router-dom';
+import './HomePage.css';
 
 const modules = [
     {
@@ -57,39 +59,36 @@ function HomePage() {
 
     return (
         <>
-            <section className="hero" id="home">
-                <div className="hero-content">
-                    <span className="hero-chip">Gamification for ITPE3200</span>
+            {/* Hero: the first thing the user sees (same design as Subapp1) */}
+            <section className="home-hero">
+                <div className="home-hero-content">
+                    <span className="home-chip">Gamification for ITPE3200</span>
 
-                    <h1>
-                        Learn. Play.
-                        <br />
-                        <span>Test yourself.</span>
+                    <h1 className="home-hero-title">
+                        Learn. Play. <span className="home-highlight">Test yourself.</span>
                     </h1>
 
-                    <p>
+                    <p className="home-hero-text">
                         Each module is a new level with quizzes, flashcards and mini-games.
                         Answer correctly and see how much you know.
                     </p>
 
-                    <div className="hero-actions">
-                        <a className="button button-primary" href="#modules">
+                    <div className="home-hero-actions">
+                        <Link className="home-btn home-btn-primary" to="/modules/1">
                             ▶ Start Module 1
-                        </a>
-                        <a className="button button-outline" href="#modules">
-                            See all modules
-                        </a>
+                        </Link>
+                        <Link className="home-btn home-btn-outline" to="/materials">
+                            <span className="material-symbols-outlined" aria-hidden="true">menu_book</span>
+                            Read materials
+                        </Link>
                     </div>
                 </div>
 
-                <div className="hero-art" aria-hidden="true">
-                    <div className="art-circle circle-one" />
-                    <div className="art-circle circle-two" />
-                    <div className="book book-one">LEARN</div>
-                    <div className="book book-two">PRACTICE</div>
-                    <div className="book book-three">SUCCEED</div>
-                    <div className="art-star">✦</div>
-                </div>
+                <img
+                    className="home-hero-image"
+                    src="/hero-road-to-knowledge.svg"
+                    alt="Person walking up a staircase of books"
+                />
             </section>
 
             <section className="modules-section" id="modules">

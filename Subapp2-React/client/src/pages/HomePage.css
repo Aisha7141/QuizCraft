@@ -1,0 +1,99 @@
+/* ===== Hero banner (same look as Subapp1) ===== */
+.home-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  background: radial-gradient(circle at 80% 20%, #8066ff 0%, #3b2aa8 45%, #111936 100%);
+  color: #fff;
+  border-radius: 24px;
+  padding: 3rem;
+}
+
+.home-hero-content {
+  max-width: 560px;
+}
+
+/* Small label above the title */
+.home-chip {
+  display: inline-block;
+  background: rgb(255 255 255 / 15%);
+  border-radius: 999px;
+  padding: 0.25rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.home-hero-title {
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 1rem 0;
+}
+
+/* The yellow words in the title */
+.home-highlight {
+  color: #ffd84d;
+}
+
+.home-hero-text {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  margin-bottom: 1.5rem;
+}
+
+.home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* Both buttons: icon and text on the same line */
+.home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 14px;
+  padding: 0.75rem 1.5rem;
+  font-weight: 700;
+}
+
+.home-btn-primary {
+  background: #ffd84d;
+  color: #1f1300;
+}
+
+.home-btn-primary:hover {
+  background: #ffcc1a;
+}
+
+.home-btn-outline {
+  border: 2px solid rgb(255 255 255 / 50%);
+  color: #fff;
+  padding: 0.65rem 1.4rem;
+}
+
+.home-btn-outline:hover {
+  background: rgb(255 255 255 / 10%);
+}
+
+/* Illustration on the right */
+.home-hero-image {
+  max-width: 45%;
+  max-height: 260px;
+}
+
+/* Small screens: smaller text and no illustration */
+@media (max-width: 900px) {
+  .home-hero {
+    padding: 1.75rem;
+  }
+
+  .home-hero-title {
+    font-size: 2rem;
+  }
+
+  .home-hero-image {
+    display: none;
+  }
+}
