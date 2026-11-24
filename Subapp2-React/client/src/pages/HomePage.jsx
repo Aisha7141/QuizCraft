@@ -1,4 +1,3 @@
-import ModuleProgress from '../components/ModuleProgress';
 import { Link } from 'react-router-dom';
 import './HomePage.css';
 
@@ -140,7 +139,6 @@ function HomePage() {
                 </div>
             </section>
 
-            <ModuleProgress token={token} />
 
             {/* How it works: four steps from module to score */}
             <section className="home-how">

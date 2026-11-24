@@ -91,3 +91,83 @@
     padding: 1.25rem 1rem 2rem;
   }
 }
+
+/* ===== Open / close the sidebar ===== */
+
+/* Logo and the close button on the same line */
+.sidebar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1.75rem;
+}
+
+/* sidebar-top has the space below now, so the logo does not need it */
+.sidebar-top .sidebar-brand {
+  margin-bottom: 0;
+}
+
+/* Shared look for both buttons */
+.sidebar-close-btn,
+.sidebar-open-btn {
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+/* The ‹ button inside the sidebar */
+.sidebar-close-btn {
+  width: 40px;
+  height: 40px;
+  background: #1c2547;
+  color: #cfd3ea;
+}
+
+.sidebar-close-btn:hover {
+  background: #5b45e0;
+  color: #fff;
+}
+
+/* The ☰ button when the sidebar is closed */
+.sidebar-open-btn {
+  position: fixed;
+  top: 1.25rem;
+  left: 1.25rem;
+  z-index: 10;
+  width: 48px;
+  height: 48px;
+  background: #111936;
+  color: #fff;
+  box-shadow: 0 6px 18px rgb(17 25 54 / 25%);
+}
+
+.sidebar-open-btn:hover {
+  background: #5b45e0;
+}
+
+/* Closed: the page uses the whole width, with room for the ☰ button */
+.layout-closed .layout-main {
+  margin-left: 0;
+  padding-left: 5.5rem;
+}
+
+/* Small screens */
+@media (max-width: 900px) {
+  .sidebar-top {
+    margin-bottom: 0;
+  }
+
+  .layout-closed .layout-main {
+    padding-left: 1rem;
+    padding-top: 5rem;
+  }
+}
+
+/* Bigger icons in the open/close buttons */
+.sidebar-close-btn .material-symbols-outlined,
+.sidebar-open-btn .material-symbols-outlined {
+  font-size: 1.6rem;
+}
