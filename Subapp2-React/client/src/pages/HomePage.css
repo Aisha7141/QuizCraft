@@ -97,3 +97,247 @@
     display: none;
   }
 }
+
+/* ===== Modules section ===== */
+.home-section {
+  margin-top: 2.5rem;
+}
+
+.home-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.home-section-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.home-section-subtitle {
+  color: #6b6390;
+  margin-top: 0.25rem;
+}
+
+.home-section-link {
+  color: #5b45e0;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.home-section-link:hover {
+  text-decoration: underline;
+}
+
+/* Three cards side by side */
+.home-module-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+/* White card. Flex column so the footer always sits at the bottom */
+.home-module-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 6px 18px rgb(60 40 140 / 10%);
+}
+
+.home-module-head {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+/* Purple square with the module number */
+.home-module-badge {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: #5b45e0;
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+.home-module-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.home-module-text {
+  color: #6b6390;
+  font-size: 0.9rem;
+}
+
+.home-module-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+
+.home-module-games {
+  color: #6b6390;
+  font-size: 0.9rem;
+}
+
+.home-module-btn {
+  background: #5b45e0;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 14px;
+  padding: 0.5rem 1.25rem;
+}
+
+.home-module-btn:hover {
+  background: #4a36c9;
+}
+
+/* Locked card for guests: dashed border and a yellow lock */
+.home-module-card-locked {
+  background: transparent;
+  border: 2px dashed #d6cff3;
+  box-shadow: none;
+}
+
+.home-module-card-locked .home-module-badge {
+  background: #fff4cf;
+  color: #d49a00;
+}
+
+.home-module-card-locked .home-module-title,
+.home-module-card-locked .home-module-text,
+.home-module-card-locked .home-module-games {
+  color: #a39dba;
+}
+
+/* Small screens: one card per row */
+@media (max-width: 900px) {
+  .home-module-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-section-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ===== How it works (dark purple box, same style as the hero) ===== */
+.home-how {
+  margin-top: 2.5rem;
+  background: radial-gradient(circle at 80% 20%, #8066ff 0%, #3b2aa8 45%, #111936 100%);
+  color: #fff;
+  border-radius: 24px;
+  padding: 2.5rem;
+}
+
+.home-how-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.home-how-subtitle {
+  color: #d9d3ff;
+  margin: 0.25rem 0 2rem;
+}
+
+/* Four steps side by side */
+.home-how-path {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+/* Dashed line behind the circles */
+.home-how-path::before {
+  content: "";
+  position: absolute;
+  top: 40px;
+  left: 12.5%;
+  right: 12.5%;
+  border-top: 4px dashed rgb(255 255 255 / 35%);
+}
+
+.home-how-step {
+  text-align: center;
+}
+
+/* Round coloured circle with an icon */
+.home-how-node {
+  position: relative; /* stays on top of the dashed line */
+  z-index: 1;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  box-shadow: 0 6px 0 rgb(0 0 0 / 25%);
+  display: grid;
+  place-items: center;
+  margin: 0 auto 0.75rem;
+}
+
+.home-how-node .material-symbols-outlined {
+  font-size: 2.2rem;
+}
+
+/* One colour per step (the colour name comes from the steps list) */
+.home-how-node-purple { background: #5b45e0; }
+.home-how-node-pink { background: #e0457b; }
+.home-how-node-teal { background: #13918a; }
+.home-how-node-yellow { background: #ffd84d; color: #1f1300; }
+
+/* Small yellow "STEP 1" label */
+.home-how-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #ffd84d;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.25rem;
+}
+
+.home-how-step-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin-bottom: 0.35rem;
+}
+
+.home-how-step-text {
+  color: #d9d3ff;
+  font-size: 0.9rem;
+}
+
+/* Medium screens: two steps per row, no dashed line */
+@media (max-width: 1100px) {
+  .home-how-path {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .home-how-path::before {
+    display: none;
+  }
+}
+
+/* Small screens: one step per row */
+@media (max-width: 600px) {
+  .home-how {
+    padding: 1.75rem;
+  }
+
+  .home-how-path {
+    grid-template-columns: 1fr;
+  }
+}

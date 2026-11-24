@@ -2,60 +2,62 @@ import ModuleProgress from '../components/ModuleProgress';
 import { Link } from 'react-router-dom';
 import './HomePage.css';
 
+// The modules on the home page (same names as in Materials and Subapp1)
 const modules = [
     {
-        number: '1',
-        title: 'Project Basics',
-        description: 'Project structure, Program.cs and MVC.',
-        games: '4 games',
-        available: true,
+        number: 1,
+        title: 'Introduction',
+        description: 'Project structure and your first MVC app.',
     },
     {
-        number: '2',
-        title: 'MVC in Depth',
-        description: 'Controllers, Razor views and layouts.',
-        games: '4 games',
-        available: true,
+        number: 2,
+        title: 'Model-View-Controller',
+        description: 'Controllers, views and routing.',
     },
     {
-        number: '3',
-        title: 'Module 3',
-        description: 'Coming soon...',
-        games: 'New modules will be added by admin.',
-        available: false,
+        number: 3,
+        title: 'MVC continued',
+        description: 'More on controllers, views and models.',
     },
-]
-
+];
+// The four steps in "How it works" (same icons and colours as Subapp1)
 const steps = [
     {
-        number: '01',
-        icon: '📚',
+        number: 1,
+        icon: 'menu_book',
+        color: 'purple',
         title: 'Choose a module',
         description: 'Each module covers part of the course.',
     },
     {
-        number: '02',
-        icon: '📖',
+        number: 2,
+        icon: 'local_library',
+        color: 'pink',
         title: 'Read the material',
-        description: 'Readings, videos and links for each module.',
+        description: 'Lectures, demos and readings for each module.',
     },
     {
-        number: '03',
-        icon: '🎮',
+        number: 3,
+        icon: 'sports_esports',
+        color: 'teal',
         title: 'Play the games',
         description: 'Quiz, flashcards, fill in the blank and sort & match.',
     },
     {
-        number: '04',
-        icon: '🏆',
+        number: 4,
+        icon: 'emoji_events',
+        color: 'yellow',
         title: 'See your score',
         description: 'Get feedback and find out what to practice more.',
     },
-]
+];
 
 function HomePage() {
     // No login yet, so there is no token. Will be set when login is added.
     const token = null;
+
+    // Guests have no token. Same rule as Subapp1: guests can only open Module 1.
+    const isLoggedIn = token !== null;
 
     return (
         <>
@@ -91,64 +93,70 @@ function HomePage() {
                 />
             </section>
 
-            <section className="modules-section" id="modules">
-                <div className="section-heading">
+            {/* Modules: guests can only open Module 1, the rest needs login */}
+            <section className="home-section">
+                <div className="home-section-head">
                     <div>
-                        <h2>Choose a module</h2>
-                        <p>Each module covers part of the course.</p>
+                        <h2 className="home-section-title">Choose a module</h2>
+                        <p className="home-section-subtitle">Each module covers part of the course.</p>
                     </div>
-                    <a href="#modules" className="section-link">
+                    <Link className="home-section-link" to="/modules">
                         See all modules →
-                    </a>
+                    </Link>
                 </div>
 
-                <div className="module-grid">
-                    {modules.map((module) => (
-                        <article
-                            className={`module-card ${!module.available ? 'locked' : ''}`}
-                            key={module.number}
-                        >
-                            <div className="module-heading">
-                                <span className="module-badge">
-                                    {module.available ? module.number : '🔒'}
-                                </span>
-                                <div>
-                                    <h3>{module.title}</h3>
-                                    <p>{module.description}</p>
-                                </div>
-                            </div>
+                <div className="home-module-grid">
+                    {modules.map((module) => {
+                        const open = isLoggedIn || module.number === 1;
 
-                            <div className="module-footer">
-                                <span>{module.games}</span>
-                                {module.available ? (
-                                    <a href="#how-it-works" className="module-button">
-                                        Open →
-                                    </a>
-                                ) : null}
-                            </div>
-                        </article>
-                    ))}
+                        return (
+                            <article
+                                key={module.number}
+                                className={`home-module-card ${open ? '' : 'home-module-card-locked'}`}
+                            >
+                                <div className="home-module-head">
+                                    <span className="home-module-badge">
+                                        {open ? (
+                                            module.number
+                                        ) : (
+                                            <span className="material-symbols-outlined" aria-hidden="true">lock</span>
+                                        )}
+                                    </span>
+                                    <div>
+                                        <h3 className="home-module-title">{module.title}</h3>
+                                        <p className="home-module-text">{module.description}</p>
+                                    </div>
+                                </div>
+
+                                <div className="home-module-footer">
+                                    <span className="home-module-games">{open ? '4 games' : 'Log in to unlock'}</span>
+                                    <Link className="home-module-btn" to={open ? `/modules/${module.number}` : '/login'}>
+                                        {open ? 'Open →' : 'Log in'}
+                                    </Link>
+                                </div>
+                            </article>
+                        );
+                    })}
                 </div>
             </section>
 
             <ModuleProgress token={token} />
 
-            <section className="how-section" id="how-it-works">
-                <div className="section-heading">
-                    <div>
-                        <h2>How it works</h2>
-                        <p>Follow the path — four steps to level up.</p>
-                    </div>
-                </div>
+            {/* How it works: four steps from module to score */}
+            <section className="home-how">
+                <h2 className="home-how-title">How it works</h2>
+                <p className="home-how-subtitle">Follow the path - four steps to level up.</p>
 
-                <div className="steps-grid">
+                <div className="home-how-path">
                     {steps.map((step) => (
-                        <article className="step-card" key={step.number}>
-                            <span className="step-icon">{step.icon}</span>
-                            <p className="step-number">STEP {step.number}</p>
-                            <h3>{step.title}</h3>
-                            <p className="step-description">{step.description}</p>
-                        </article>
+                        <div className="home-how-step" key={step.number}>
+                            <span className={`home-how-node home-how-node-${step.color}`}>
+                                <span className="material-symbols-outlined" aria-hidden="true">{step.icon}</span>
+                            </span>
+                            <p className="home-how-label">Step {step.number}</p>
+                            <h3 className="home-how-step-title">{step.title}</h3>
+                            <p className="home-how-step-text">{step.description}</p>
+                        </div>
                     ))}
                 </div>
             </section>
