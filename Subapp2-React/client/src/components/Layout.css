@@ -212,3 +212,37 @@
     font-weight: 700;
   } 
 }
+
+/* Logged in: user name above the Log out button */
+.sidebar-user {
+  margin-top: auto; /* pushes it to the bottom */
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.sidebar-user-name {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #fff;
+  font-weight: 600;
+  padding: 0 0.4rem;
+}
+
+/* Small role label under the user name */
+.sidebar-user-role {
+  display: block;
+  color: #8a86ad;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* The Log out button is a <button>, so remove the default button look */
+.sidebar-user .sidebar-login {
+  margin-top: 0;
+  border: none;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}

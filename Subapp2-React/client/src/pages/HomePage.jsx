@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';   
 import './HomePage.css';
 
 // The modules on the home page (same names as in Materials and Subapp1)
@@ -52,11 +53,8 @@ const steps = [
 ];
 
 function HomePage() {
-    // No login yet, so there is no token. Will be set when login is added.
-    const token = null;
-
-    // Guests have no token. Same rule as Subapp1: guests can only open Module 1.
-    const isLoggedIn = token !== null;
+    // Guests have no token.  Same rule as in Subapp1: gusets can only open Module 1.
+    const { isLoggedIn } = useAuth();
 
     return (
         <>

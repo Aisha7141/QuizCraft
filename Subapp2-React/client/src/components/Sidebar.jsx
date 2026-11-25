@@ -1,8 +1,18 @@
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 
 // The dark menu on the left side of every page.
-// onClose comes from Layout and hides the sidebar.
+// onClose and onNavigate come from Layout.
 function Sidebar({ onClose, onNavigate }) {
+  const { isLoggedIn, isAdmin, user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  function handleLogout() {
+    logout();
+    onNavigate();
+    navigate('/');
+  }
+
   return (
     <aside className="sidebar">
       <div className="sidebar-top">
@@ -41,11 +51,37 @@ function Sidebar({ onClose, onNavigate }) {
           <span className="material-symbols-outlined" aria-hidden="true">bar_chart</span>
           <span>My progress</span>
         </NavLink>
+
+        {/* Only admins see the admin page */}
+        {isAdmin && (
+          <NavLink to="/admin" className="sidebar-link">
+            <span className="material-symbols-outlined" aria-hidden="true">admin_panel_settings</span>
+            <span>Admin</span>
+          </NavLink>
+        )}
       </nav>
 
-      <NavLink to="/login" className="sidebar-login" onClick={onNavigate}>
-        Log in
-      </NavLink>
+      {/* Logged in: name + Log out. Guest: Log in */}
+      {isLoggedIn ? (
+        <div className="sidebar-user">
+          <span className="sidebar-user-name">
+            <span className="material-symbols-outlined" aria-hidden="true">
+              {isAdmin ? 'shield_person' : 'school'}
+            </span>
+            <span>
+              {user.userName}
+              <small className="sidebar-user-role">{isAdmin ? 'Admin' : 'Student'}</small>
+            </span>
+          </span>
+          <button type="button" className="sidebar-login" onClick={handleLogout}>
+            Log out
+          </button>
+        </div>
+      ) : (
+        <NavLink to="/login" className="sidebar-login" onClick={onNavigate}>
+          Log in
+        </NavLink>
+      )}
     </aside>
   );
 }

@@ -8,8 +8,11 @@ import MaterialsPage from './pages/MaterialsPage';
 import LoginPage from './pages/LoginPage';
 import AdminPage from './pages/AdminPage';
 import NotFoundPage from './pages/NotFoundPage';
+import { useAuth } from './context/AuthContext';
 
 function App() {
+  const { token } = useAuth();
+
   return (
     <Layout>
       {/* Which page to show for each URL */}
@@ -18,8 +21,7 @@ function App() {
         <Route path="/modules" element={<ModulesPage />} />
         <Route path="/modules/:module" element={<ModulePage />} />
         <Route path="/materials" element={<MaterialsPage />} />
-        {/* No login yet, so no token. Will be passed in when login is added. */}
-        <Route path="/progress" element={<ModuleProgress token={null} />} />
+        <Route path="/progress" element={<ModuleProgress token={token} />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/admin" element={<AdminPage />} />
         {/* Any other URL */}
@@ -28,5 +30,6 @@ function App() {
     </Layout>
   );
 }
+
 
 export default App;
