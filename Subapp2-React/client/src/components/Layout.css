@@ -171,3 +171,26 @@
 .sidebar-open-btn .material-symbols-outlined {
   font-size: 1.6rem;
 }
+
+/* Yellow "Log in" button at the bottom of the sidebar */
+.sidebar-login {
+  margin-top: auto; /* pushes it to the bottom */
+  background: #ffd84d;
+  color: #1d1640;
+  text-align: center;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.7rem;
+}
+
+.sidebar-login:hover {
+  background: #ffcc1a;
+}
+
+@media (max-width: 900px) {
+  .sidebar-login {
+    margin-top: 0;
+    margin-left: auto;
+    padding: 0.5rem 1.25rem;
+  }
+}

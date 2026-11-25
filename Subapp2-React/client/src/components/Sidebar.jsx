@@ -27,6 +27,11 @@ function Sidebar({ onClose }) {
           <span>Home</span>
         </NavLink>
 
+          <NavLink to="/modules" className="sidebar-link">
+          <span className="material-symbols-outlined" aria-hidden="true">folder</span>
+          <span>All modules</span>
+        </NavLink>
+
         <NavLink to="/materials" className="sidebar-link">
           <span className="material-symbols-outlined" aria-hidden="true">menu_book</span>
           <span>Materials</span>
@@ -37,6 +42,10 @@ function Sidebar({ onClose }) {
           <span>My progress</span>
         </NavLink>
       </nav>
+
+        <NavLink to="/login" className="sidebar-login">
+        Log in
+      </NavLink>
     </aside>
   );
 }

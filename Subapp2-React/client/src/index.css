@@ -36,3 +36,28 @@ p {
   line-height: 1;
   vertical-align: middle;
 }
+
+/* Placeholder pages that are not built yet */
+.page-placeholder {
+  background: #fff;
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 6px 18px rgb(60 40 140 / 10%);
+}
+
+.page-placeholder h1 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+.page-placeholder p {
+  color: #6b6390;
+}
+
+.page-placeholder-link {
+  display: inline-block;
+  margin-top: 1rem;
+  color: #5b45e0;
+  font-weight: 700;
+}

@@ -2,6 +2,12 @@ import { Routes, Route } from 'react-router-dom';
 import Layout from './components/Layout';
 import ModuleProgress from './components/ModuleProgress';
 import HomePage from './pages/HomePage';
+import ModulesPage from './pages/ModulesPage';
+import ModulePage from './pages/ModulePage';
+import MaterialsPage from './pages/MaterialsPage';
+import LoginPage from './pages/LoginPage';
+import AdminPage from './pages/AdminPage';
+import NotFoundPage from './pages/NotFoundPage';
 
 function App() {
   return (
@@ -9,8 +15,15 @@ function App() {
       {/* Which page to show for each URL */}
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/modules" element={<ModulesPage />} />
+        <Route path="/modules/:module" element={<ModulePage />} />
+        <Route path="/materials" element={<MaterialsPage />} />
         {/* No login yet, so no token. Will be passed in when login is added. */}
         <Route path="/progress" element={<ModuleProgress token={null} />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/admin" element={<AdminPage />} />
+        {/* Any other URL */}
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </Layout>
   );
