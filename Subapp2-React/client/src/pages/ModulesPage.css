@@ -1,0 +1,61 @@
+/* Removes the default layout padding only on the modules page */
+.layout-main:has(> .module-page) {
+    padding: 0;
+}
+
+
+.layout-closed .module-page {
+    padding-left: 6rem;
+}
+
+/* Leaves room for the top nav on small screens */
+@media (max-width: 900px) {
+    .layout-main:has(> .module-page) 
+    .layout-closed .layout-main:has(> .module-page) {
+        padding-top: 64px;
+    }
+
+    .layout-closed .module-page {
+        padding-left: 30px;
+    }
+}
+
+/* Background image and main module page */
+.module-page {
+    background-image: url('/module-background.png');
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    padding: 30px;
+}
+
+/* Main heading (Welcome text) */
+.module-header .module-welcome {
+    color: #5b45e0;
+    font-size: 18px;
+    font-weight: 600;
+}
+/* Heading and introduction */
+.module-header {
+    max-width: 400px;
+}
+
+.module-header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 12px 0;
+}
+
+.module-header p {
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* Prevents the mobile navigation bar from covering the welcome text */
+@media (max-width: 900px) {
+    .module-page {
+        padding-top: 100px;
+    }
+}

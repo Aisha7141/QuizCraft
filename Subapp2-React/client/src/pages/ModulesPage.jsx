@@ -1,9 +1,18 @@
-// All modules: list of every module. Placeholder until the page is built.
+import './ModulesPage.css';
+
+// Displays the learning path and module progression.
 function ModulesPage() {
   return (
-    <section className="page-placeholder">
-      <h1>All modules</h1>
-      <p>Coming soon.</p>
+    <section className="module-page">
+      <div className="module-header">
+        <p className="module-welcome">Welcome back 👋</p>
+
+        <h1>Continue your learning journey</h1>
+
+        <p>
+          Complete each module, earn stars, and unlock the next one.
+        </p>
+      </div>
     </section>
   );
 }
