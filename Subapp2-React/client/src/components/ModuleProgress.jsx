@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { getProgress } from '../services/progressService';
 import './ModuleProgress.css';
+
 // Temporary data to test the progress display.
 
 const moduleProgress = [

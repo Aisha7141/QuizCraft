@@ -1,144 +1,184 @@
-/* Removes the default layout padding only on the modules page */
+/* Override the shared layout padding only on the modules page */
 .layout-main:has(> .module-page) {
-    padding: 0;
+  padding: 0;
 }
 
-
+/* Leave space for the collapsed sidebar */
 .layout-closed .module-page {
-    padding-left: 6rem;
+  padding-left: 6rem;
 }
 
-/* Leaves room for the top nav on small screens */
-@media (max-width: 900px) {
-    .layout-main:has(> .module-page) 
-    .layout-closed .layout-main:has(> .module-page) {
-        padding-top: 64px;
-    }
-
-    .layout-closed .module-page {
-        padding-left: 30px;
-    }
-}
-
-/* Background image and main module page */
 .module-page {
-    background-image: url('/module-background.png');
-    background-size: cover;
-    background-position: center top;
-    background-repeat: no-repeat;
-    min-height: 100vh;
-    padding: 30px;
+  background-image: url('/module-background.png');
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  padding: 30px;
 }
 
-/* Main heading (Welcome text) */
-.module-header .module-welcome {
-    color: #5b45e0;
-    font-size: 18px;
-    font-weight: 600;
+.module-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
 }
-/* Heading and introduction */
+
 .module-header {
-    max-width: 400px;
+  max-width: 400px;
+}
+
+.module-header .module-welcome {
+  color: #5b45e0;
+  font-size: 18px;
+  font-weight: 600;
 }
 
 .module-header h1 {
-    font-size: 26px;
-    font-weight: 700;
-    line-height: 1.2;
-    margin: 12px 0;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 12px 0;
 }
 
 .module-header p {
-    font-size: 15px;
-    line-height: 1.5;
+  font-size: 15px;
+  line-height: 1.5;
 }
 
-/* Prevents the mobile navigation bar from covering the welcome text */
-@media (max-width: 900px) {
-    .module-page {
-        padding-top: 100px;
-    }
-}
-
-/* Positions the heading and progress panel */
-.module-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 25px;
-}
-
-/* Overall progress panel */
 .module-overall-progress {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    background: white;
-    padding: 20px;
-    border-radius: 16px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-    color: #151a35;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  color: #151a35;
 }
 
-/* progress circle and statistics */
 .module-progress-summary,
 .module-stat {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-/* Separates the progress */
 .module-stat {
-    border-left: 1px solid #e5dff8;
-    padding-left: 20px;
+  border-left: 1px solid #e5dff8;
+  padding-left: 20px;
 }
 
-/* Circular progress */
+/* Static progress ring until actual progress is available */
 .module-progress-ring {
-    width: 60px;
-    height: 60px;
-    border: 6px solid #e5dff8;
-    border-top-color: #6545ed;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    flex-shrink: 0;
+  width: 60px;
+  height: 60px;
+  border: 6px solid #e5dff8;
+  border-top-color: #6545ed;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
 }
 
-/* Progress panel */
 .module-overall-progress h3 {
-    font-size: 15px;
-    margin: 0;
+  font-size: 15px;
+  margin: 0;
 }
 
 .module-overall-progress p {
-    font-size: 12px;
-    color: #77718e;
-    margin: 4px 0 0;
+  font-size: 12px;
+  color: #77718e;
+  margin: 4px 0 0;
 }
 
-/* icons */
 .module-star-icon {
-    color: #ffb52e;
-    font-size: 28px;
+  color: #ffb52e;
+  font-size: 28px;
 }
 
 .module-chart-icon {
-    color: #6545ed;
-    font-size: 28px;
+  color: #6545ed;
+  font-size: 28px;
 }
 
-/* Responsive layout for smaller screens */
+/* Stack the header and progress panel when space is limited */
 @media (max-width: 1100px) {
-    .module-top {
-        flex-direction: column;
-        align-items: stretch;
-    }
+  .module-top {
+    flex-direction: column;
+    align-items: stretch;
+  }
 
-    .module-overall-progress {
-        flex-wrap: wrap;
-    }
+  .module-overall-progress {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 900px) {
+  .layout-closed .module-page {
+    padding-left: 30px;
+  }
+
+  /* Keep content below the fixed mobile nav without extra layout padding */
+  .module-page {
+    padding-top: 100px;
+  }
+}
+
+/* Temporary grid until the curved path is ready */
+.module-path {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  margin-top: 50px;
+}
+
+.module-level {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.module-label {
+  background: #5b45e0;
+  color: white;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.module-circle {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: #eae5ff;
+  border: 3px solid #7561ef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.module-circle .material-symbols-outlined {
+  font-size: 28px;
+  color: #5b45e0;
+}
+
+.module-circle.module-locked {
+  background: #dedbe5;
+  border-color: #aaa4b9;
+  cursor: not-allowed;
+}
+
+.module-locked .material-symbols-outlined {
+  color: #888198;
+}
+
+.module-stars {
+  color: #f5b301;
+  font-size: 22px;
 }
