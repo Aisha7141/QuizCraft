@@ -69,7 +69,10 @@ function ModulesPage() {
 
       <div className="module-path">
         {modules.map((module) => (
-          <div className="module-level" key={module.number}>
+          <div
+            className={`module-level module-position-${module.number}`}
+            key={module.number}
+          >
             <span className="module-label">
               Module {module.number}
             </span>
