@@ -2,13 +2,13 @@ import { Link, NavLink } from 'react-router-dom';
 
 // The dark menu on the left side of every page.
 // onClose comes from Layout and hides the sidebar.
-function Sidebar({ onClose }) {
+function Sidebar({ onClose, onNavigate }) {
   return (
     <aside className="sidebar">
       <div className="sidebar-top">
         <Link to="/" className="sidebar-brand">
-          <span className="sidebar-logo">Q</span>
-          <span>QuizCraft</span>
+          <img src="/quizcraft-logo-small.png" alt="" className="brand-logo" />
+          <span>Quiz<span className="brand-accent">Craft</span></span>
         </Link>
 
         <button
@@ -21,13 +21,13 @@ function Sidebar({ onClose }) {
         </button>
       </div>
 
-      <nav className="sidebar-nav" aria-label="Main menu">
+      <nav className="sidebar-nav" aria-label="Main menu" onClick={onNavigate}>
         <NavLink to="/" end className="sidebar-link">
           <span className="material-symbols-outlined" aria-hidden="true">home</span>
           <span>Home</span>
         </NavLink>
 
-          <NavLink to="/modules" className="sidebar-link">
+        <NavLink to="/modules" className="sidebar-link">
           <span className="material-symbols-outlined" aria-hidden="true">folder</span>
           <span>All modules</span>
         </NavLink>
@@ -43,7 +43,7 @@ function Sidebar({ onClose }) {
         </NavLink>
       </nav>
 
-        <NavLink to="/login" className="sidebar-login">
+      <NavLink to="/login" className="sidebar-login" onClick={onNavigate}>
         Log in
       </NavLink>
     </aside>
