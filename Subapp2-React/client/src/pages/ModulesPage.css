@@ -319,3 +319,17 @@
 .stars-empty {
   color: #aaa4b9;
 }
+
+/* Feedback while retrieving saved progress */
+.module-status {
+  background: rgba(255, 255, 255, 0.8);
+  padding: 10px 16px;
+  border-radius: 12px;
+  margin-top: 20px;
+  font-size: 14px;
+  color: #514c68;
+}
+
+.module-error {
+  color: #b42318;
+}

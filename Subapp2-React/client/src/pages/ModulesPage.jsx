@@ -39,7 +39,7 @@ function ModulesPage({ token }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  const modules = progress
+  const modules = token && progress
   ? progress.modules.map((item) => ({
       number: item.module,
       unlocked: item.unlocked,
@@ -53,28 +53,40 @@ function ModulesPage({ token }) {
   const progressPercentage = modules.length
     ? Math.round((completedModules / modules.length) * 100)
     : 0;
+// Load progress when the user's authentication changes.
+useEffect(() => {
+  setProgress(null);
+  setError(null);
 
-  // Load progress when the user is logged in
-  useEffect(() => {
-    if (!token) return;
+  if (!token) {
+    setLoading(false);
+    return;
+  }
 
-    async function loadProgress() {
-      setLoading(true);
-      setError(null);
+  let active = true;
 
-      try {
-        const data = await getProgress(token);
-        setProgress(data);
-      } catch {
-        setError('Could not load module progress.');
-      } finally {
-        setLoading(false);
-      }
+  async function loadProgress() {
+    setLoading(true);
+
+    try {
+      const data = await getProgress(token);
+
+      if (active) setProgress(data);
+    } catch {
+      if (active) setError('Could not load module progress.');
+    } finally {
+      if (active) setLoading(false);
     }
+  }
 
-    loadProgress();
-  }, [token]);
+  loadProgress();
 
+  // Ignore outdated requests after logout or navigation.
+  return () => {
+    active = false;
+  };
+}, [token]);
+  
   useEffect(() => {
     const container = pathRef.current;
     const svg = svgRef.current;
@@ -149,7 +161,7 @@ function ModulesPage({ token }) {
     observer.observe(container);
 
     return () => observer.disconnect();
-  }, [progress]);
+  }, [progress, token]);
 
   return (
     <section className="module-page">
@@ -209,7 +221,17 @@ function ModulesPage({ token }) {
           </div>
                 </div>
       </div>
+            {token && loading && (
+  <p className="module-status" role="status">
+    Loading your progress...
+  </p>
+)}
 
+    {token && error && (
+      <p className="module-status module-error" role="alert">
+        {error} Please refresh the page to try again.
+      </p>
+    )}
       <div className="module-path" ref={pathRef}>
         <svg
           ref={svgRef}
@@ -234,7 +256,7 @@ function ModulesPage({ token }) {
             <button
               type="button"
               className={`module-circle ${module.unlocked ? '' : 'module-locked'}`}
-              disabled={!module.unlocked}
+              disabled={!module.unlocked || (Boolean(token) && !progress)}
               onClick={() => navigate(`/modules/${module.number}`)}
               aria-label={`Module ${module.number}`}
             >
