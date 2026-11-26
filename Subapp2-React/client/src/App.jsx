@@ -19,7 +19,7 @@ function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/modules" element={<ModulesPage token={token} />} />
-        <Route path="/modules/:module" element={<ModulePage />} />
+        <Route path="/modules/:module" element={<ModulePage token={token} />} />
         <Route path="/materials" element={<MaterialsPage />} />
         <Route path="/progress" element={<ModuleProgress token={token} />} />
         <Route path="/login" element={<LoginPage />} />

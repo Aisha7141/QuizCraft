@@ -1,8 +1,13 @@
-import { useParams } from 'react-router-dom';
+import { Navigate, useParams } from 'react-router-dom';
 
-// The games for one module. The module number comes from the URL, for example /modules/2.
-function ModulePage() {
+// The games for one module. The module number comes from the URL.
+function ModulePage({ token }) {
   const { module } = useParams();
+
+  // Guests can only access the first module.
+  if (!token && Number(module) !== 1) {
+    return <Navigate to="/login" replace />;
+  }
 
   return (
     <section className="page-placeholder">
