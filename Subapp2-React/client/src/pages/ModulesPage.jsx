@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { getProgress } from '../services/progressService';
 import './ModulesPage.css';
 
 const moduleIcons = [
@@ -12,7 +13,7 @@ const moduleIcons = [
 ];
 
 // Mock moddules until the backend is connected
-const modules = [
+const mockModules = [
   { number: 1, unlocked: true, stars: 3 },
   { number: 2, unlocked: true, stars: 0 },
   { number: 3, unlocked: false, stars: 0 },
@@ -26,9 +27,43 @@ const modules = [
   { number: 11, unlocked: false, stars: 0 }
 ];
 
-function ModulesPage() {
+
+function ModulesPage({ token }) {
   const pathRef = useRef(null);
   const svgRef = useRef(null);
+
+  const [progress, setProgress] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+
+  const modules = progress
+  ? progress.modules.map((item) => ({
+      number: item.module,
+      unlocked: item.unlocked,
+      stars: item.passed ? 3 : 0
+    }))
+  : mockModules;
+
+  // Load progress when the user is logged in
+  useEffect(() => {
+    if (!token) return;
+
+    async function loadProgress() {
+      setLoading(true);
+      setError(null);
+
+      try {
+        const data = await getProgress(token);
+        setProgress(data);
+      } catch {
+        setError('Could not load module progress.');
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadProgress();
+  }, [token]);
 
   useEffect(() => {
     const container = pathRef.current;
@@ -73,8 +108,11 @@ function ModulesPage() {
         if (isSameRow) {
           segment = ` L ${end.x} ${end.y}`;
         } else {
-          // Scale the turn with the row spacing
-          const offset = Math.abs(end.y - start.y) * 0.8;
+          // Keep turns narrower on smaller screens
+          const offset = Math.min(
+            Math.abs(end.y - start.y) * 0.8,
+            containerRect.width * 0.2
+          );
           const direction = start.x > containerRect.width / 2 ? 1 : -1;
 
           segment = ` C ${start.x + offset * direction} ${start.y},
@@ -101,7 +139,7 @@ function ModulesPage() {
     observer.observe(container);
 
     return () => observer.disconnect();
-  }, []);
+  }, [progress]);
 
   return (
     <section className="module-page">

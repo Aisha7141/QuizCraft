@@ -18,7 +18,7 @@ function App() {
       {/* Which page to show for each URL */}
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/modules" element={<ModulesPage />} />
+        <Route path="/modules" element={<ModulesPage token={token} />} />
         <Route path="/modules/:module" element={<ModulePage />} />
         <Route path="/materials" element={<MaterialsPage />} />
         <Route path="/progress" element={<ModuleProgress token={token} />} />
