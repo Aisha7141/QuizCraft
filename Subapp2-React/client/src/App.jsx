@@ -6,6 +6,7 @@ import ModulesPage from './pages/ModulesPage';
 import ModulePage from './pages/ModulePage';
 import MaterialsPage from './pages/MaterialsPage';
 import LoginPage from './pages/LoginPage';
+import RegisterPage from './pages/RegisterPage';
 import AdminPage from './pages/AdminPage';
 import NotFoundPage from './pages/NotFoundPage';
 import { useAuth } from './context/AuthContext';
@@ -23,6 +24,7 @@ function App() {
         <Route path="/materials" element={<MaterialsPage />} />
         <Route path="/progress" element={<ModuleProgress token={token} />} />
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
         <Route path="/admin" element={<AdminPage />} />
         {/* Any other URL */}
         <Route path="*" element={<NotFoundPage />} />
@@ -30,6 +32,5 @@ function App() {
     </Layout>
   );
 }
-
 
 export default App;
