@@ -26,4 +26,20 @@ public class QuizResultViewModel
     public int Score => Items.Count(item => item.IsCorrect);
 
     public int Total => Items.Count;
+
+    public int Percentage { get; set; }
+
+    public bool Passed { get; set; }
+
+    public bool IsSaved { get; set; }
+
+    public int PointsAwarded { get; set; }
+
+    public bool FirstPass { get; set; }
+
+    public bool NextModuleUnlocked { get; set; }
+
+    public int PassPercentage { get; set; } = 70;
+
+    public string? ErrorMessage { get; set; }
 }

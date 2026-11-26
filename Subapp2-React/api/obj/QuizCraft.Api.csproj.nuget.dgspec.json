@@ -1,30 +1,30 @@
 {
   "format": 1,
   "restore": {
-    "/home/ulrik/Documents/Skole/webapp/QuizCraft/QuizCraft/Subapp2-React/api/QuizCraft.Api.csproj": {}
+    "/Users/israasuliman/Documents/GitHub/QuizCraft final/QuizCraft/Subapp2-React/api/QuizCraft.Api.csproj": {}
   },
   "projects": {
-    "/home/ulrik/Documents/Skole/webapp/QuizCraft/QuizCraft/Subapp2-React/api/QuizCraft.Api.csproj": {
+    "/Users/israasuliman/Documents/GitHub/QuizCraft final/QuizCraft/Subapp2-React/api/QuizCraft.Api.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/home/ulrik/Documents/Skole/webapp/QuizCraft/QuizCraft/Subapp2-React/api/QuizCraft.Api.csproj",
+        "projectUniqueName": "/Users/israasuliman/Documents/GitHub/QuizCraft final/QuizCraft/Subapp2-React/api/QuizCraft.Api.csproj",
         "projectName": "QuizCraft.Api",
-        "projectPath": "/home/ulrik/Documents/Skole/webapp/QuizCraft/QuizCraft/Subapp2-React/api/QuizCraft.Api.csproj",
-        "packagesPath": "/home/ulrik/.nuget/packages/",
-        "outputPath": "/home/ulrik/Documents/Skole/webapp/QuizCraft/QuizCraft/Subapp2-React/api/obj/",
+        "projectPath": "/Users/israasuliman/Documents/GitHub/QuizCraft final/QuizCraft/Subapp2-React/api/QuizCraft.Api.csproj",
+        "packagesPath": "/Users/israasuliman/.nuget/packages/",
+        "outputPath": "/Users/israasuliman/Documents/GitHub/QuizCraft final/QuizCraft/Subapp2-React/api/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/home/ulrik/.nuget/NuGet/NuGet.Config"
+          "/Users/israasuliman/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
         ],
         "sources": {
-          "/usr/lib/dotnet/library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net10.0": {
+            "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {}
           }
@@ -39,10 +39,11 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.100"
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "net10.0": {
+          "framework": "net10.0",
           "targetAlias": "net10.0",
           "dependencies": {
             "Microsoft.AspNetCore.Authentication.JwtBearer": {
@@ -87,7 +88,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/10.0.114/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/10.0.400/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.AspNetCore": "(,10.0.32767]",
             "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",

@@ -1,15 +1,10 @@
+import { apiRequest } from './apiService';
+
 // Fetches logged-in user's module progress from the API.
 export async function getProgress(token) {
-    const response = await fetch("/api/progress",{
-        headers: {
-            Authorization: `Bearer ${token}`
-        }
-    });
+  return apiRequest('/api/progress', { token }, 'Could not load module progress.');
+}
 
-    if (!response.ok){
-        throw new Error("Could not load module progress.");
-    
-    }
-
-    return await response.json(); 
+export async function getAttempts(token) {
+  return apiRequest('/api/progress/attempts', { token }, 'Could not load quiz history.');
 }

@@ -19,5 +19,26 @@ namespace WebApp.Models
         public virtual DbSet<SortMatch> SortMatches {get; set; }
 
         public virtual DbSet<Material> Materials { get; set; }
+
+        public virtual DbSet<Tag> Tags { get; set; }
+
+        public virtual DbSet<QuizAttempt> QuizAttempts { get; set; }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<Quiz>()
+                .HasMany(quiz => quiz.Tags)
+                .WithMany(tag => tag.Quizzes)
+                .UsingEntity(join => join.ToTable("QuizTag"));
+
+            modelBuilder.Entity<Tag>()
+                .HasIndex(tag => tag.Name)
+                .IsUnique();
+
+            modelBuilder.Entity<QuizAttempt>()
+                .HasIndex(attempt => new { attempt.UserId, attempt.Module });
+        }
     }
 }

@@ -1,65 +1,262 @@
-/* Container for the module progress section */
 .module-progress {
-    padding: 40px 20px;
-    text-align: left;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 8px 16px 24px;
+  color: #1f2936;
 }
 
-/* Layout for the progress cards */
-.progress-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    margin-top: 30px;
+.module-progress > h1 {
+  margin-bottom: 8px;
+  font-size: 2rem;
+  font-weight: 700;
 }
 
-/* Individual module progress card */
-.progress-card {
-    background: white;
-    border: 1px solid #e2e8f0;
-    border-radius: 15px;
-    padding: 25px;
+.module-progress > p {
+  margin-bottom: 24px;
+  color: #514c68;
 }
 
-/* Spacing below the module title */
-.progress-card h3 {
-    margin-bottom: 15px;
+.progress-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 16px;
 }
 
-/* Completed module status */
-.progress-completed {
-    color: #228b57;
-    font-weight: 600;
+.summary-card,
+.module-progress-section,
+.progress-guest,
+.progress-message {
+  padding: 20px;
+  border: 1px solid #d8cff5;
+  border-radius: 12px;
+  background: #f5f1ff;
+  color: #1f2936;
 }
 
-/* Unlocked module status */
-.progress-unlocked {
-    color: #5365df;
-    font-weight: 600;
+.summary-card h2 {
+  margin-bottom: 16px;
+  font-size: 1rem;
+  font-weight: 600;
 }
 
-/* Locked module status */
+.summary-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 80px;
+}
+
+.progress-ring {
+  display: grid;
+  width: 88px;
+  height: 88px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: conic-gradient(#5b45e0 var(--progress), #ded8ef 0);
+}
+
+.progress-ring span {
+  display: grid;
+  width: 66px;
+  height: 66px;
+  place-items: center;
+  border-radius: 50%;
+  background: #f5f1ff;
+  font-weight: 700;
+}
+
+.summary-details strong {
+  font-size: 1.25rem;
+}
+
+.summary-details p {
+  margin: 4px 0 0;
+  font-size: 0.875rem;
+}
+
+.stars-card {
+  border-color: #f3dfac;
+  background: #fff9ed;
+}
+
+.summary-star {
+  flex: 0 0 auto;
+  color: #ffc247;
+  font-size: 5rem;
+  line-height: 1;
+}
+
+.activities-card {
+  border-color: #d4e5ff;
+  background: #eff6ff;
+}
+
+.activities-icon,
+.module-icon {
+  display: grid;
+  width: 64px;
+  height: 64px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 12px;
+  background: #e1d9ff;
+  color: #5b45e0;
+}
+
+.activities-icon {
+  align-content: center;
+  gap: 6px;
+}
+
+.activities-icon span {
+  position: relative;
+  width: 28px;
+  height: 5px;
+  border-radius: 4px;
+  background: #5b45e0;
+}
+
+.activities-icon span::before {
+  position: absolute;
+  left: -10px;
+  width: 6px;
+  height: 5px;
+  border-radius: 50%;
+  background: #5b45e0;
+  content: "";
+}
+
+.module-icon {
+  font-size: 2.25rem;
+}
+
+.current-module-card .continue-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #5b45e0;
+  color: #fff;
+  text-decoration: none;
+}
+
+.continue-button:hover {
+  background: #4933c7;
+}
+
+.module-progress-section {
+  margin-top: 24px;
+}
+
+.module-progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.module-progress-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.module-progress-header a {
+  color: #5b45e0;
+}
+
+.progress-preview {
+  margin: 12px 0;
+  font-size: 0.875rem;
+}
+
+.module-table-wrapper {
+  overflow-x: auto;
+}
+
+.module-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+}
+
+.module-table th,
+.module-table td {
+  padding: 12px;
+  border-bottom: 1px solid #ded8ef;
+  text-align: left;
+}
+
+.module-table thead {
+  background: #eae4fa;
+}
+
+.module-progress-value {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.module-progress-value progress {
+  width: 120px;
+  height: 12px;
+  accent-color: #5b45e0;
+}
+
+.module-stars {
+  color: #b68200;
+  white-space: nowrap;
+}
+
+.module-status {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 8px;
+  white-space: nowrap;
+  font-size: 0.875rem;
+}
+
+.status-completed {
+  background: #dff5eb;
+  color: #176347;
+}
+
+.progress-guest h3 {
+  margin-bottom: 8px;
+}
+
+.progress-guest p,
+.progress-message {
+  margin-bottom: 12px;
+}
+
+.progress-guest a {
+  display: inline-block;
+  margin: 8px 8px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #5b45e0;
+  color: #fff;
+}
+
 .progress-locked {
-    color: #888;
-    font-weight: 600;
+  color: #a52e37 !important;
 }
 
-/* Stack cards vertically on smaller screens */
-@media (max-width: 700px) {
-    .progress-grid {
-        grid-template-columns: 1fr;
-    }
-}
+@media (max-width: 600px) {
+  .module-progress {
+    padding: 8px 0 20px;
+  }
 
-/* Displays score and points below the module status */
-.progress-details {
-    margin-top: 20px;
-    padding-top: 15px;
-    border-top: 1px solid #e2e8f0;
-    color: #64748b;
-    font-size: 14px;
-}
-
-/* Spacing between progress details */
-.progress-details p {
-    margin: 8px 0;
+  .summary-card,
+  .module-progress-section,
+  .progress-guest,
+  .progress-message {
+    padding: 16px;
+  }
 }

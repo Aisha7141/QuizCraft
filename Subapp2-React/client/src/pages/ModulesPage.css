@@ -333,3 +333,19 @@
 .module-error {
   color: #b42318;
 }
+
+.module-retry {
+  margin-left: 0.4rem;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.module-retry:hover {
+  background: #fff1f1;
+}

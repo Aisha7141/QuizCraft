@@ -3,7 +3,7 @@ import Layout from './components/Layout';
 import ModuleProgress from './components/ModuleProgress';
 import HomePage from './pages/HomePage';
 import ModulesPage from './pages/ModulesPage';
-import ModulePage from './pages/ModulePage';
+import ModulePlayPage from './pages/ModulePlayPage';
 import MaterialsPage from './pages/MaterialsPage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
@@ -20,7 +20,8 @@ function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/modules" element={<ModulesPage token={token} />} />
-        <Route path="/modules/:module" element={<ModulePage />} />
+        <Route path="/modules/:module/:activity" element={<ModulePlayPage />} />
+        <Route path="/modules/:module" element={<ModulePlayPage />} />
         <Route path="/materials" element={<MaterialsPage />} />
         <Route path="/progress" element={<ModuleProgress token={token} />} />
         <Route path="/login" element={<LoginPage />} />

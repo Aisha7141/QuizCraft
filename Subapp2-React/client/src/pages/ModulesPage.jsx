@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { getProgress } from '../services/progressService';
 import './ModulesPage.css';
 
@@ -35,17 +35,21 @@ function ModulesPage({ token }) {
   const pathRef = useRef(null);
   const svgRef = useRef(null);
 
-  const [progress, setProgress] = useState(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
+  const [progressRecord, setProgressRecord] = useState(null);
+  const [refreshProgress, setRefreshProgress] = useState(0);
+  const progress = progressRecord?.token === token ? progressRecord.data : null;
+  const error = progressRecord?.token === token ? progressRecord.error : null;
+  const loading = Boolean(token && !progress && !error);
 
-  const modules = token && progress
-  ? progress.modules.map((item) => ({
-      number: item.module,
-      unlocked: item.unlocked,
-      stars: calculateStars(item.bestPercentage)
-    }))
-  : guestModules;
+  const modules = useMemo(() => (
+    token && progress
+      ? progress.modules.map((item) => ({
+          number: item.module,
+          unlocked: item.unlocked,
+          stars: calculateStars(item.bestPercentage)
+        }))
+      : guestModules
+  ), [progress, token]);
 
   // Calculate the overall progress from the user's results
   const completedModules = token ? (progress?.modulesPassed ?? 0) : 0;
@@ -53,39 +57,23 @@ function ModulesPage({ token }) {
   const progressPercentage = modules.length
     ? Math.round((completedModules / modules.length) * 100)
     : 0;
-// Load progress when the user's authentication changes.
-useEffect(() => {
-  setProgress(null);
-  setError(null);
+  // Load progress when the user's authentication changes.
+  useEffect(() => {
+    if (!token) return undefined;
 
-  if (!token) {
-    setLoading(false);
-    return;
-  }
+    let active = true;
+    getProgress(token)
+      .then((data) => {
+        if (active) setProgressRecord({ token, data, error: null });
+      })
+      .catch((requestError) => {
+        if (active) setProgressRecord({ token, data: null, error: requestError.message });
+      });
 
-  let active = true;
-
-  async function loadProgress() {
-    setLoading(true);
-
-    try {
-      const data = await getProgress(token);
-
-      if (active) setProgress(data);
-    } catch {
-      if (active) setError('Could not load module progress.');
-    } finally {
-      if (active) setLoading(false);
-    }
-  }
-
-  loadProgress();
-
-  // Ignore outdated requests after logout or navigation.
-  return () => {
-    active = false;
-  };
-}, [token]);
+    return () => {
+      active = false;
+    };
+  }, [refreshProgress, token]);
   
   useEffect(() => {
     const container = pathRef.current;
@@ -161,7 +149,7 @@ useEffect(() => {
     observer.observe(container);
 
     return () => observer.disconnect();
-  }, [progress, token]);
+  }, [modules]);
 
   return (
     <section className="module-page">
@@ -229,7 +217,14 @@ useEffect(() => {
 
     {token && error && (
       <p className="module-status module-error" role="alert">
-        {error} Please refresh the page to try again.
+        {error}{' '}
+        <button
+          type="button"
+          className="module-retry"
+          onClick={() => setRefreshProgress((current) => current + 1)}
+        >
+          Try again
+        </button>
       </p>
     )}
       <div className="module-path" ref={pathRef}>

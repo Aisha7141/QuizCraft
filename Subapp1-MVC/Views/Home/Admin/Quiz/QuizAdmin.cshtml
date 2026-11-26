@@ -19,7 +19,7 @@
         <form asp-controller="Admin" asp-action="CreateQuiz" method="post">
             <div class="mb-3">
                 <label asp-for="Module" class="form-label">Module</label>
-                <input asp-for="Module" type="number" min="1" class="form-control" />
+                <input asp-for="Module" type="number" min="1" max="11" class="form-control" />
                 <span asp-validation-for="Module" class="text-danger"></span>
             </div>
             <div class="mb-3">
@@ -47,6 +47,12 @@
                 <input asp-for="Alternative3" class="form-control" />
                 <span asp-validation-for="Alternative3" class="text-danger"></span>
             </div>
+            <div class="mb-3">
+                <label asp-for="TagNames" class="form-label">Tags</label>
+                <input asp-for="TagNames" class="form-control" placeholder="mvc, routing, asp.net" />
+                <span asp-validation-for="TagNames" class="text-danger"></span>
+                <div class="form-text">Separate tags with commas. Existing tags are reused.</div>
+            </div>
             <button type="submit" class="btn btn-primary">Create quiz question</button>
         </form>
     </div>
@@ -64,6 +70,7 @@
                 <th scope="col">Alternative 1</th>
                 <th scope="col">Alternative 2</th>
                 <th scope="col">Alternative 3</th>
+                <th scope="col">Tags</th>
                 <th scope="col" class="text-end">Actions</th>
             </tr>
         </thead>
@@ -80,6 +87,7 @@
                         <td>@quiz.Alternative1</td>
                         <td>@quiz.Alternative2</td>
                         <td>@quiz.Alternative3</td>
+                        <td>@string.Join(", ", quiz.Tags.Select(tag => tag.Name))</td>
                         <td class="text-end text-nowrap">
                             <a class="btn btn-sm btn-outline-primary" asp-action="UpdateQuiz" asp-route-id="@quiz.Id">Edit</a>
                             <a class="btn btn-sm btn-outline-danger" asp-action="DeleteQuiz" asp-route-id="@quiz.Id">Delete</a>
@@ -90,7 +98,7 @@
             else
             {
                 <tr>
-                    <td colspan="8" class="text-center py-5">
+                    <td colspan="9" class="text-center py-5">
                         <h3 class="h5">No quiz questions to show</h3>
                     </td>
                 </tr>

@@ -3,6 +3,7 @@ using WebApp.Models;
 using Microsoft.AspNetCore.Identity;
 using WebApp.Data;
 using WebApp.Repositories;
+using WebApp.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,6 +17,9 @@ builder.Services.AddDbContext<SpillDbContext>(options =>
 
 // Repositories (Data Access Layer)
 builder.Services.AddScoped<IMaterialRepository, MaterialRepository>();
+builder.Services.AddScoped<IQuizRepository, QuizRepository>();
+builder.Services.AddScoped<IQuizAttemptRepository, QuizAttemptRepository>();
+builder.Services.AddScoped<IProgressService, ProgressService>();
 
 // Database
 builder.Services.AddDbContext<WebApp.Data.ApplicationDbContext>(options =>

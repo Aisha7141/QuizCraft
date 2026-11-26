@@ -19,7 +19,7 @@
             <input type="hidden" asp-for="Id" />
             <div class="mb-3">
                 <label asp-for="Module" class="form-label">Module</label>
-                <input asp-for="Module" type="number" min="1" class="form-control" />
+                <input asp-for="Module" type="number" min="1" max="11" class="form-control" />
                 <span asp-validation-for="Module" class="text-danger"></span>
             </div>
             <div class="mb-3">
@@ -46,6 +46,12 @@
                 <label asp-for="Alternative3" class="form-label">Alternative 3</label>
                 <input asp-for="Alternative3" class="form-control" />
                 <span asp-validation-for="Alternative3" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="TagNames" class="form-label">Tags</label>
+                <input asp-for="TagNames" class="form-control" placeholder="mvc, routing, asp.net" />
+                <span asp-validation-for="TagNames" class="text-danger"></span>
+                <div class="form-text">Separate tags with commas. Existing tags are reused.</div>
             </div>
             <button type="submit" class="btn btn-primary">Save changes</button>
             <a asp-controller="Admin" asp-action="QuizAdmin" class="btn btn-secondary">Cancel</a>

@@ -3,9 +3,7 @@
 @{
     ViewData["Title"] = "Result";
 
-    var percentage = Model.Total > 0
-        ? (int)Math.Round((double)Model.Score * 100 / Model.Total)
-        : 0;
+    var percentage = Model.Total > 0 ? Model.Score * 100 / Model.Total : 0;
 
     var wrongCount = Math.Max(0, Model.Total - Model.Score);
 }
@@ -19,6 +17,13 @@
         <p>Well done – here is your result.</p>
     </header>
 
+    @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger" role="alert">@Model.ErrorMessage</div>
+    }
+
+    @if (Model.Total > 0)
+    {
     <section class="result-summary" aria-label="Result summary">
 
         <div class="result-main-score">
@@ -60,6 +65,36 @@
         </div>
 
     </section>
+
+    @if (Model.IsSaved)
+    {
+        <section class="alert @(Model.Passed ? "alert-success" : "alert-warning")" role="status">
+            @if (Model.Passed)
+            {
+                <strong>Module passed.</strong>
+                <span>You earned @Model.PointsAwarded points.</span>
+                @if (Model.NextModuleUnlocked)
+                {
+                    <span>The next module is now unlocked.</span>
+                }
+                else if (!Model.FirstPass)
+                {
+                    <span>Points are awarded only for the first passing attempt in each module.</span>
+                }
+            }
+            else
+            {
+                <strong>Not passed yet.</strong>
+                <span>Score at least @Model.PassPercentage% to unlock the next module.</span>
+            }
+        </section>
+    }
+    else
+    {
+        <p class="alert alert-info" role="status">
+            This guest result is not saved. Log in to track progress and earn points.
+        </p>
+    }
 
     <div class="result-actions">
         <a class="result-btn result-btn-retry"
@@ -167,4 +202,16 @@
         }
 
     </section>
+    }
+    else
+    {
+        <div class="result-actions">
+            <a class="result-btn result-btn-back"
+               asp-controller="Home"
+               asp-action="SpillModul"
+               asp-route-module="@Model.Module">
+                ← Back to games
+            </a>
+        </div>
+    }
 </div>

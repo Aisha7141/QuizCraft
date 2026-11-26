@@ -1,0 +1,313 @@
+.materials-page,
+.admin-page {
+  max-width: 1150px;
+  margin: 0 auto;
+  color: #1d1640;
+}
+
+.materials-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  padding: 0.35rem 0;
+}
+
+.materials-eyebrow {
+  margin-bottom: 0.45rem;
+  color: #6045df;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.materials-header h1 {
+  margin-bottom: 0.5rem;
+  color: #1d1640;
+  font-size: clamp(2rem, 3.4vw, 2.55rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.materials-header-copy > p:last-child {
+  color: #77718d;
+  font-size: 0.98rem;
+}
+
+.materials-header-icon {
+  display: grid;
+  width: 74px;
+  height: 74px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #8363ff, #6045df);
+  box-shadow: 0 8px 18px rgb(96 69 223 / 20%);
+  color: #fff;
+  font-size: 2rem;
+}
+
+.materials-filters {
+  display: grid;
+  grid-template-columns: minmax(230px, 1fr) minmax(130px, 0.32fr) minmax(130px, 0.32fr) auto;
+  align-items: end;
+  gap: 0.8rem;
+  margin-bottom: 1.2rem;
+  padding: 1.1rem;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgb(60 40 140 / 8%);
+}
+
+.materials-search-field,
+.materials-filter-field {
+  display: grid;
+  min-width: 0;
+  gap: 0.35rem;
+  color: #77718d;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.materials-search-field > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.materials-search-field input,
+.materials-filter-field select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #e2deeb;
+  border-radius: 12px;
+  background: #fff;
+  color: #29233d;
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.materials-search-field input {
+  padding-left: 2.6rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2377718d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 0.85rem center;
+  background-size: 1rem;
+}
+
+.materials-search-field input:focus,
+.materials-filter-field select:focus {
+  border-color: #8066ff;
+  outline: 3px solid rgb(128 102 255 / 14%);
+}
+
+.materials-clear-button {
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-radius: 12px;
+  background: #f2efff;
+  color: #6045df;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.materials-clear-button:hover {
+  background: #e8e2ff;
+}
+
+.materials-result-count {
+  margin: 0 0 0.7rem 0.2rem;
+  color: #77718d;
+  font-size: 0.85rem;
+}
+
+.materials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 1rem;
+}
+
+.material-card {
+  display: flex;
+  min-width: 0;
+  min-height: 205px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.1rem;
+  border: 1px solid rgb(29 22 64 / 3%);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 7px 18px rgb(60 40 140 / 7%);
+}
+
+.material-card-meta {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.material-module-badge,
+.material-type-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  background: #f0edff;
+  color: #6045df;
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.material-type-badge {
+  background: #eee9ff;
+  color: #6045df;
+}
+
+.material-card-demo .material-type-badge {
+  background: #fff0e8;
+  color: #a9522d;
+}
+
+.material-card-reading .material-type-badge {
+  background: #e8f6f3;
+  color: #39786e;
+}
+
+.material-card-info .material-type-badge {
+  background: #fff7dc;
+  color: #8a6800;
+}
+
+.material-card h2 {
+  color: #1d1640;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.material-card p {
+  margin-top: 0.5rem;
+  color: #77718d;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.material-card a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: auto;
+  padding-top: 1.35rem;
+  color: #6045df;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.material-card a:hover {
+  color: #4933c5;
+  text-decoration: underline;
+}
+
+.materials-empty,
+.materials-status {
+  padding: 1.25rem;
+  border-radius: 16px;
+  background: #fff;
+  color: #6b6390;
+  line-height: 1.5;
+}
+
+.materials-empty {
+  border: 2px dashed #d6cff3;
+  text-align: center;
+}
+
+.materials-empty h2 {
+  margin-bottom: 0.35rem;
+  color: #1d1640;
+}
+
+.materials-error {
+  color: #a52e37;
+}
+
+.materials-error button {
+  margin-top: 0.6rem;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid #e7b6ba;
+  border-radius: 8px;
+  background: #fff;
+  color: #8d2630;
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .materials-filters {
+    grid-template-columns: minmax(0, 1fr) minmax(130px, 0.45fr) minmax(130px, 0.45fr);
+  }
+
+  .materials-search-field {
+    grid-column: 1 / -1;
+  }
+
+  .materials-clear-button {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .materials-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .materials-header {
+    margin-bottom: 1rem;
+  }
+
+  .materials-header-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    font-size: 1.6rem;
+  }
+
+  .materials-filters {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.7rem;
+    padding: 0.85rem;
+  }
+
+  .materials-search-field,
+  .materials-clear-button {
+    grid-column: 1 / -1;
+  }
+
+  .materials-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .material-card {
+    min-height: 175px;
+  }
+}
