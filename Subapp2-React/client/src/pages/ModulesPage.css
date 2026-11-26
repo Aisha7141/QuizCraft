@@ -69,13 +69,14 @@
   padding-left: 20px;
 }
 
-/* Static progress ring until actual progress is available */
+/* Reflect the user's completion percentage */
 .module-progress-ring {
   width: 60px;
   height: 60px;
-  border: 6px solid #e5dff8;
-  border-top-color: #6545ed;
   border-radius: 50%;
+  background:
+    radial-gradient(closest-side, white 79%, transparent 80%),
+    conic-gradient(#6545ed var(--progress), #e5dff8 0);
   display: flex;
   align-items: center;
   justify-content: center;

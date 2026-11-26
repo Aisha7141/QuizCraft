@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import { useEffect, useRef, useState } from 'react';
 import { getProgress } from '../services/progressService';
 import './ModulesPage.css';
@@ -29,6 +30,7 @@ const mockModules = [
 
 
 function ModulesPage({ token }) {
+  const navigate = useNavigate();
   const pathRef = useRef(null);
   const svgRef = useRef(null);
 
@@ -160,7 +162,12 @@ function ModulesPage({ token }) {
       
         <div className="module-overall-progress">
           <div className="module-progress-summary">
-            <div className="module-progress-ring">{progressPercentage}%</div>
+            <div 
+              className="module-progress-ring"
+              style={{ '--progress': `${progressPercentage}%` }}
+            >
+              {progressPercentage}%
+            </div>
             <div>
               <h3>Overall Progress</h3>
               <p>{completedModules} of {modules.length} modules</p>
@@ -214,6 +221,7 @@ function ModulesPage({ token }) {
               type="button"
               className={`module-circle ${module.unlocked ? '' : 'module-locked'}`}
               disabled={!module.unlocked}
+              onClick={() => navigate(`/modules/${module.number}`)}
               aria-label={`Module ${module.number}`}
             >
               <span className="material-symbols-outlined">
