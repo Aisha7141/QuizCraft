@@ -1,37 +1,58 @@
+@model WebApp.ViewModels.Spill.ProgressViewModel
 @{
     ViewData["Title"] = "My Progress";
+    var moduleNames = new[]
+    {
+        "Introduction", "Model-View-Controller (MVC)", "MVC Continued",
+        "Database Communication with Entity Framework", "Entity Framework Continued",
+        "Accessibility and Usability", "How to Work with AI",
+        "React: Building Components", "React: HTTP GET, Conditional Rendering and TypeScript",
+        "React: HTTP POST, PUT and DELETE", "React Recap and Exam Q&A"
+    };
+    var completedPercentage = Model == null ? 0 : Model.ModulesPassed * 100 / 11;
 }
 
 <section class="progress-page">
     <h1>My Progress</h1>
     <p>Track your learning journey and see how far you have come.</p>
-    <!-- Example values until we connect real progress -->
+    @if (Model == null)
+    {
+        <div class="alert alert-info" role="status">
+            Sign in to save quiz attempts and track your learning progress.
+            <a asp-controller="Account" asp-action="Login">Log in</a>
+            or
+            <a asp-controller="Account" asp-action="Register">create an account</a>.
+        </div>
+    }
+    else
+    {
 <div class="progress-summary">
 
     <article class="summary-card">
     <h2>Overall Progress</h2>
 
     <div class="summary-content">
-        <div class="progress-ring">
-            <span>9%</span>
+        <div class="progress-ring"
+             style="background: conic-gradient(#5b45e0 @completedPercentage%, #ded8ef 0);">
+            <span>@completedPercentage%</span>
         </div>
 
         <div class="summary-details">
-            <strong>1 of 11</strong>
+            <strong>@Model.ModulesPassed of 11</strong>
             <p>modules completed</p>
         </div>
     </div>
 </article>
 
     <article class="summary-card stars-card">
-    <h2>Total Stars</h2>
+    <h2>Total Points</h2>
 
     <div class="summary-content">
         <span class="summary-star" aria-hidden="true">★</span>
 
         <div class="summary-details">
-            <strong>6 / 55</strong>
-            <p>stars earned</p>
+            <strong>@Model.TotalPoints</strong>
+            <p>points earned</p>
         </div>
     </div>
 </article>
@@ -48,8 +69,8 @@
         </span>
 
         <div class="summary-details">
-            <strong>5</strong>
-            <p>activities finished</p>
+            <strong>@Model.ActivitiesCompleted</strong>
+            <p>quiz attempts</p>
         </div>
     </div>
 </article>
@@ -63,15 +84,15 @@
                 aria-hidden="true">menu_book</span>
 
         <div class="summary-details">
-            <strong>Module 2</strong>
-            <p>Model-View-Controller (MVC)</p>
+            <strong>Module @Model.CurrentModule</strong>
+            <p>@moduleNames[Model.CurrentModule - 1]</p>
         </div>
     </div>
 
     <a class="continue-button"
         asp-controller="Home"
         asp-action="SpillModul"
-        asp-route-module="2">
+        asp-route-module="@Model.CurrentModule">
         Continue Learning
         <span aria-hidden="true">→</span>
         </a>
@@ -88,7 +109,8 @@
     </div>
     
     <p class="progress-preview">
-    Your progress, stars and status will appear here once tracking is available.</p>
+        Scores are based on your best quiz attempt. Pass a quiz with at least @Model.PassPercentage% to unlock the next module.
+    </p>
 
     <div class="module-table-wrapper">
         <table class="module-table">
@@ -97,92 +119,75 @@
                     <th scope="col">Module</th>
                     <th scope="col">Topic</th>
                     <th scope="col">Progress</th>
-                    <th scope="col">Stars</th>
+                    <th scope="col">Points</th>
                     <th scope="col">Status</th>
                 </tr>
             </thead>
 
             <tbody>
-    <!-- Progress, stars and status will be added with the backend -->
-    <tr>
-        <th scope="row">Module 1</th>
-        <td>Introduction</td>
-        <td></td>
-        <td></td>
-        <td></td>
-    </tr>
-    <tr>
-        <th scope="row">Module 2</th>
-        <td>Model-View-Controller (MVC)</td>
-        <td></td>
-        <td></td>
-        <td></td>
-    </tr>
-    <tr>
-        <th scope="row">Module 3</th>
-        <td>MVC Continued</td>
-        <td></td>
-        <td></td>
-        <td></td>
-    </tr>
-    <tr>
-        <th scope="row">Module 4</th>
-        <td>Database Communication with Entity Framework</td>
-        <td></td>
-        <td></td>
-        <td></td>
-    </tr>
-    <tr>
-        <th scope="row">Module 5</th>
-        <td>Entity Framework Continued</td>
-        <td></td>
-        <td></td>
-        <td></td>
-    </tr>
-    <tr>
-        <th scope="row">Module 6</th>
-        <td>Accessibility and Usability</td>
-        <td></td>
-        <td></td>
-        <td></td>
-    </tr>
-    <tr>
-        <th scope="row">Module 7</th>
-        <td>How to Work with AI</td>
-        <td></td>
-        <td></td>
-        <td></td>
-    </tr>
-    <tr>
-        <th scope="row">Module 8</th>
-        <td>React: Building Components</td>
-        <td></td>
-        <td></td>
-        <td></td>
-    </tr>
-    <tr>
-        <th scope="row">Module 9</th>
-        <td>React: HTTP GET, Conditional Rendering and TypeScript</td>
-        <td></td>
-        <td></td>
-        <td></td>
-    </tr>
-    <tr>
-        <th scope="row">Module 10</th>
-        <td>React: HTTP POST, PUT and DELETE</td>
-        <td></td>
-        <td></td>
-        <td></td>
-    </tr>
-    <tr>
-        <th scope="row">Module 11</th>
-        <td>React Recap and Exam Q&A</td>
-        <td></td>
-        <td></td>
-        <td></td>
-    </tr>
-</tbody>
+                @foreach (var module in Model.Modules)
+                {
+                    var status = module.Passed ? "Passed" : module.Unlocked ? "Available" : "Locked";
+                    <tr>
+                        <th scope="row">Module @module.Module</th>
+                        <td>@moduleNames[module.Module - 1]</td>
+                        <td>
+                            <div class="module-progress-value">
+                                <progress max="100" value="@module.BestPercentage"
+                                          aria-label="Module @module.Module best quiz score"></progress>
+                                <span>@module.BestPercentage%</span>
+                            </div>
+                        </td>
+                        <td class="module-stars">@module.PointsEarned</td>
+                        <td>
+                            <span class="module-status @(module.Passed ? "status-completed" : "")">
+                                @status
+                            </span>
+                            <small class="d-block">@module.Attempts attempt(s)</small>
+                        </td>
+                    </tr>
+                }
+            </tbody>
         </table>
     </div>
 </section>
+
+<section class="module-progress" aria-labelledby="attempt-history-title">
+    <div class="module-progress-header">
+        <h2 id="attempt-history-title">Recent quiz attempts</h2>
+    </div>
+    @if (Model.Attempts.Count == 0)
+    {
+        <p class="progress-preview">Your quiz history will appear here after your first attempt.</p>
+    }
+    else
+    {
+        <div class="module-table-wrapper">
+            <table class="module-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Completed</th>
+                        <th scope="col">Module</th>
+                        <th scope="col">Score</th>
+                        <th scope="col">Result</th>
+                        <th scope="col">Points earned</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var attempt in Model.Attempts.Take(20))
+                    {
+                        <tr>
+                            <td>@attempt.CompletedAt.ToLocalTime().ToString("g")</td>
+                            <td>Module @attempt.Module</td>
+                            <td>@attempt.Score/@attempt.Total (@attempt.Percentage%)</td>
+                            <td>@(attempt.Passed ? "Passed" : "Not passed")</td>
+                            <td>@attempt.PointsAwarded</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>
+    }
 </section>

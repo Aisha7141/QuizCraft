@@ -1,24 +1,19 @@
+@model WebApp.ViewModels.Spill.ProgressViewModel
 @{
     ViewData["Title"] = "Choose module";
 
-    // Temporary value to test unlocked modules
-    int unlockedModule = 2;
-
-
-    // Icons for modules 1-7
     string[] moduleIcons =
     {
-        "menu_book",        //Module 1
-        "description",      //Module 2
-        "code",             //Module 3
-        "terminal",         //Module 4
-        "database",         //Module 5
-        "web",              //Module 6
-        "quiz"              //Module 7
-
+        "menu_book", "description", "code", "terminal", "database", "web",
+        "quiz", "web", "http", "post_add", "school"
     };
+    var overallPercentage = Model.ModulesPassed * 100 / 11;
 }
 <div class="module-page">
+    @if (TempData["ModuleAccessError"] is string accessError)
+    {
+        <div class="alert alert-warning" role="status">@accessError</div>
+    }
 
     <!-- Welcome section and learning progress -->
     <section class="module-header">
@@ -33,17 +28,16 @@
             </p>
         </div>
 
-        <!-- Progress summary (temporary values) -->
         <div class="module-progress-card">
 
             <div class="module-progress-item">
                 <div class="module-progress-circle">
-                    4%
+                    @overallPercentage%
                 </div>
 
                 <div>
                     <strong>Overall Progress</strong>
-                    <p>1 of 11 modules</p>
+                    <p>@Model.ModulesPassed of 11 modules</p>
                 </div>
             </div>
 
@@ -53,8 +47,8 @@
                 </span>
 
                 <div>
-                    <strong>3</strong>
-                    <p>Total Stars</p>
+                        <strong>@Model.TotalPoints</strong>
+                        <p>Total points</p>
                 </div>
             </div>
 
@@ -64,8 +58,8 @@
                 </span>
 
                 <div>
-                    <strong>1</strong>
-                    <p>Modules Completed</p>
+                    <strong>@Model.ModulesPassed</strong>
+                    <p>Modules completed</p>
                 </div>
             </div>
 
@@ -120,8 +114,8 @@
 
     @for (int moduleNumber = 1; moduleNumber <= 11; moduleNumber++){
 
-        //Module 8-11 are locked
-        bool isLocked = moduleNumber > unlockedModule;
+        var moduleProgress = Model.Modules[moduleNumber - 1];
+        bool isLocked = !moduleProgress.Unlocked;
 
         //The correct icon
         string moduleIcon = isLocked
@@ -157,8 +151,19 @@
                 </a>
             }
 
-            <div class="module-stars">
-                ☆ ☆ ☆
+            <div class="module-stars" aria-label="@moduleProgress.PointsEarned points earned">
+                @if (moduleProgress.Passed)
+                {
+                    <span>★ ★ ★</span>
+                }
+                else if (moduleProgress.BestPercentage >= 40)
+                {
+                    <span>★ ☆ ☆</span>
+                }
+                else
+                {
+                    <span>☆ ☆ ☆</span>
+                }
             </div>
         </div>
     </div>

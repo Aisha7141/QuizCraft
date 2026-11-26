@@ -7,7 +7,7 @@ namespace WebApp.ViewModels.Spill
     {
         public int Id { get; set; }
 
-        [Range(1, int.MaxValue)]
+        [Range(1, 11)]
         public int Module { get; set; } = 1;
         
         [Required]
@@ -24,6 +24,9 @@ namespace WebApp.ViewModels.Spill
 
         [Required]
         public string Alternative3 { get; set; } = string.Empty;
+
+        [StringLength(500)]
+        public string TagNames { get; set; } = string.Empty;
 
         public List<Quiz> Quizzes { get; set; } = [];
     }

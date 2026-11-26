@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;   
 using WebApp.Models;
+using WebApp.Repositories;
 using WebApp.ViewModels.Spill;
 
 namespace WebApp.Controllers
@@ -13,6 +14,7 @@ namespace WebApp.Controllers
 
     // Declares a private read-only field for accessing the database.
         private readonly SpillDbContext _spillDbContext;
+        private readonly IQuizRepository _quizRepository;
 
     // Declares a private read-only field for logging messages and errors.
         private readonly ILogger<AdminController> _logger;
@@ -27,9 +29,11 @@ namespace WebApp.Controllers
     // Constructor that receives the database context and logger through dependency injection.
         public AdminController(
             SpillDbContext spillDbContext,
+            IQuizRepository quizRepository,
             ILogger<AdminController> logger)
         {
             _spillDbContext = spillDbContext;
+            _quizRepository = quizRepository;
             _logger = logger;
         }
 
@@ -69,10 +73,7 @@ namespace WebApp.Controllers
             {
                 var model = new QuizViewModel
                 {
-                    Quizzes = await _spillDbContext.Quiz
-                        .OrderBy(quiz => quiz.Module)
-                        .ThenBy(quiz => quiz.Id)
-                        .ToListAsync()
+                    Quizzes = await _quizRepository.GetAllAsync()
                 };
 
                 return View(QuizAdminView, model);
@@ -88,6 +89,7 @@ namespace WebApp.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> CreateQuiz(QuizViewModel model)
         {
+            ValidateTagNames(model.TagNames);
             if (ModelState.IsValid)
             {
                 var quiz = new Quiz
@@ -97,25 +99,22 @@ namespace WebApp.Controllers
                     Answer = model.Answer,
                     Alternative1 = model.Alternative1,
                     Alternative2 = model.Alternative2,
-                    Alternative3 = model.Alternative3
+                    Alternative3 = model.Alternative3,
+                    Tags = await ResolveTagsAsync(model.TagNames)
                 };
 
-                _spillDbContext.Quiz.Add(quiz);
-                await _spillDbContext.SaveChangesAsync();
+                await _quizRepository.CreateAsync(quiz);
                 return RedirectToAction(nameof(QuizAdmin));
             }
 
-            model.Quizzes = await _spillDbContext.Quiz
-                .OrderBy(quiz => quiz.Module)
-                .ThenBy(quiz => quiz.Id)
-                .ToListAsync();
+            model.Quizzes = await _quizRepository.GetAllAsync();
             return View(QuizAdminView, model);
         }
 
         [HttpGet]
         public async Task<IActionResult> UpdateQuiz(int id)
         {
-            var quiz = await _spillDbContext.Quiz.FindAsync(id);
+            var quiz = await _quizRepository.GetByIdAsync(id);
             if (quiz == null)
             {
                 return NotFound();
@@ -129,7 +128,8 @@ namespace WebApp.Controllers
                 Answer = quiz.Answer,
                 Alternative1 = quiz.Alternative1,
                 Alternative2 = quiz.Alternative2,
-                Alternative3 = quiz.Alternative3
+                Alternative3 = quiz.Alternative3,
+                TagNames = string.Join(", ", quiz.Tags.Select(tag => tag.Name))
             };
 
             return View(UpdateQuizView, model);
@@ -139,12 +139,13 @@ namespace WebApp.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> UpdateQuiz(QuizViewModel model)
         {
+            ValidateTagNames(model.TagNames);
             if (!ModelState.IsValid)
             {
                 return View(UpdateQuizView, model);
             }
 
-            var existing = await _spillDbContext.Quiz.FindAsync(model.Id);
+            var existing = await _quizRepository.GetByIdAsync(model.Id);
             if (existing == null)
             {
                 return NotFound();
@@ -156,14 +157,15 @@ namespace WebApp.Controllers
             existing.Alternative1 = model.Alternative1;
             existing.Alternative2 = model.Alternative2;
             existing.Alternative3 = model.Alternative3;
-            await _spillDbContext.SaveChangesAsync();
+            existing.Tags = await ResolveTagsAsync(model.TagNames);
+            await _quizRepository.UpdateAsync(existing);
             return RedirectToAction(nameof(QuizAdmin));
         }
 
         [HttpGet]
         public async Task<IActionResult> DeleteQuiz(int id)
         {
-            var quiz = await _spillDbContext.Quiz.FindAsync(id);
+            var quiz = await _quizRepository.GetByIdAsync(id);
             if (quiz == null)
             {
                 return NotFound();
@@ -176,14 +178,32 @@ namespace WebApp.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteQuizConfirmed(int id)
         {
-            var quiz = await _spillDbContext.Quiz.FindAsync(id);
-            if (quiz != null)
+            if (!await _quizRepository.DeleteAsync(id))
             {
-                _spillDbContext.Quiz.Remove(quiz);
-                await _spillDbContext.SaveChangesAsync();
+                _logger.LogWarning("Quiz question {QuizId} was not found for deletion.", id);
             }
 
             return RedirectToAction(nameof(QuizAdmin));
+        }
+
+        private async Task<List<Tag>> ResolveTagsAsync(string? tagNames)
+        {
+            var names = (tagNames ?? string.Empty)
+                .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                .Distinct(StringComparer.OrdinalIgnoreCase);
+            return await _quizRepository.GetOrCreateTagsAsync(names);
+        }
+
+        private void ValidateTagNames(string? tagNames)
+        {
+            if ((tagNames ?? string.Empty)
+                .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                .Any(name => name.Length > 30))
+            {
+                ModelState.AddModelError(
+                    nameof(QuizViewModel.TagNames),
+                    "Each tag must be 30 characters or fewer.");
+            }
         }
 
         [HttpPost]

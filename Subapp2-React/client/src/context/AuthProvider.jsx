@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AuthContext } from './AuthContext';
-import { login as loginRequest } from '../services/authService';
+import { login as loginRequest, register as registerRequest } from '../services/authService';
 
 // The login is saved in the browser, so the user stays logged in after a refresh
 const STORAGE_KEY = 'quizcraft-auth';
@@ -29,6 +29,12 @@ function AuthProvider({ children }) {
     setAuth(result);
   }
 
+  async function register(userName, email, password, confirmPassword) {
+    const result = await registerRequest(userName, email, password, confirmPassword);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(result));
+    setAuth(result);
+  }
+
   function logout() {
     localStorage.removeItem(STORAGE_KEY);
     setAuth(null);
@@ -40,6 +46,7 @@ function AuthProvider({ children }) {
     isLoggedIn: auth !== null,
     isAdmin: auth?.user.roles.includes('Admin') ?? false,
     login,
+    register,
     logout,
   };
 
