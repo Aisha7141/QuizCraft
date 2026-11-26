@@ -28,6 +28,14 @@ const mockModules = [
   { number: 11, unlocked: false, stars: 0 }
 ];
 
+// Award stars based on the user's best quiz score.
+function calculateStars(percentage) {
+  if (percentage >= 90) return 3;
+  if (percentage >= 70) return 2;
+  if (percentage >= 40) return 1;
+
+  return 0;
+}
 
 function ModulesPage({ token }) {
   const navigate = useNavigate();
@@ -42,7 +50,7 @@ function ModulesPage({ token }) {
   ? progress.modules.map((item) => ({
       number: item.module,
       unlocked: item.unlocked,
-      stars: item.passed ? 3 : 0
+      stars: calculateStars(item.bestPercentage)
     }))
   : mockModules;
 
@@ -232,9 +240,13 @@ function ModulesPage({ token }) {
             </button>
 
             <div className="module-stars">
+            <span className="stars-earned">
               {'\u2605'.repeat(module.stars)}
+            </span>
+            <span className="stars-empty">
               {'\u2606'.repeat(3 - module.stars)}
-            </div>
+            </span>
+          </div>
           </div>
         ))}
       </div>

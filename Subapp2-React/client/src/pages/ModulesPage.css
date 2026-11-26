@@ -259,7 +259,15 @@
   color: #888198;
 }
 
+/* Distinguish earned stars from remaining stars */
 .module-stars {
-  color: #f5b301;
   font-size: 22px;
+}
+
+.stars-earned {
+  color: #f5b301;
+}
+
+.stars-empty {
+  color: #aaa4b9;
 }
