@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import './ModulesPage.css';
 
 const moduleIcons = [
@@ -26,6 +27,73 @@ const modules = [
 ];
 
 function ModulesPage() {
+  const pathRef = useRef(null);
+  const svgRef = useRef(null);
+
+  useEffect(() => {
+    const container = pathRef.current;
+    const svg = svgRef.current;
+    const path = svg?.querySelector('path');
+
+    if (!container || !svg || !path) return;
+
+    function updatePath() {
+      const circles = container.querySelectorAll('.module-circle');
+      const containerRect = container.getBoundingClientRect();
+
+      // Get each circle's center relative to the grid
+      const points = Array.from(circles).map((circle) => {
+        const rect = circle.getBoundingClientRect();
+
+        return {
+          x: rect.left + rect.width / 2 - containerRect.left,
+          y: rect.top + rect.height / 2 - containerRect.top
+        };
+      });
+
+      if (points.length < 2) return;
+
+      svg.setAttribute(
+        'viewBox',
+        `0 0 ${containerRect.width} ${containerRect.height}`
+      );
+
+      let pathData = `M ${points[0].x} ${points[0].y}`;
+
+      for (let i = 1; i < points.length; i++) {
+        const start = points[i - 1];
+        const end = points[i];
+
+        // Allow for fractional pixels when comparing rows
+        const isSameRow = Math.abs(start.y - end.y) < 1;
+        const curveOffset = isSameRow ? 40 : 60;
+
+        if (isSameRow) {
+          const midX = (start.x + end.x) / 2;
+
+          pathData += ` C ${midX} ${start.y + curveOffset},
+            ${midX} ${end.y - curveOffset}, ${end.x} ${end.y}`;
+        } else {
+          // Bend outward when moving to the next row
+          const direction = start.x > containerRect.width / 2 ? 1 : -1;
+
+          pathData += ` C ${start.x + curveOffset * direction} ${start.y},
+            ${end.x + curveOffset * direction} ${end.y}, ${end.x} ${end.y}`;
+        }
+      }
+
+      path.setAttribute('d', pathData);
+    }
+
+    updatePath();
+
+    // Keep the path aligned when the grid or sidebar resizes
+    const observer = new ResizeObserver(updatePath);
+    observer.observe(container);
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section className="module-page">
       <div className="module-top">
@@ -67,7 +135,16 @@ function ModulesPage() {
                 </div>
       </div>
 
-      <div className="module-path">
+      <div className="module-path" ref={pathRef}>
+        <svg
+          ref={svgRef}
+          className="module-path-line"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path />
+        </svg>
+              
         {modules.map((module) => (
           <div
             className={`module-level module-position-${module.number}`}

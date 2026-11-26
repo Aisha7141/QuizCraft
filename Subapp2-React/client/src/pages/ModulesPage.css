@@ -139,6 +139,25 @@
   align-items: start;
   margin-top: 35px;
 }
+.module-path-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.module-path-line path {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 3;
+  stroke-dasharray: 8 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
 /* Reverse every second row to form the zigzag path */
 .module-position-4 {
@@ -186,6 +205,8 @@
   flex-direction: column;
   align-items: center;
   gap: 10px;
+  position: relative;
+  z-index: 1; 
 }
 
 .module-label {
