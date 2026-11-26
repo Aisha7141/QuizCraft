@@ -33,9 +33,11 @@ function ModulesPage() {
   useEffect(() => {
     const container = pathRef.current;
     const svg = svgRef.current;
-    const path = svg?.querySelector('path');
+    if (!container || !svg) return;
 
-    if (!container || !svg || !path) return;
+    const road = svg.querySelector('.road-base');
+    const unlockedRoad = svg.querySelector('.road-unlocked');
+    const dashes = svg.querySelector('.road-dashes');
 
     function updatePath() {
       const circles = container.querySelectorAll('.module-circle');
@@ -59,31 +61,38 @@ function ModulesPage() {
       );
 
       let pathData = `M ${points[0].x} ${points[0].y}`;
+      let unlockedPath = pathData;
 
       for (let i = 1; i < points.length; i++) {
         const start = points[i - 1];
         const end = points[i];
-
-        // Allow for fractional pixels when comparing rows
         const isSameRow = Math.abs(start.y - end.y) < 1;
-        const curveOffset = isSameRow ? 40 : 60;
+
+        let segment;
 
         if (isSameRow) {
-          const midX = (start.x + end.x) / 2;
-
-          pathData += ` C ${midX} ${start.y + curveOffset},
-            ${midX} ${end.y - curveOffset}, ${end.x} ${end.y}`;
+          segment = ` L ${end.x} ${end.y}`;
         } else {
-          // Bend outward when moving to the next row
+          // Scale the turn with the row spacing
+          const offset = Math.abs(end.y - start.y) * 0.8;
           const direction = start.x > containerRect.width / 2 ? 1 : -1;
 
-          pathData += ` C ${start.x + curveOffset * direction} ${start.y},
-            ${end.x + curveOffset * direction} ${end.y}, ${end.x} ${end.y}`;
+          segment = ` C ${start.x + offset * direction} ${start.y},
+            ${end.x + offset * direction} ${end.y}, ${end.x} ${end.y}`;
+        }
+
+        pathData += segment;
+
+        // Only highlight connections between unlocked modules
+        if (modules[i - 1].unlocked && modules[i].unlocked) {
+          unlockedPath += segment;
         }
       }
 
-      path.setAttribute('d', pathData);
-    }
+      road.setAttribute('d', pathData);
+      unlockedRoad.setAttribute('d', unlockedPath);
+      dashes.setAttribute('d', pathData);
+          }
 
     updatePath();
 
@@ -142,7 +151,9 @@ function ModulesPage() {
           preserveAspectRatio="none"
           aria-hidden="true"
         >
-          <path />
+          <path className="road-base" />
+          <path className="road-unlocked" />
+          <path className="road-dashes" />
         </svg>
               
         {modules.map((module) => (

@@ -152,11 +152,24 @@
 
 .module-path-line path {
   fill: none;
-  stroke: #ffffff;
-  stroke-width: 3;
-  stroke-dasharray: 8 8;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.road-base {
+  stroke: #b5b3c5;
+  stroke-width: 26px;
+}
+
+.road-unlocked {
+  stroke: #bfb0ff;
+  stroke-width: 26px;
+}
+
+.road-dashes {
+  stroke: white;
+  stroke-width: 2.5px;
+  stroke-dasharray: 10 8;
 }
 
 /* Reverse every second row to form the zigzag path */
