@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useEffect, useRef, useState } from 'react';
 import { getProgress } from '../services/progressService';
 import './ModulesPage.css';
@@ -13,20 +13,13 @@ const moduleIcons = [
   'quiz'
 ];
 
-// Mock moddules until the backend is connected
-const mockModules = [
-  { number: 1, unlocked: true, stars: 3 },
-  { number: 2, unlocked: true, stars: 0 },
-  { number: 3, unlocked: false, stars: 0 },
-  { number: 4, unlocked: false, stars: 0 },
-  { number: 5, unlocked: false, stars: 0 },
-  { number: 6, unlocked: false, stars: 0 },
-  { number: 7, unlocked: false, stars: 0 },
-  { number: 8, unlocked: false, stars: 0 },
-  { number: 9, unlocked: false, stars: 0 },
-  { number: 10, unlocked: false, stars: 0 },
-  { number: 11, unlocked: false, stars: 0 }
-];
+
+// Guests can try the first module without an account.
+const guestModules = Array.from({ length: 11 }, (_, index) => ({
+  number: index + 1,
+  unlocked: index === 0,
+  stars: 0
+}));
 
 // Award stars based on the user's best quiz score.
 function calculateStars(percentage) {
@@ -52,10 +45,10 @@ function ModulesPage({ token }) {
       unlocked: item.unlocked,
       stars: calculateStars(item.bestPercentage)
     }))
-  : mockModules;
+  : guestModules;
 
   // Calculate the overall progress from the user's results
-  const completedModules = progress?.modulesPassed ?? 0;
+  const completedModules = token ? (progress?.modulesPassed ?? 0) : 0;
   const totalStars = modules.reduce((total, module) => total + module.stars, 0);
   const progressPercentage = modules.length
     ? Math.round((completedModules / modules.length) * 100)
@@ -162,12 +155,25 @@ function ModulesPage({ token }) {
     <section className="module-page">
       <div className="module-top">
         <div className="module-header">
-          <p className="module-welcome">Welcome back</p>
+          <p className="module-welcome">
+            {token ? 'Welcome back' : 'Your adventure begins'}
+          </p>
+
           <h1>Learning path</h1>
-          <p>Complete modules, earn stars and unlock new content.</p>
+
+          <p>Learn, explore and collect stars.</p>
+
+          {!token && (
+            <div className="module-guest-message">
+              <span>{'\u2726'} Module 1 is free</span>
+              <span>{'\u00B7'}</span>
+              <Link to="/login">
+                Log in to unlock more {'\u2192'}
+              </Link>
+            </div>
+          )}
         </div>
 
-      
         <div className="module-overall-progress">
           <div className="module-progress-summary">
             <div 
