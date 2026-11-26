@@ -44,6 +44,13 @@ function ModulesPage({ token }) {
     }))
   : mockModules;
 
+  // Calculate the overall progress from the user's results
+  const completedModules = progress?.modulesPassed ?? 0;
+  const totalStars = modules.reduce((total, module) => total + module.stars, 0);
+  const progressPercentage = modules.length
+    ? Math.round((completedModules / modules.length) * 100)
+    : 0;
+
   // Load progress when the user is logged in
   useEffect(() => {
     if (!token) return;
@@ -150,13 +157,13 @@ function ModulesPage({ token }) {
           <p>Complete modules, earn stars and unlock new content.</p>
         </div>
 
-        {/* Hardcoded progress until the API is connected */}
+      
         <div className="module-overall-progress">
           <div className="module-progress-summary">
-            <div className="module-progress-ring">9%</div>
+            <div className="module-progress-ring">{progressPercentage}%</div>
             <div>
               <h3>Overall Progress</h3>
-              <p>1 of 11 modules</p>
+              <p>{completedModules} of {modules.length} modules</p>
             </div>
           </div>
 
@@ -165,7 +172,7 @@ function ModulesPage({ token }) {
               star
             </span>
             <div>
-              <h3>3</h3>
+              <h3>{totalStars}</h3>
               <p>Total Stars</p>
             </div>
           </div>
@@ -175,7 +182,7 @@ function ModulesPage({ token }) {
               bar_chart
             </span>
             <div>
-              <h3>1</h3>
+              <h3>{completedModules}</h3>
               <p>Modules Completed</p>
             </div>
           </div>
