@@ -1,4 +1,4 @@
-# Webapplikasjon-prosjekt
+## QuizCraft – Subapp 1 (MVC)
 
 This repository contains an ASP.NET Core MVC application targeting .NET 10.
 
