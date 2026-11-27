@@ -21,7 +21,7 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/modules" element={<ModulesPage token={token} />} />
         <Route path="/modules/:module/:activity" element={<ModulePlayPage />} />
-        <Route path="/modules/:module" element={<ModulePage token={token} />} />
+        <Route path="/modules/:module" element={<ModulePlayPage />} />
         <Route path="/materials" element={<MaterialsPage />} />
         <Route path="/progress" element={<ModuleProgress token={token} />} />
         <Route path="/login" element={<LoginPage />} />
