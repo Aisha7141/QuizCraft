@@ -1,3 +1,4 @@
+@model WebApp.ViewModels.Spill.GameSelectionViewModel
 @{
     ViewData["Title"] = "Games";
 }
@@ -6,7 +7,7 @@
 <div class="spill-page">
     <header class="spill-header">
     <div class="spill-heading">
-        <h1>Choose a game from <span>module @ViewBag.Module</span></h1>
+        <h1>Choose a game from <span>module @Model.Module</span></h1>
         <p>Pick an activity and collect stars as you learn.</p>
     </div>
     </header>
@@ -34,7 +35,7 @@
                 <a class="spill-button"
                    asp-controller="Home"
                    asp-action="Quiz"
-                   asp-route-module="@ViewBag.Module">
+                   asp-route-module="@Model.Module">
                     ▶ Start quiz
                 </a>
             </div>
@@ -61,7 +62,7 @@
                 <a class="spill-button"
                    asp-controller="Home"
                    asp-action="Flashcards"
-                   asp-route-module="@ViewBag.Module">
+                   asp-route-module="@Model.Module">
                     ▶ Play flashcards
                 </a>
             </div>
@@ -88,7 +89,7 @@
                 <a class="spill-button"
                    asp-controller="Home"
                    asp-action="FillInBlanks"
-                   asp-route-module="@ViewBag.Module">
+                   asp-route-module="@Model.Module">
                     ▶ Start exercise
                 </a>
             </div>
@@ -117,7 +118,7 @@
                 <a class="spill-button"
                    asp-controller="Home"
                    asp-action="SortMatch"
-                   asp-route-module="@ViewBag.Module">
+                   asp-route-module="@Model.Module">
                     ▶ Play Sort &amp; Match
                 </a>
             </div>

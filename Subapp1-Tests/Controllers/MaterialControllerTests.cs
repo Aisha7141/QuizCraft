@@ -146,6 +146,33 @@ namespace WebApp.Tests.Controllers
             _repoMock.Verify(r => r.CreateAsync(It.Is<Material>(m => m.Title == "Shop MVC" && m.Module == 2)), Times.Once);
         }
 
+        [Fact]
+        public async Task Edit_ValidForm_UpdatesAndRedirectsToLecture()
+        {
+            _repoMock.Setup(r => r.GetByIdAsync(3)).ReturnsAsync(TestMaterial(3));
+            _repoMock.Setup(r => r.UpdateAsync(It.IsAny<Material>())).ReturnsAsync(true);
+            var form = new MaterialFormViewModel
+            {
+                Id = 3,
+                Module = 2,
+                Order = 4,
+                Title = "Updated material",
+                Type = MaterialType.Reading,
+                Url = "https://example.com/reading"
+            };
+
+            var result = await CreateController(loggedIn: true).Edit(form);
+
+            var redirect = Assert.IsType<RedirectToActionResult>(result);
+            Assert.Equal(nameof(MaterialController.Index), redirect.ActionName);
+            Assert.Equal(2, redirect.RouteValues!["module"]);
+            _repoMock.Verify(r => r.UpdateAsync(It.Is<Material>(material =>
+                material.Id == 3
+                && material.Module == 2
+                && material.Order == 4
+                && material.Title == "Updated material")), Times.Once);
+        }
+
         // PT-06: Admin deletes an existing material and is sent back to that lecture
         [Fact]
         public async Task DeleteConfirmed_ExistingId_DeletesAndRedirects()

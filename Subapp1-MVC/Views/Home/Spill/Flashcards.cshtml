@@ -1,4 +1,4 @@
-@model List<WebApp.Models.FlashCard>
+@model WebApp.ViewModels.Spill.FlashcardsGameViewModel
 @{
     ViewData["Title"] = "Flashcards";
 }
@@ -7,14 +7,14 @@
 <div class="fc-page">
 
     <header class="fc-header">
-        @if (Model.Count > 0)
+        @if (Model.Cards.Count > 0)
         {
             <div class="fc-progress">
                 <div class="fc-progress-top">
                     <span class="fc-star">★</span>
                     <span>
                         Card <span data-current-card>1</span>
-                        of @Model.Count
+                        of @Model.Cards.Count
                     </span>
                 </div>
 
@@ -29,7 +29,7 @@
         <h1>Flash<span>cards</span></h1>
     </div>
 
-    @if (Model.Count > 0)
+    @if (Model.Cards.Count > 0)
     {
         <section class="flashcard-carousel"
                  data-flashcard-carousel
@@ -37,9 +37,9 @@
 
 
             <div class="flashcard-scene">
-                @for (var index = 0; index < Model.Count; index++)
+                @for (var index = 0; index < Model.Cards.Count; index++)
                 {
-                    var flashcard = Model[index];
+                    var flashcard = Model.Cards[index];
 
                     <article class="flashcard"
                              data-flashcard
@@ -95,7 +95,7 @@
                 <button class="fc-btn fc-btn-next"
                         type="button"
                         data-next
-                        disabled="@(Model.Count == 1)">
+                        disabled="@(Model.Cards.Count == 1)">
                     Next →
                 </button>
             </div>
@@ -118,7 +118,7 @@
     <a class="fc-back-link"
        asp-controller="Home"
        asp-action="SpillModul"
-       asp-route-module="@ViewBag.Module">
+       asp-route-module="@Model.Module">
         ← Back to games
     </a>
 </div>

@@ -31,11 +31,14 @@ The project is based on the ITPE3200 course material and ASP.NET Core MVC concep
 
 AI tools were used during development for explanations, suggestions, and assistance with understanding and writing code. The group reviewed and adapted the generated suggestions to fit the project.
 
-## Admin login
-Brukernavnet og passordet som seedes fra databasen slik at man kan logge inn som admin.
+## Configure the admin account for local development
 
-UserName: admin,
-Password: Admin123!
+The application creates the admin account only when `SeedAdmin` settings are configured. The password must be at least 8 characters and contain at least one lowercase letter and one digit. Store local values with .NET User Secrets; do not commit passwords or other credentials:
 
-Username: test
-Password: test12345
+```bash
+dotnet user-secrets set "SeedAdmin:UserName" "your-admin-username" --project WebApp.csproj
+dotnet user-secrets set "SeedAdmin:Email" "you@example.com" --project WebApp.csproj
+dotnet user-secrets set "SeedAdmin:Password" "use-a-unique-strong-password" --project WebApp.csproj
+```
+
+For deployment, configure `SeedAdmin__UserName`, `SeedAdmin__Email`, and `SeedAdmin__Password` as environment variables in the hosting environment.
