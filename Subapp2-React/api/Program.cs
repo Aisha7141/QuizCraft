@@ -55,10 +55,16 @@ builder.Services
 var jwtSection = builder.Configuration.GetSection(JwtSettings.SectionName);
 builder.Services.Configure<JwtSettings>(jwtSection);
 var jwt = jwtSection.Get<JwtSettings>() ?? throw new InvalidOperationException("The 'Jwt' section is missing in appsettings.json.");
+if (string.IsNullOrWhiteSpace(jwt.Key))
+{
+    throw new InvalidOperationException(
+        "Configuration 'Jwt:Key' is required. Set it with .NET user-secrets or the 'Jwt__Key' environment variable.");
+}
 if (Encoding.UTF8.GetByteCount(jwt.Key) < 32)
 {
     throw new InvalidOperationException("Jwt:Key must be at least 32 characters long.");
 }
+IdentitySeeder.ValidateConfiguration(builder.Configuration);
 
 builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -137,3 +143,5 @@ await IdentitySeeder.SeedAsync(app.Services);
 await DBInit.SeedAsync(app.Services);
 
 app.Run();
+
+public partial class Program { }

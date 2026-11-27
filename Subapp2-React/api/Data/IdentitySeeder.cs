@@ -7,6 +7,24 @@ namespace QuizCraft.Api.Data;
 // Runs at startup: makes sure the two roles exist and that there is at least one admin.
 public static class IdentitySeeder
 {
+    public static void ValidateConfiguration(IConfiguration config) =>
+        _ = GetSeedAdminConfiguration(config);
+
+    private static (string UserName, string Email, string Password) GetSeedAdminConfiguration(IConfiguration config)
+    {
+        var userName = config["SeedAdmin:UserName"];
+        var email = config["SeedAdmin:Email"];
+        var password = config["SeedAdmin:Password"];
+        if (string.IsNullOrWhiteSpace(userName)
+            || string.IsNullOrWhiteSpace(email)
+            || string.IsNullOrWhiteSpace(password))
+        {
+            throw new InvalidOperationException(
+                "Seed admin configuration is required. Set SeedAdmin:UserName, SeedAdmin:Email, and SeedAdmin:Password using .NET user-secrets or environment variables.");
+        }
+        return (userName, email, password);
+    }
+
     public static async Task SeedAsync(IServiceProvider services)
     {
         using var scope = services.CreateScope();
@@ -14,6 +32,7 @@ public static class IdentitySeeder
         var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
         var config = scope.ServiceProvider.GetRequiredService<IConfiguration>();
         var logger = scope.ServiceProvider.GetRequiredService<ILoggerFactory>().CreateLogger("IdentitySeeder");
+        var seedAdmin = GetSeedAdminConfiguration(config);
 
         // 0. Make sure the Identity database exists and has all tables (AspNetRoles, AspNetUsers, ...)
         //    before we query it. Without this the app crashes with "no such table: AspNetRoles".
@@ -25,20 +44,19 @@ public static class IdentitySeeder
         {
             if (!await roleManager.RoleExistsAsync(role))
             {
-                await roleManager.CreateAsync(new IdentityRole(role));
+                var result = await roleManager.CreateAsync(new IdentityRole(role));
+                if (!result.Succeeded)
+                {
+                    throw new InvalidOperationException(
+                        $"Could not create role '{role}': {string.Join(", ", result.Errors.Select(error => error.Description))}");
+                }
             }
         }
 
-        // 2. Create the first admin from configuration (user secrets / appsettings)
-        var adminUserName = config["SeedAdmin:UserName"];
-        var adminEmail = config["SeedAdmin:Email"];
-        var adminPassword = config["SeedAdmin:Password"];
-
-        if (string.IsNullOrWhiteSpace(adminUserName) || string.IsNullOrWhiteSpace(adminPassword))
-        {
-            logger.LogWarning("SeedAdmin is not configured - no admin account was created.");
-            return;
-        }
+        // 2. Create the first admin from local secrets or environment configuration.
+        var adminUserName = seedAdmin.UserName;
+        var adminEmail = seedAdmin.Email;
+        var adminPassword = seedAdmin.Password;
 
         var admin = await userManager.FindByNameAsync(adminUserName);
         if (admin == null)
@@ -53,16 +71,22 @@ public static class IdentitySeeder
             var result = await userManager.CreateAsync(admin, adminPassword);
             if (!result.Succeeded)
             {
-                logger.LogError("Could not create seed admin: {Errors}",
-                    string.Join(", ", result.Errors.Select(e => e.Description)));
-                return;
+                var errors = string.Join(", ", result.Errors.Select(error => error.Description));
+                logger.LogError("Could not create seed admin: {Errors}", errors);
+                throw new InvalidOperationException($"Could not create the configured seed admin: {errors}");
             }
             logger.LogInformation("Seed admin {UserName} was created.", adminUserName);
         }
 
         if (!await userManager.IsInRoleAsync(admin, Roles.Admin))
         {
-            await userManager.AddToRoleAsync(admin, Roles.Admin);
+            var result = await userManager.AddToRoleAsync(admin, Roles.Admin);
+            if (!result.Succeeded)
+            {
+                var errors = string.Join(", ", result.Errors.Select(error => error.Description));
+                logger.LogError("Could not assign the admin role: {Errors}", errors);
+                throw new InvalidOperationException($"Could not assign the admin role: {errors}");
+            }
         }
     }
 }

@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "/Users/israasuliman/Documents/GitHub/QuizCraft final/QuizCraft/Subapp2-React/api/QuizCraft.Api.csproj": {}
+    "/Users/fatimaharkous/Documents/GitHub/University-Projects/QuizCraft/Subapp2-React/api/QuizCraft.Api.csproj": {}
   },
   "projects": {
-    "/Users/israasuliman/Documents/GitHub/QuizCraft final/QuizCraft/Subapp2-React/api/QuizCraft.Api.csproj": {
+    "/Users/fatimaharkous/Documents/GitHub/University-Projects/QuizCraft/Subapp2-React/api/QuizCraft.Api.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/israasuliman/Documents/GitHub/QuizCraft final/QuizCraft/Subapp2-React/api/QuizCraft.Api.csproj",
+        "projectUniqueName": "/Users/fatimaharkous/Documents/GitHub/University-Projects/QuizCraft/Subapp2-React/api/QuizCraft.Api.csproj",
         "projectName": "QuizCraft.Api",
-        "projectPath": "/Users/israasuliman/Documents/GitHub/QuizCraft final/QuizCraft/Subapp2-React/api/QuizCraft.Api.csproj",
-        "packagesPath": "/Users/israasuliman/.nuget/packages/",
-        "outputPath": "/Users/israasuliman/Documents/GitHub/QuizCraft final/QuizCraft/Subapp2-React/api/obj/",
+        "projectPath": "/Users/fatimaharkous/Documents/GitHub/University-Projects/QuizCraft/Subapp2-React/api/QuizCraft.Api.csproj",
+        "packagesPath": "/Users/fatimaharkous/.nuget/packages/",
+        "outputPath": "/Users/fatimaharkous/Documents/GitHub/University-Projects/QuizCraft/Subapp2-React/api/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/israasuliman/.nuget/NuGet/NuGet.Config"
+          "/Users/fatimaharkous/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"

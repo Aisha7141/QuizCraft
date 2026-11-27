@@ -5,6 +5,7 @@ import './ModuleProgress.css';
 
 function ModuleProgress({ token }) {
   const [accountData, setAccountData] = useState(null);
+  const [refresh, setRefresh] = useState(0);
   const currentData = accountData?.token === token ? accountData : null;
 
   useEffect(() => {
@@ -26,7 +27,7 @@ function ModuleProgress({ token }) {
     return () => {
       active = false;
     };
-  }, [token]);
+  }, [token, refresh]);
 
   if (!token) {
     return (
@@ -61,6 +62,9 @@ function ModuleProgress({ token }) {
         <p className="progress-message progress-locked" role="alert">
           {currentData.progressError}
         </p>
+        <button type="button" onClick={() => setRefresh((value) => value + 1)}>
+          Try again
+        </button>
       </main>
     );
   }
@@ -178,7 +182,12 @@ function ModuleProgress({ token }) {
           <span>{currentData.attempts.length} total</span>
         </div>
         {currentData.attemptsError && (
-          <p className="progress-locked" role="alert">{currentData.attemptsError}</p>
+          <div>
+            <p className="progress-locked" role="alert">{currentData.attemptsError}</p>
+            <button type="button" onClick={() => setRefresh((value) => value + 1)}>
+              Retry quiz history
+            </button>
+          </div>
         )}
         {!currentData.attemptsError && attempts.length === 0 && (
           <p className="progress-preview">No saved quiz attempts yet. Complete a quiz to start your history.</p>

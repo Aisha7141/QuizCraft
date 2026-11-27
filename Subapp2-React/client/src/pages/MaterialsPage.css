@@ -122,6 +122,29 @@
   cursor: pointer;
 }
 
+.materials-filter-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.materials-apply-button {
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-radius: 12px;
+  background: #6045df;
+  color: #fff;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.materials-apply-button:hover {
+  background: #5036ca;
+}
+
 .materials-clear-button:hover {
   background: #e8e2ff;
 }
@@ -270,7 +293,7 @@
     grid-column: 1 / -1;
   }
 
-  .materials-clear-button {
+  .materials-filter-actions {
     grid-column: 1 / -1;
     justify-self: start;
   }
@@ -299,7 +322,7 @@
   }
 
   .materials-search-field,
-  .materials-clear-button {
+  .materials-filter-actions {
     grid-column: 1 / -1;
   }
 

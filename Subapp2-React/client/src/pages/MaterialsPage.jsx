@@ -90,9 +90,12 @@ function MaterialsPage() {
           </select>
         </label>
 
-        <button type="button" className="materials-clear-button" onClick={handleClearFilters}>
-          Clear filters
-        </button>
+        <div className="materials-filter-actions">
+          <button type="submit" className="materials-apply-button">Apply filters</button>
+          <button type="button" className="materials-clear-button" onClick={handleClearFilters}>
+            Clear filters
+          </button>
+        </div>
       </form>
 
       <section className="materials-results" aria-live="polite">
