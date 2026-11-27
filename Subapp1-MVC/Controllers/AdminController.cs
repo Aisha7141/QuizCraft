@@ -1,6 +1,5 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;   
 using WebApp.Models;
 using WebApp.Repositories;
@@ -13,7 +12,7 @@ namespace WebApp.Controllers
     {
 
     // Declares a private read-only field for accessing the database.
-        private readonly SpillDbContext _spillDbContext;
+        private readonly IFlashCardRepository _flashCardRepository;
         private readonly IQuizRepository _quizRepository;
 
     // Declares a private read-only field for logging messages and errors.
@@ -28,11 +27,11 @@ namespace WebApp.Controllers
 
     // Constructor that receives the database context and logger through dependency injection.
         public AdminController(
-            SpillDbContext spillDbContext,
+            IFlashCardRepository flashCardRepository,
             IQuizRepository quizRepository,
             ILogger<AdminController> logger)
         {
-            _spillDbContext = spillDbContext;
+            _flashCardRepository = flashCardRepository;
             _quizRepository = quizRepository;
             _logger = logger;
         }
@@ -52,10 +51,7 @@ namespace WebApp.Controllers
             {
                 var model = new FlashcardAdminViewModel
                 {
-                    Flashcards = await _spillDbContext.Spill
-                        .OrderBy(flashcard => flashcard.Module)
-                        .ThenBy(flashcard => flashcard.Id)
-                        .ToListAsync()
+                    Flashcards = await _flashCardRepository.GetAllAsync()
                 };
                 return View(FlashAdminView, model);
             }
@@ -171,7 +167,16 @@ namespace WebApp.Controllers
                 return NotFound();
             }
 
-            return View(DeleteQuizView, quiz);
+            return View(DeleteQuizView, new QuizViewModel
+            {
+                Id = quiz.Id,
+                Module = quiz.Module,
+                Question = quiz.Question,
+                Answer = quiz.Answer,
+                Alternative1 = quiz.Alternative1,
+                Alternative2 = quiz.Alternative2,
+                Alternative3 = quiz.Alternative3
+            });
         }
 
         [HttpPost]
@@ -181,6 +186,7 @@ namespace WebApp.Controllers
             if (!await _quizRepository.DeleteAsync(id))
             {
                 _logger.LogWarning("Quiz question {QuizId} was not found for deletion.", id);
+                return NotFound();
             }
 
             return RedirectToAction(nameof(QuizAdmin));
@@ -219,48 +225,51 @@ namespace WebApp.Controllers
                     Answer = model.Answer
                 };
 
-                _spillDbContext.Spill.Add(flashcard);
-                await _spillDbContext.SaveChangesAsync();
+                await _flashCardRepository.CreateAsync(flashcard);
                 return RedirectToAction(nameof(FlashAdmin));
             }
 
-            model.Flashcards = await _spillDbContext.Spill
-                .OrderBy(flashcard => flashcard.Module)
-                .ThenBy(flashcard => flashcard.Id)
-                .ToListAsync();
+            model.Flashcards = await _flashCardRepository.GetAllAsync();
             return View(FlashAdminView, model);
         }
 
         [HttpGet]
         public async Task<IActionResult> Update(int id)
         {
-            var item = await _spillDbContext.Spill.FindAsync(id);
+            var item = await _flashCardRepository.GetByIdAsync(id);
             if (item == null)
             {
                 return NotFound();
             }
-            return View(UpdateFlashView, item);
+            return View(UpdateFlashView, new FlashcardAdminViewModel
+            {
+                Id = item.Id,
+                Module = item.Module,
+                Question = item.Question,
+                Answer = item.Answer
+            });
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Update(FlashCard item)
+        public async Task<IActionResult> Update(FlashcardAdminViewModel model)
         {
             if (!ModelState.IsValid)
             {
-                return View(UpdateFlashView, item);
+                return View(UpdateFlashView, model);
             }
 
-            var existing = await _spillDbContext.Spill.FindAsync(item.Id);
-            if (existing == null)
+            if (!await _flashCardRepository.UpdateAsync(new FlashCard
+                {
+                    Id = model.Id,
+                    Module = model.Module,
+                    Question = model.Question,
+                    Answer = model.Answer
+                }))
             {
                 return NotFound();
             }
 
-            existing.Module = item.Module;
-            existing.Question = item.Question;
-            existing.Answer = item.Answer;
-            await _spillDbContext.SaveChangesAsync();
             return RedirectToAction(nameof(FlashAdmin));
         }
 
@@ -268,23 +277,28 @@ namespace WebApp.Controllers
         [HttpGet]
         public async Task<IActionResult> Delete(int id)
         {
-            var item = await _spillDbContext.Spill.FindAsync(id);
+            var item = await _flashCardRepository.GetByIdAsync(id);
             if (item == null)
             {
                 return NotFound();
             }
-            return View(DeleteFlashView, item);
+            return View(DeleteFlashView, new FlashcardAdminViewModel
+            {
+                Id = item.Id,
+                Module = item.Module,
+                Question = item.Question,
+                Answer = item.Answer
+            });
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var flashcard = await _spillDbContext.Spill.FindAsync(id);
-            if (flashcard != null)
+            if (!await _flashCardRepository.DeleteAsync(id))
             {
-                _spillDbContext.Spill.Remove(flashcard);
-                await _spillDbContext.SaveChangesAsync();
+                _logger.LogWarning("Flashcard {FlashcardId} was not found for deletion.", id);
+                return NotFound();
             }
             return RedirectToAction(nameof(FlashAdmin));
         }

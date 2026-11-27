@@ -1,4 +1,4 @@
-@model List<WebApp.ViewModels.Spill.FillInBlankPlayViewModel>
+@model WebApp.ViewModels.Spill.FillInBlanksGameViewModel
 
 @{
     ViewData["Title"] = "Fill in the Blank";
@@ -9,7 +9,7 @@
 
     <header class="fib-header">
 
-        @if (Model.Count > 0)
+        @if (Model.Questions.Count > 0)
         {
             <div class="fib-progress">
                 <div class="fib-progress-top">
@@ -17,7 +17,7 @@
                     <span>
                         Question
                         <span data-current-question>1</span>
-                        of @Model.Count
+                        of @Model.Questions.Count
                     </span>
                 </div>
 
@@ -34,16 +34,16 @@
         <p>Choose the right answer and test what you remember.</p>
     </div>
 
-    @if (Model.Count > 0)
+    @if (Model.Questions.Count > 0)
     {
         <section class="fill-blank-carousel"
                  data-fill-blank-carousel
                  aria-label="Fill in the Blank">
 
             <div class="fib-card">
-                @for (var index = 0; index < Model.Count; index++)
+                @for (var index = 0; index < Model.Questions.Count; index++)
                 {
-                    var question = Model[index];
+                    var question = Model.Questions[index];
 
                     <article class="fib-slide"
                              data-fill-blank
@@ -98,7 +98,7 @@
 
                     <div class="fib-result-score">
                         <span data-correct-count>0</span>
-                        of @Model.Count
+                        of @Model.Questions.Count
                     </div>
 
                     <div class="fib-result-summary">
@@ -154,7 +154,7 @@
     <a class="fib-back-link"
        asp-controller="Home"
        asp-action="SpillModul"
-       asp-route-module="@ViewBag.Module">
+       asp-route-module="@Model.Module">
         ← Back to games
     </a>
 </div>

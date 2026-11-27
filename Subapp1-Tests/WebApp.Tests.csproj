@@ -19,4 +19,8 @@
     <Using Include="Xunit" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Subapp1-MVC\WebApp.csproj" />
+  </ItemGroup>
+
 </Project>

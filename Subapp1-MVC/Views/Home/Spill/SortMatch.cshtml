@@ -1,4 +1,4 @@
-@model List<WebApp.Models.SortMatch>
+@model WebApp.ViewModels.Spill.SortMatchGameViewModel
 
 @{
     ViewData["Title"] = "Sort & Match";
@@ -18,7 +18,7 @@
                 <span class="sm-progress-star">★</span>
                 <strong>
                     <span id="sm-matched-count">0</span>
-                    of @Model.Count
+                    of @Model.Pairs.Count
                 </strong>
             </div>
 
@@ -36,7 +36,7 @@
             </div>
 
             <div class="sm-tiles">
-                @foreach (var item in Model)
+                @foreach (var item in Model.Pairs)
                 {
                     <button type="button"
                             class="sm-choice sm-term"
@@ -55,7 +55,7 @@
             </div>
 
             <div class="sm-tiles">
-                @foreach (var item in ViewBag.ShuffledMatches)
+                @foreach (var item in Model.ShuffledPairs)
                 {
                     <button type="button"
                             class="sm-choice sm-definition"
@@ -81,7 +81,7 @@
         <a class="sm-action"
            asp-controller="Home"
            asp-action="SpillModul"
-           asp-route-module="@ViewBag.Module">
+           asp-route-module="@Model.Module">
             ← Back to games
         </a>
 

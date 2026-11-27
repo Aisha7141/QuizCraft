@@ -15,7 +15,7 @@ namespace WebApp.Repositories
         // One material,null if it does not exist
         Task<Material?> GetByIdAsync(int id);
 
-        // Admin: create, update and delete. They return false if something went wrong
+        // Write operations return false when persistence fails; delete also returns false when missing.
         Task<bool> CreateAsync(Material material);
         Task<bool> UpdateAsync(Material material);
         Task<bool> DeleteAsync(int id);

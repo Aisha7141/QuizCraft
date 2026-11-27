@@ -1,7 +1,6 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.EntityFrameworkCore;
 using WebApp.Models;
 using WebApp.Repositories;
 using WebApp.Services;
@@ -11,23 +10,29 @@ namespace WebApp.Controllers;
 
 public class HomeController : Controller
 {
-    private readonly SpillDbContext _spillDbContext;
     private readonly IProgressService _progressService;
     private readonly IQuizRepository _quizRepository;
+    private readonly IFlashCardRepository _flashCardRepository;
+    private readonly IFillInBlankRepository _fillInBlankRepository;
+    private readonly ISortMatchRepository _sortMatchRepository;
     
     //Logger for writing information errors (eg. quiz results, exeptions)
     private readonly ILogger<HomeController> _logger;
 
     //Constructor
     public HomeController(
-        SpillDbContext spillDbContext,
         IProgressService progressService,
         IQuizRepository quizRepository,
+        IFlashCardRepository flashCardRepository,
+        IFillInBlankRepository fillInBlankRepository,
+        ISortMatchRepository sortMatchRepository,
         ILogger<HomeController> logger)
     {
-        _spillDbContext = spillDbContext;
         _progressService = progressService;
         _quizRepository = quizRepository;
+        _flashCardRepository = flashCardRepository;
+        _fillInBlankRepository = fillInBlankRepository;
+        _sortMatchRepository = sortMatchRepository;
         _logger = logger;
     }
 
@@ -89,8 +94,10 @@ public class HomeController : Controller
         var accessFailure = await GetModuleAccessFailureAsync(module);
         if (accessFailure != null) return accessFailure;
 
-        ViewBag.Module = module;
-        return View("~/Views/Home/Spill/Spill.cshtml");
+        return View("~/Views/Home/Spill/Spill.cshtml", new GameSelectionViewModel
+        {
+            Module = module
+        });
     }
 
 
@@ -99,15 +106,17 @@ public class HomeController : Controller
         var accessFailure = await GetModuleAccessFailureAsync(module);
         if (accessFailure != null) return accessFailure;
 
-        var flashcards = await _spillDbContext.Spill
-            .Where(flashcard => flashcard.Module == module)
-            .OrderBy(flashcard => flashcard.Id)
-            .Take(5)
-            .ToListAsync();
+        var flashcards = await _flashCardRepository.GetByModuleAsync(module, 5);
 
-        ViewBag.Module = module;
-
-        return View("~/Views/Home/Spill/Flashcards.cshtml", flashcards);
+        return View("~/Views/Home/Spill/Flashcards.cshtml", new FlashcardsGameViewModel
+        {
+            Module = module,
+            Cards = flashcards.Select(flashcard => new FlashcardGameItemViewModel
+            {
+                Question = flashcard.Question,
+                Answer = flashcard.Answer
+            }).ToList()
+        });
     }
 
     public async Task<IActionResult> FillInBlanks(int module)
@@ -115,11 +124,7 @@ public class HomeController : Controller
         var accessFailure = await GetModuleAccessFailureAsync(module);
         if (accessFailure != null) return accessFailure;
 
-        var fillInBlanks = await _spillDbContext.FillInBlanks
-            .Where(fillInBlank => fillInBlank.Module == module)
-            .OrderBy(fillInBlank => fillInBlank.Id)
-            .Take(5)
-            .ToListAsync();
+        var fillInBlanks = await _fillInBlankRepository.GetByModuleAsync(module, 5);
 
         var questions = fillInBlanks
             .Select(fillInBlank => new FillInBlankPlayViewModel
@@ -135,9 +140,11 @@ public class HomeController : Controller
             Shuffle(question.Answers);
         }
 
-        ViewBag.Module = module;
-
-        return View("~/Views/Home/Spill/FillInBlanks.cshtml", questions);
+        return View("~/Views/Home/Spill/FillInBlanks.cshtml", new FillInBlanksGameViewModel
+        {
+            Module = module,
+            Questions = questions
+        });
     }
 
     public async Task<IActionResult> SortMatch(int module)
@@ -145,19 +152,16 @@ public class HomeController : Controller
         var accessFailure = await GetModuleAccessFailureAsync(module);
         if (accessFailure != null) return accessFailure;
 
-        var sortMatches = await _spillDbContext.SortMatches
-            .Where(sortMatch => sortMatch.Module == module)
-            .OrderBy(sortMatch => sortMatch.Id)
-            .ToListAsync();
-
+        var sortMatches = await _sortMatchRepository.GetByModuleAsync(module);
         var shuffledMatches = sortMatches.ToList();
         Shuffle(shuffledMatches);
 
-        ViewBag.Module = module;
-
-        ViewBag.ShuffledMatches = shuffledMatches;
-
-        return View("~/Views/Home/Spill/SortMatch.cshtml", sortMatches);
+        return View("~/Views/Home/Spill/SortMatch.cshtml", new SortMatchGameViewModel
+        {
+            Module = module,
+            Pairs = sortMatches.Select(CreateSortMatchItem).ToList(),
+            ShuffledPairs = shuffledMatches.Select(CreateSortMatchItem).ToList()
+        });
     }
 
 
@@ -280,8 +284,16 @@ public class HomeController : Controller
             var otherIndex = Random.Shared.Next(index + 1);
             (items[index], items[otherIndex]) = (items[otherIndex], items[index]);
         }
+
     }
-    
+
+    private static SortMatchGameItemViewModel CreateSortMatchItem(SortMatch item) => new()
+    {
+        Id = item.Id,
+        Term = item.Term,
+        Definition = item.Definition
+    };
+
     [Authorize(Roles = Roles.Admin)]
     public IActionResult Admin()
     {

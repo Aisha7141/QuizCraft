@@ -19,6 +19,9 @@ builder.Services.AddDbContext<SpillDbContext>(options =>
 builder.Services.AddScoped<IMaterialRepository, MaterialRepository>();
 builder.Services.AddScoped<IQuizRepository, QuizRepository>();
 builder.Services.AddScoped<IQuizAttemptRepository, QuizAttemptRepository>();
+builder.Services.AddScoped<IFlashCardRepository, FlashCardRepository>();
+builder.Services.AddScoped<IFillInBlankRepository, FillInBlankRepository>();
+builder.Services.AddScoped<ISortMatchRepository, SortMatchRepository>();
 builder.Services.AddScoped<IProgressService, ProgressService>();
 
 // Database
