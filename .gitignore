@@ -1,0 +1,24 @@
+# .NET build output
+**/bin/
+**/obj/
+
+# Frontend dependencies and generated output
+**/node_modules/
+**/dist/
+**/dist-ssr/
+**/.vite/
+
+# Local SQLite databases and sidecar files
+*.db
+*.db-shm
+*.db-wal
+
+# Local machine files
+.DS_Store
+.env
+.env.*
+*.user
+*.suo
+
+# Test output
+**/TestResults/
