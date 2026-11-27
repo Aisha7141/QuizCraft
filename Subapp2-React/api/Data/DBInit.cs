@@ -192,6 +192,94 @@ public static class DBInit
             await context.SaveChangesAsync();
         }
 
+
+
+
+// Learning materials for module 2: Model-View-Controller (MVC)
+if (!await context.Materials.AnyAsync(m => m.Module == 2))
+{
+    context.Materials.AddRange(
+        new Material
+        {
+            Module = 2,
+            Order = 1,
+            Type = MaterialType.Lecture,
+            Title = "Overview of MVC",
+            Url = "https://oslomet.instructure.com/courses/34659/modules/items/933254"
+        },
+        new Material
+        {
+            Module = 2,
+            Order = 2,
+            Type = MaterialType.Demo,
+            Title = "Shop MVC",
+            Url = "https://oslomet.instructure.com/courses/34659/modules/items/933255"
+        },
+        new Material
+        {
+            Module = 2,
+            Order = 3,
+            Type = MaterialType.Demo,
+            Title = "Debugging",
+            Url = "https://oslomet.instructure.com/courses/34659/modules/items/933257"
+        },
+        new Material
+        {
+            Module = 2,
+            Order = 4,
+            Type = MaterialType.Demo,
+            Title = "HomeView, Navigation and Routing",
+            Url = "https://oslomet.instructure.com/courses/34659/modules/items/933256"
+        }
+    );
+
+    await context.SaveChangesAsync();
+        }
+
+        // Learning materials for module 3: Model-View-Controller continued
+        if (!await context.Materials.AnyAsync(m => m.Module == 3))
+        {
+            context.Materials.AddRange(
+                new Material
+                {
+                    Module = 3,
+                    Order = 1,
+                    Type = MaterialType.Demo,
+                    Title = "Dynamic Content, Client-Side Files",
+                    Url = "https://oslomet.instructure.com/courses/34659/modules/items/933258"
+                },
+                new Material
+                {
+                    Module = 3,
+                    Order = 2,
+                    Type = MaterialType.Demo,
+                    Title = "Dynamic Views, View Model, Partial View",
+                    Url = "https://oslomet.instructure.com/courses/34659/modules/items/933259"
+                },
+                new Material
+                {
+                    Module = 3,
+                    Order = 3,
+                    Type = MaterialType.Lecture,
+                    Title = "Summary Lecture: MVC (Quiz)",
+                    Url = "https://oslomet.instructure.com/courses/34659/modules/items/933260"
+                },
+                new Material
+                {
+                    Module = 3,
+                    Order = 4,
+                    Type = MaterialType.Reading,
+                    Title = "Reference Answers MVC",
+                    Url = "https://oslomet.instructure.com/courses/34659/modules/items/933261"
+                }
+            );
+
+            await context.SaveChangesAsync();
+        }
+
+
+
+
         // Tags (many-to-many with Quiz). Each starter tag is linked to the quiz questions whose text matches one of its keywords.
         if (!await context.Tags.AnyAsync())
         {
