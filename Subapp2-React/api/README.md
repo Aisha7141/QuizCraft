@@ -10,20 +10,20 @@ dotnet build        # 0 warnings
 dotnet run          # http://localhost:5290
 ```
 
-On first start the API creates `SpillDatabase.db` and `IdentityDatabase.db`, applies the migrations and seeds:
-the starter questions from Subapp 1, 6 tags linked to the quiz questions, and the admin account.
+On first start, the API creates both SQLite databases, applies migrations and seeds the starter content. It creates an admin only when the `SeedAdmin` settings are configured.
 
-| Account | Username | Password |
-|---|---|---|
-| Admin (seeded) | `admin` | `Admin123!` |
-| Player | register with `POST /api/auth/register` | min. 6 characters, one lowercase letter and one number |
+For local development, store secrets with .NET User Secrets (never commit them):
 
-Check that it works: open `http://localhost:5290/openapi/v1.json`, or run the requests in `QuizCraft.Api.http`.
-
-If you change the model later:
 ```bash
-dotnet ef migrations add <Name> --context SpillDbContext --output-dir Migrations/Spill
+openssl rand -base64 48
+# Use the generated value as the JWT key (at least 32 characters).
+dotnet user-secrets set "Jwt:Key" "<generated-random-key>" --project QuizCraft.Api.csproj
+dotnet user-secrets set "SeedAdmin:UserName" "<admin-username>" --project QuizCraft.Api.csproj
+dotnet user-secrets set "SeedAdmin:Email" "<admin-email>" --project QuizCraft.Api.csproj
+dotnet user-secrets set "SeedAdmin:Password" "<new-admin-password>" --project QuizCraft.Api.csproj
 ```
+
+The admin password must be at least 6 characters and include a lowercase letter and a digit. Use the same username as Subapp 1 if you want, but the API stores its own account. If that username already exists in the API Identity database, changing the secret does not reset its password. For deployment, configure `Jwt__Key`, `SeedAdmin__UserName`, `SeedAdmin__Email`, and `SeedAdmin__Password` as environment variables.
 
 ## Structure
 
@@ -104,5 +104,5 @@ Every error is a ProblemDetails JSON body, so the client can handle them the sam
 
 ## Notes
 
-- The JWT key in `appsettings.json` is for development. For a real deployment, move it to user secrets or an environment variable (`Jwt__Key`).
+- JWT signing keys and seed-admin credentials must stay in User Secrets locally or environment variables in deployment.
 - CORS allows `http://localhost:5173`. With the Vite proxy (`/api -> http://localhost:5290`) CORS isn't needed at all.
