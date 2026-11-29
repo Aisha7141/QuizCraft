@@ -12,7 +12,7 @@ namespace WebApp.Tests.Controllers;
 public class HomeControllerTests
 {
     [Fact]
-    public async Task Spill_GuestCanSeeAndOpenAllModules()
+    public async Task Spill_GuestCanOpenOnlyModuleOne()
     {
         var controller = new HomeController(
             Mock.Of<IProgressService>(),
@@ -31,9 +31,24 @@ public class HomeControllerTests
         var modulesResult = Assert.IsType<ViewResult>(await controller.Spill());
         var progress = Assert.IsType<ProgressViewModel>(modulesResult.Model);
         Assert.Equal(11, progress.Modules.Count);
-        Assert.All(progress.Modules, module => Assert.True(module.Unlocked));
+        Assert.True(progress.Modules[0].Unlocked);
+        Assert.All(progress.Modules.Skip(1), module => Assert.False(module.Unlocked));
 
-        var moduleResult = Assert.IsType<ViewResult>(await controller.SpillModul(2));
-        Assert.IsType<GameSelectionViewModel>(moduleResult.Model);
+        var moduleOneResult = Assert.IsType<ViewResult>(await controller.SpillModul(1));
+        Assert.IsType<GameSelectionViewModel>(moduleOneResult.Model);
+
+        await AssertRedirectsToLogin(controller.SpillModul(2));
+        await AssertRedirectsToLogin(controller.Flashcards(2));
+        await AssertRedirectsToLogin(controller.FillInBlanks(2));
+        await AssertRedirectsToLogin(controller.SortMatch(2));
+        await AssertRedirectsToLogin(controller.Quiz(2));
+        await AssertRedirectsToLogin(controller.Quiz(2, [1], new Dictionary<int, string?>()));
+    }
+
+    private static async Task AssertRedirectsToLogin(Task<IActionResult> action)
+    {
+        var redirect = Assert.IsType<RedirectToActionResult>(await action);
+        Assert.Equal("Login", redirect.ActionName);
+        Assert.Equal("Account", redirect.ControllerName);
     }
 }

@@ -14,7 +14,7 @@ public interface IProgressService
 
     Task<List<QuizAttemptDto>> GetAttemptsAsync(string userId);
 
-    // Throws a 403 DomainException when the user has not unlocked the module yet.
+    // Checks module access for authenticated users. Guests have no saved progress.
     Task EnsureModuleUnlockedAsync(string userId, int module);
 }
 
@@ -27,8 +27,8 @@ public interface IProgressService
 //    A module without quiz questions cannot block the chain, so it is skipped over.
 // 4. Points (10 per correct answer + 20 bonus for a perfect score) are awarded ONLY on the first
 //    passing attempt of a module. Replaying a passed module gives 0 points, so points can't be farmed.
-// 5. Logged-in users can't submit (or start) a quiz in a locked module. Guests can play everything,
-//    but their results are not stored and they earn no points.
+// 5. Logged-in users must pass prior modules. Guests can play every module, but their results
+//    are not stored.
 public class ProgressService : IProgressService
 {
     private readonly IQuizRepository _quizzes;

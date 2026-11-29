@@ -14,10 +14,10 @@ const moduleIcons = [
 ];
 
 
-// Guests can try every module without an account; progress is only saved for signed-in users.
+// Guests can play Module 1; later modules require an account.
 const guestModules = Array.from({ length: 11 }, (_, index) => ({
   number: index + 1,
-  unlocked: true,
+  unlocked: index === 0,
   stars: 0
 }));
 

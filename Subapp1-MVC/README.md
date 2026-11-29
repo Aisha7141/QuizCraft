@@ -21,6 +21,10 @@ To stop the application, press `Ctrl+C`.
 
 dotnet build
 
+## Module access
+
+Guests can play Module 1 only. Opening a later module redirects guests to login. Signed-in users unlock modules by passing the previous module quiz; guest quiz attempts are not saved.
+
 ## Illustrations
 
 The illustrations used in the application are from unDraw. They are freely available for use.

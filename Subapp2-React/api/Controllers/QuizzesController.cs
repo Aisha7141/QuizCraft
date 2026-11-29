@@ -77,7 +77,7 @@ public class QuizzesController : ControllerBase
     }
 
     // GET /api/quizzes/play?module=1
-    // Open for everyone. Logged-in users get 403 if the module is still locked.
+    // Guests can play any module through the API. Authenticated users must have unlocked the requested module.
     [HttpGet("play")]
     [AllowAnonymous]
     public async Task<ActionResult<QuizPlayDto>> Play([FromQuery, Required, Range(GameRules.MinModule, GameRules.MaxModule)] int module)

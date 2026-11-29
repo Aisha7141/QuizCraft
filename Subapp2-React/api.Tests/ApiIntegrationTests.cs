@@ -200,20 +200,50 @@ public sealed class ApiIntegrationTests
 
         var playRoutes = new[]
         {
-            "/api/quizzes/play?module=2",
-            "/api/flashcards/play?module=2",
-            "/api/fillinblanks/play?module=2",
-            "/api/sortmatches/play?module=2",
+            "/api/quizzes/play",
+            "/api/flashcards/play",
+            "/api/fillinblanks/play",
+            "/api/sortmatches/play",
         };
 
         foreach (var route in playRoutes)
         {
-            using var guestResponse = await SendAsync(HttpMethod.Get, route);
-            Assert.Equal(HttpStatusCode.OK, guestResponse.StatusCode);
+            using var guestModuleOne = await SendAsync(HttpMethod.Get, $"{route}?module=1");
+            Assert.Equal(HttpStatusCode.OK, guestModuleOne.StatusCode);
 
-            using var userResponse = await SendAsync(HttpMethod.Get, route, userToken);
-            Assert.Equal(HttpStatusCode.Forbidden, userResponse.StatusCode);
+            using var guestModuleTwo = await SendAsync(HttpMethod.Get, $"{route}?module=2");
+            Assert.Equal(HttpStatusCode.OK, guestModuleTwo.StatusCode);
+
+            using var userModuleOne = await SendAsync(HttpMethod.Get, $"{route}?module=1", userToken);
+            Assert.Equal(HttpStatusCode.OK, userModuleOne.StatusCode);
+
+            using var userLockedModule = await SendAsync(HttpMethod.Get, $"{route}?module=2", userToken);
+            Assert.Equal(HttpStatusCode.Forbidden, userLockedModule.StatusCode);
         }
+
+        using var moduleOneRound = await SendAsync(HttpMethod.Get, "/api/quizzes/play?module=1");
+        using var moduleOneRoundBody = await JsonDocument.ParseAsync(await moduleOneRound.Content.ReadAsStreamAsync());
+        var questionId = moduleOneRoundBody.RootElement.GetProperty("questions")[0].GetProperty("id").GetInt32();
+
+        using var moduleTwoRound = await SendAsync(HttpMethod.Get, "/api/quizzes/play?module=2");
+        using var moduleTwoRoundBody = await JsonDocument.ParseAsync(await moduleTwoRound.Content.ReadAsStreamAsync());
+        var moduleTwoQuestionId = moduleTwoRoundBody.RootElement.GetProperty("questions")[0].GetProperty("id").GetInt32();
+
+        using var guestModuleTwoSubmission = await SendJsonAsync(HttpMethod.Post, "/api/quizzes/submit",
+            new { module = 2, answers = new[] { new { questionId = moduleTwoQuestionId, answer = "not the answer" } } }, token: null);
+        Assert.Equal(HttpStatusCode.OK, guestModuleTwoSubmission.StatusCode);
+        using var guestModuleTwoResult = await JsonDocument.ParseAsync(await guestModuleTwoSubmission.Content.ReadAsStreamAsync());
+        Assert.False(guestModuleTwoResult.RootElement.GetProperty("saved").GetBoolean());
+
+        using var userLockedSubmission = await SendJsonAsync(HttpMethod.Post, "/api/quizzes/submit",
+            new { module = 2, answers = new[] { new { questionId = moduleTwoQuestionId, answer = "answer" } } }, userToken);
+        Assert.Equal(HttpStatusCode.Forbidden, userLockedSubmission.StatusCode);
+
+        using var guestModuleOneSubmission = await SendJsonAsync(HttpMethod.Post, "/api/quizzes/submit",
+            new { module = 1, answers = new[] { new { questionId, answer = "not the answer" } } }, token: null);
+        Assert.Equal(HttpStatusCode.OK, guestModuleOneSubmission.StatusCode);
+        using var guestResult = await JsonDocument.ParseAsync(await guestModuleOneSubmission.Content.ReadAsStreamAsync());
+        Assert.False(guestResult.RootElement.GetProperty("saved").GetBoolean());
     }
 
     [Fact]

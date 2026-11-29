@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 import './HomePage.css';
 
 // The modules on the home page (same names as in Materials and Subapp1)
@@ -52,6 +53,8 @@ const steps = [
 ];
 
 function HomePage() {
+    const { token } = useAuth();
+
     return (
         <>
             {/* Hero: the first thing the user sees (same design as Subapp1) */}
@@ -86,7 +89,7 @@ function HomePage() {
                 />
             </section>
 
-            {/* Modules are available to guests; only signed-in users save progress. */}
+            {/* Guests can play Module 1; later modules require an account. */}
             <section className="home-section">
                 <div className="home-section-head">
                     <div>
@@ -117,9 +120,15 @@ function HomePage() {
 
                                 <div className="home-module-footer">
                                     <span className="home-module-games">4 games</span>
-                                    <Link className="home-module-btn" to={`/modules/${module.number}`}>
-                                        Open →
-                                    </Link>
+                                    {module.number === 1 || token ? (
+                                        <Link className="home-module-btn" to={`/modules/${module.number}`}>
+                                            Open →
+                                        </Link>
+                                    ) : (
+                                        <Link className="home-module-btn" to="/login">
+                                            Log in to unlock
+                                        </Link>
+                                    )}
                                 </div>
                             </article>
                         );

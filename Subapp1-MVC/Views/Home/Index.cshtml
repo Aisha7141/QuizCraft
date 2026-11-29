@@ -76,7 +76,14 @@
                 </div>
                 <div class="module-footer">
                     <span class="module-games">4 games</span>
-                    <a class="btn module-btn" asp-controller="Home" asp-action="SpillModul" asp-route-module="2">Open &rarr;</a>
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <a class="btn module-btn" asp-controller="Home" asp-action="SpillModul" asp-route-module="2">Open &rarr;</a>
+                    }
+                    else
+                    {
+                        <a class="btn module-btn" asp-controller="Account" asp-action="Login">Log in to unlock</a>
+                    }
                 </div>
             </div>
         </div>
@@ -96,7 +103,14 @@
                 </div>
                 <div class="module-footer">
                     <span class="module-games">4 games</span>
-                    <a class="btn module-btn" asp-controller="Home" asp-action="SpillModul" asp-route-module="3">Open &rarr;</a>
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <a class="btn module-btn" asp-controller="Home" asp-action="SpillModul" asp-route-module="3">Open &rarr;</a>
+                    }
+                    else
+                    {
+                        <a class="btn module-btn" asp-controller="Account" asp-action="Login">Log in to unlock</a>
+                    }
                 </div>
             </div>
         </div>

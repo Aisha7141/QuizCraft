@@ -58,7 +58,7 @@ Simple CRUD controllers call the repository directly; anything with rules goes t
 2. An attempt **passes at 70 %** or more (rounded down).
 3. **Modules unlock in order.** Module 1 is always open; module N opens when module N-1 is passed. Modules with no quiz questions don't block the chain.
 4. **Points only on the first passing attempt** of a module: 10 per correct answer + 20 for a perfect score. Replays give 0, so points can't be farmed.
-5. Logged-in users get **403** when they start a game round or submit a quiz in a locked module. Guests can play every module, but nothing is saved.
+5. Logged-in users get **403** when they start or submit a game in a locked module. Guests can play every module through the API, but their attempts are not saved. The React interface only exposes Module 1 to guests; this restriction is not enforced by the API.
 
 All the numbers live in `Services/GameRules.cs`.
 

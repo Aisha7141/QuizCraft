@@ -75,7 +75,7 @@ public class HomeController : Controller
                 CurrentModule = 1,
                 PassPercentage = 70,
                 Modules = Enumerable.Range(1, 11)
-                    .Select(module => new ModuleProgressItemViewModel { Module = module, Unlocked = true })
+                    .Select(module => new ModuleProgressItemViewModel { Module = module, Unlocked = module == 1 })
                     .ToList()
             };
             return View("~/Views/Home/Spill/Moduler.cshtml", guestProgress);
@@ -263,7 +263,13 @@ public class HomeController : Controller
 
             if (User.Identity?.IsAuthenticated != true)
             {
-                return null;
+                if (module == 1)
+                {
+                    return null;
+                }
+
+                _logger.LogInformation("Guest tried to access module {Module}; redirecting to login.", module);
+                return RedirectToAction("Login", "Account");
             }
 
             var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
