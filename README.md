@@ -71,6 +71,22 @@ npm run dev
 
 Open the local URL printed by Vite in the terminal. The client sends API requests through the Vite proxy, so keep both the API and React client running.
 
+
+## Login for testing
+
+- **Admin:** `admin` / `Admin123!` (both apps)
+- **Student:** register a new account
+
+## Running the tests
+
+```bash
+cd Subapp1-Tests
+dotnet test
+
+cd ../Subapp2-React/api.Tests
+dotnet test
+```
+
 ## Development
 
 The project is developed collaboratively using Git and GitHub. Each subapplication has its own README with more detailed setup, architecture and functionality information.
