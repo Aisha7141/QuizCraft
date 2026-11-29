@@ -17,6 +17,7 @@ public class ModuleProgressItemViewModel
     public int QuizQuestionCount { get; set; }
     public int Attempts { get; set; }
     public int BestPercentage { get; set; }
+    public int Stars { get; set; }
     public bool Passed { get; set; }
     public bool Unlocked { get; set; }
     public int PointsEarned { get; set; }

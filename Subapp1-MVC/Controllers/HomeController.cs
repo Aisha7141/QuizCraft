@@ -66,10 +66,21 @@ public class HomeController : Controller
         }
     }
 
-// All modules page shows the user's progress, so it needs login
-    [Authorize]
     public async Task<IActionResult> Spill()
     {
+        if (User.Identity?.IsAuthenticated != true)
+        {
+            var guestProgress = new ProgressViewModel
+            {
+                CurrentModule = 1,
+                PassPercentage = 70,
+                Modules = Enumerable.Range(1, 11)
+                    .Select(module => new ModuleProgressItemViewModel { Module = module, Unlocked = true })
+                    .ToList()
+            };
+            return View("~/Views/Home/Spill/Moduler.cshtml", guestProgress);
+        }
+
         var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
         if (string.IsNullOrWhiteSpace(userId))
         {
@@ -252,12 +263,7 @@ public class HomeController : Controller
 
             if (User.Identity?.IsAuthenticated != true)
             {
-                return module == 1
-                    ? null
-                    : RedirectToAction("Login", "Account", new
-                    {
-                        returnUrl = Url.Action(nameof(SpillModul), new { module })
-                    });
+                return null;
             }
 
             var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;

@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';   
 import './HomePage.css';
 
 // The modules on the home page (same names as in Materials and Subapp1)
@@ -53,9 +52,6 @@ const steps = [
 ];
 
 function HomePage() {
-    // Guests have no token.  Same rule as in Subapp1: gusets can only open Module 1.
-    const { isLoggedIn } = useAuth();
-
     return (
         <>
             {/* Hero: the first thing the user sees (same design as Subapp1) */}
@@ -90,7 +86,7 @@ function HomePage() {
                 />
             </section>
 
-            {/* Modules: guests can only open Module 1, the rest needs login */}
+            {/* Modules are available to guests; only signed-in users save progress. */}
             <section className="home-section">
                 <div className="home-section-head">
                     <div>
@@ -104,20 +100,14 @@ function HomePage() {
 
                 <div className="home-module-grid">
                     {modules.map((module) => {
-                        const open = isLoggedIn || module.number === 1;
-
                         return (
                             <article
                                 key={module.number}
-                                className={`home-module-card ${open ? '' : 'home-module-card-locked'}`}
+                                className="home-module-card"
                             >
                                 <div className="home-module-head">
                                     <span className="home-module-badge">
-                                        {open ? (
-                                            module.number
-                                        ) : (
-                                            <span className="material-symbols-outlined" aria-hidden="true">lock</span>
-                                        )}
+                                        {module.number}
                                     </span>
                                     <div>
                                         <h3 className="home-module-title">{module.title}</h3>
@@ -126,9 +116,9 @@ function HomePage() {
                                 </div>
 
                                 <div className="home-module-footer">
-                                    <span className="home-module-games">{open ? '4 games' : 'Log in to unlock'}</span>
-                                    <Link className="home-module-btn" to={open ? `/modules/${module.number}` : '/login'}>
-                                        {open ? 'Open →' : 'Log in'}
+                                    <span className="home-module-games">4 games</span>
+                                    <Link className="home-module-btn" to={`/modules/${module.number}`}>
+                                        Open →
                                     </Link>
                                 </div>
                             </article>

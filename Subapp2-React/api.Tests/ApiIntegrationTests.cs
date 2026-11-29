@@ -188,6 +188,70 @@ public sealed class ApiIntegrationTests
     }
 
     [Fact]
+    public async Task Game_rounds_allow_guests_all_modules_but_enforce_unlocks_for_signed_in_users()
+    {
+        var userName = $"player-{Guid.NewGuid().ToString("N")[..12]}";
+        var email = $"{Guid.NewGuid():N}@example.test";
+        var password = $"Player{Guid.NewGuid():N}a1";
+        var registration = await SendJsonAsync(HttpMethod.Post, "/api/auth/register",
+            new { userName, email, password, confirmPassword = password }, token: null);
+        Assert.Equal(HttpStatusCode.OK, registration.StatusCode);
+        var userToken = await LoginAsync(email, password);
+
+        var playRoutes = new[]
+        {
+            "/api/quizzes/play?module=2",
+            "/api/flashcards/play?module=2",
+            "/api/fillinblanks/play?module=2",
+            "/api/sortmatches/play?module=2",
+        };
+
+        foreach (var route in playRoutes)
+        {
+            using var guestResponse = await SendAsync(HttpMethod.Get, route);
+            Assert.Equal(HttpStatusCode.OK, guestResponse.StatusCode);
+
+            using var userResponse = await SendAsync(HttpMethod.Get, route, userToken);
+            Assert.Equal(HttpStatusCode.Forbidden, userResponse.StatusCode);
+        }
+    }
+
+    [Fact]
+    public async Task Concurrent_first_passing_attempts_award_points_only_once()
+    {
+        var adminToken = await LoginAsync(_factory.AdminUserName, _factory.AdminPassword);
+        using var quizResponse = await SendAsync(HttpMethod.Get, "/api/quizzes?module=1", adminToken);
+        Assert.Equal(HttpStatusCode.OK, quizResponse.StatusCode);
+        using var quizzes = await JsonDocument.ParseAsync(await quizResponse.Content.ReadAsStreamAsync());
+        var question = quizzes.RootElement.EnumerateArray().First();
+        var questionId = question.GetProperty("id").GetInt32();
+        var answer = question.GetProperty("answer").GetString()
+            ?? throw new InvalidOperationException("The seeded quiz did not have an answer.");
+
+        var userName = $"player-{Guid.NewGuid().ToString("N")[..12]}";
+        var email = $"{Guid.NewGuid():N}@example.test";
+        var password = $"Player{Guid.NewGuid():N}a1";
+        var registration = await SendJsonAsync(HttpMethod.Post, "/api/auth/register",
+            new { userName, email, password, confirmPassword = password }, token: null);
+        Assert.Equal(HttpStatusCode.OK, registration.StatusCode);
+        var userToken = await LoginAsync(email, password);
+
+        async Task<int> SubmitPassingAttemptAsync()
+        {
+            using var response = await SendJsonAsync(HttpMethod.Post, "/api/quizzes/submit",
+                new { module = 1, answers = new[] { new { questionId, answer } } }, userToken);
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            using var body = await JsonDocument.ParseAsync(await response.Content.ReadAsStreamAsync());
+            return body.RootElement.GetProperty("pointsAwarded").GetInt32();
+        }
+
+        var pointsAwarded = await Task.WhenAll(
+            Enumerable.Range(0, 8).Select(_ => SubmitPassingAttemptAsync()));
+
+        Assert.Single(pointsAwarded, points => points > 0);
+    }
+
+    [Fact]
     public async Task API_rejects_invalid_material_and_fill_in_blank_data()
     {
         var adminToken = await LoginAsync(_factory.AdminUserName, _factory.AdminPassword);

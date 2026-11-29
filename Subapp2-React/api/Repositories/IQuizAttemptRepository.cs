@@ -6,6 +6,5 @@ public interface IQuizAttemptRepository : IRepository<QuizAttempt>
 {
     // Newest first.
     Task<List<QuizAttempt>> GetByUserAsync(string userId);
-
-    Task<bool> HasPassedAsync(string userId, int module);
+    Task<bool> CreateWithFirstPassCheckAsync(QuizAttempt attempt);
 }

@@ -45,7 +45,7 @@ function ModulePlayPage() {
     || !isValidActivity
     ? 'invalid'
     : !token
-      ? module === 1 ? 'allowed' : 'locked'
+      ? 'allowed'
       : !account
         ? 'loading'
         : account.progressError

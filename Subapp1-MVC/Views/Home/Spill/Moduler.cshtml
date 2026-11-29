@@ -116,6 +116,8 @@
 
         var moduleProgress = Model.Modules[moduleNumber - 1];
         bool isLocked = !moduleProgress.Unlocked;
+        var earnedStars = new string('★', moduleProgress.Stars);
+        var remainingStars = new string('☆', 3 - moduleProgress.Stars);
 
         //The correct icon
         string moduleIcon = isLocked
@@ -151,19 +153,8 @@
                 </a>
             }
 
-            <div class="module-stars" aria-label="@moduleProgress.PointsEarned points earned">
-                @if (moduleProgress.Passed)
-                {
-                    <span>★ ★ ★</span>
-                }
-                else if (moduleProgress.BestPercentage >= 40)
-                {
-                    <span>★ ☆ ☆</span>
-                }
-                else
-                {
-                    <span>☆ ☆ ☆</span>
-                }
+            <div class="module-stars" aria-label="@moduleProgress.Stars of 3 stars earned">
+                <span>@earnedStars@remainingStars</span>
             </div>
         </div>
     </div>

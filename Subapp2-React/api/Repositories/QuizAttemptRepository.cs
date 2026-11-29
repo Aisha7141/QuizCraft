@@ -1,3 +1,4 @@
+using System.Data;
 using Microsoft.EntityFrameworkCore;
 using QuizCraft.Api.Models;
 
@@ -17,9 +18,18 @@ public class QuizAttemptRepository : Repository<QuizAttempt>, IQuizAttemptReposi
         return await Query().Where(attempt => attempt.UserId == userId).ToListAsync();
     }
 
-    public async Task<bool> HasPassedAsync(string userId, int module)
+    public async Task<bool> CreateWithFirstPassCheckAsync(QuizAttempt attempt)
     {
-        return await Set.AnyAsync(attempt =>
-            attempt.UserId == userId && attempt.Module == module && attempt.Passed);
+        await using var transaction = await Db.Database.BeginTransactionAsync(IsolationLevel.Serializable);
+        var firstPass = attempt.Passed && !await Set.AnyAsync(existing =>
+            existing.UserId == attempt.UserId && existing.Module == attempt.Module && existing.Passed);
+        if (!firstPass)
+        {
+            attempt.PointsAwarded = 0;
+        }
+
+        await CreateAsync(attempt);
+        await transaction.CommitAsync();
+        return firstPass;
     }
 }

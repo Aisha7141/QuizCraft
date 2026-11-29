@@ -19,6 +19,44 @@ public class ProgressServiceTests
         Assert.Equal(0, ProgressService.CalculatePoints(0, 0));
     }
 
+    [Theory]
+    [InlineData(39, 0)]
+    [InlineData(40, 1)]
+    [InlineData(69, 1)]
+    [InlineData(70, 2)]
+    [InlineData(89, 2)]
+    [InlineData(90, 3)]
+    [InlineData(100, 3)]
+    public void CalculateStars_UsesScoreThresholds(int percentage, int expectedStars)
+    {
+        Assert.Equal(expectedStars, ProgressService.CalculateStars(percentage));
+    }
+
+    [Fact]
+    public async Task GetProgressAsync_OneStarAtFortyPercentDoesNotUnlockNextModule()
+    {
+        _quizRepository.Setup(repository => repository.CountByModuleAsync())
+            .ReturnsAsync(new Dictionary<int, int> { [1] = 5, [2] = 5 });
+        _attemptRepository.Setup(repository => repository.GetByUserAsync("user-1"))
+            .ReturnsAsync([
+                new QuizAttempt
+                {
+                    UserId = "user-1",
+                    Module = 1,
+                    Score = 2,
+                    Total = 5,
+                    Percentage = 40,
+                    Passed = false,
+                },
+            ]);
+
+        var progress = await CreateService().GetProgressAsync("user-1");
+
+        Assert.Equal(1, progress.Modules[0].Stars);
+        Assert.False(progress.Modules[0].Passed);
+        Assert.False(progress.Modules[1].Unlocked);
+    }
+
     [Fact]
     public void CalculateUnlockedModules_OpensFirstAndSkipsModulesWithoutQuestions()
     {
@@ -51,8 +89,8 @@ public class ProgressServiceTests
             .ReturnsAsync(new Dictionary<int, int> { [1] = 5 });
         _attemptRepository.Setup(repository => repository.GetByUserAsync("user-1"))
             .ReturnsAsync([]);
-        _attemptRepository.Setup(repository => repository.HasPassedAsync("user-1", 1))
-            .ReturnsAsync(false);
+        _attemptRepository.Setup(repository => repository.CreateWithFirstPassCheckAsync(It.IsAny<QuizAttempt>()))
+            .ReturnsAsync(true);
         var service = CreateService();
 
         var result = await service.SubmitQuizAsync(
@@ -66,7 +104,7 @@ public class ProgressServiceTests
         Assert.True(result.FirstPass);
         Assert.True(result.NextModuleUnlocked);
         Assert.Equal(40, result.PointsAwarded);
-        _attemptRepository.Verify(repository => repository.CreateAsync(
+        _attemptRepository.Verify(repository => repository.CreateWithFirstPassCheckAsync(
             It.Is<QuizAttempt>(attempt =>
                 attempt.UserId == "user-1" &&
                 attempt.Score == 4 &&
@@ -82,8 +120,8 @@ public class ProgressServiceTests
             .ReturnsAsync(new Dictionary<int, int>());
         _attemptRepository.Setup(repository => repository.GetByUserAsync("user-1"))
             .ReturnsAsync([]);
-        _attemptRepository.Setup(repository => repository.HasPassedAsync("user-1", 1))
-            .ReturnsAsync(true);
+        _attemptRepository.Setup(repository => repository.CreateWithFirstPassCheckAsync(It.IsAny<QuizAttempt>()))
+            .ReturnsAsync(false);
 
         var result = await CreateService().SubmitQuizAsync(
             "user-1", 1, [1], new Dictionary<int, string?> { [1] = "A" });
@@ -105,7 +143,9 @@ public class ProgressServiceTests
         Assert.True(result.Passed);
         Assert.False(result.IsSaved);
         Assert.Equal(0, result.PointsAwarded);
-        _attemptRepository.Verify(repository => repository.CreateAsync(It.IsAny<QuizAttempt>()), Times.Never);
+        _attemptRepository.Verify(
+            repository => repository.CreateWithFirstPassCheckAsync(It.IsAny<QuizAttempt>()),
+            Times.Never);
     }
 
     [Theory]
@@ -121,8 +161,8 @@ public class ProgressServiceTests
             .ReturnsAsync(new Dictionary<int, int>());
         _attemptRepository.Setup(repository => repository.GetByUserAsync("user-1"))
             .ReturnsAsync([]);
-        _attemptRepository.Setup(repository => repository.HasPassedAsync("user-1", 1))
-            .ReturnsAsync(false);
+        _attemptRepository.Setup(repository => repository.CreateWithFirstPassCheckAsync(It.IsAny<QuizAttempt>()))
+            .ReturnsAsync((QuizAttempt attempt) => attempt.Passed);
         var answers = Enumerable.Range(1, correctCount)
             .ToDictionary(id => id, id => (string?)$"Answer {id}");
 

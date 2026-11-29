@@ -1,6 +1,5 @@
 ﻿@{
     ViewData["Title"] = "Home";
-    bool isLoggedIn = User.Identity?.IsAuthenticated == true;
 }
 
 @* Hero: the first section the user sees on the home page*@
@@ -63,19 +62,12 @@
             </div>
         </div>
 
-        @* Module 2 card: guests must log in to open it *@
+        @* Module 2 card *@
         <div class="col-md-6 col-lg-4">
-            <div class="module-card @(isLoggedIn ? "" : "module-card-locked")">
+            <div class="module-card">
                 <div class="module-head">
                     <span class="module-badge">
-                        @if (isLoggedIn)
-                        {
-                            <text>2</text>
-                        }
-                        else
-                        {
-                            <span class="material-symbols-outlined" aria-hidden="true">lock</span>
-                        }
+                        2
                     </span>
                     <div>
                         <h3 class="module-title">Model-View-Controller</h3>
@@ -83,34 +75,19 @@
                     </div>
                 </div>
                 <div class="module-footer">
-                    @if (isLoggedIn)
-                    {
-                        <span class="module-games">4 games</span>
-                        <a class="btn module-btn" asp-controller="Home" asp-action="SpillModul" asp-route-module="2">Open &rarr;</a>
-                    }
-                    else
-                    {
-                        <span class="module-games">Log in to unlock</span>
-                        <a class="btn module-btn" asp-controller="Account" asp-action="Login" asp-route-returnUrl="/">Log in</a>
-                    }
+                    <span class="module-games">4 games</span>
+                    <a class="btn module-btn" asp-controller="Home" asp-action="SpillModul" asp-route-module="2">Open &rarr;</a>
                 </div>
             </div>
         </div>
         
     
-        @* Module 3 card: guests must log in to open it *@
+        @* Module 3 card *@
         <div class="col-md-6 col-lg-4">
-            <div class="module-card @(isLoggedIn ? "" : "module-card-locked")">
+            <div class="module-card">
                 <div class="module-head">
                     <span class="module-badge">
-                        @if (isLoggedIn)
-                        {
-                            <text>3</text>
-                        }
-                        else
-                        {
-                            <span class="material-symbols-outlined" aria-hidden="true">lock</span>
-                        }
+                        3
                     </span>
                     <div>
                         <h3 class="module-title">MVC continued</h3>
@@ -118,16 +95,8 @@
                     </div>
                 </div>
                 <div class="module-footer">
-                    @if (isLoggedIn)
-                    {
-                        <span class="module-games">4 games</span>
-                        <a class="btn module-btn" asp-controller="Home" asp-action="SpillModul" asp-route-module="3">Open &rarr;</a>
-                    }
-                    else
-                    {
-                        <span class="module-games">Log in to unlock</span>
-                        <a class="btn module-btn" asp-controller="Account" asp-action="Login" asp-route-returnUrl="/">Log in</a>
-                    }
+                    <span class="module-games">4 games</span>
+                    <a class="btn module-btn" asp-controller="Home" asp-action="SpillModul" asp-route-module="3">Open &rarr;</a>
                 </div>
             </div>
         </div>

@@ -14,10 +14,10 @@ const moduleIcons = [
 ];
 
 
-// Guests can try the first module without an account.
+// Guests can try every module without an account; progress is only saved for signed-in users.
 const guestModules = Array.from({ length: 11 }, (_, index) => ({
   number: index + 1,
-  unlocked: index === 0,
+  unlocked: true,
   stars: 0
 }));
 

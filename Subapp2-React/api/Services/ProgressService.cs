@@ -88,12 +88,9 @@ public class ProgressService : IProgressService
                 Saved: false, PointsAwarded: 0, FirstPass: false, NextModuleUnlocked: false, items);
         }
 
-        // Points only for the first passing attempt of this module.
-        var passedBefore = await _attempts.HasPassedAsync(userId, module);
-        var firstPass = passed && !passedBefore;
-        var points = firstPass ? CalculatePoints(score, total) : 0;
-
-        await _attempts.CreateAsync(new QuizAttempt
+        // The repository checks and records the first pass in one transaction.
+        var pointsForFirstPass = passed ? CalculatePoints(score, total) : 0;
+        var attempt = new QuizAttempt
         {
             UserId = userId,
             Module = module,
@@ -101,9 +98,11 @@ public class ProgressService : IProgressService
             Total = total,
             Percentage = percentage,
             Passed = passed,
-            PointsAwarded = points,
+            PointsAwarded = pointsForFirstPass,
             CompletedAt = DateTime.UtcNow
-        });
+        };
+        var firstPass = await _attempts.CreateWithFirstPassCheckAsync(attempt);
+        var points = firstPass ? pointsForFirstPass : 0;
 
         var nextModuleUnlocked = firstPass && module < GameRules.MaxModule;
 

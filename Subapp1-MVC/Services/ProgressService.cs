@@ -87,13 +87,8 @@ public class ProgressService : IProgressService
             return result;
         }
 
-        var passedBefore = await _attempts.HasPassedAsync(userId, module);
-        result.FirstPass = result.Passed && !passedBefore;
-        result.PointsAwarded = result.FirstPass ? CalculatePoints(result.Score, result.Total) : 0;
-        result.IsSaved = true;
-        result.NextModuleUnlocked = result.FirstPass && module < MaxModule;
-
-        await _attempts.CreateAsync(new QuizAttempt
+        var pointsForFirstPass = result.Passed ? CalculatePoints(result.Score, result.Total) : 0;
+        var attempt = new QuizAttempt
         {
             UserId = userId,
             Module = module,
@@ -101,8 +96,12 @@ public class ProgressService : IProgressService
             Total = result.Total,
             Percentage = result.Percentage,
             Passed = result.Passed,
-            PointsAwarded = result.PointsAwarded,
-        });
+            PointsAwarded = pointsForFirstPass,
+        };
+        result.FirstPass = await _attempts.CreateWithFirstPassCheckAsync(attempt);
+        result.PointsAwarded = result.FirstPass ? pointsForFirstPass : 0;
+        result.IsSaved = true;
+        result.NextModuleUnlocked = result.FirstPass && module < MaxModule;
 
         _logger.LogInformation(
             "User {UserId} completed module {Module} quiz: {Score}/{Total} ({Percentage}%), passed={Passed}, points={Points}.",
@@ -118,12 +117,14 @@ public class ProgressService : IProgressService
         var modules = Enumerable.Range(MinModule, MaxModule).Select(module =>
         {
             var moduleAttempts = attempts.Where(attempt => attempt.Module == module).ToList();
+            var bestPercentage = moduleAttempts.Count == 0 ? 0 : moduleAttempts.Max(attempt => attempt.Percentage);
             return new ModuleProgressItemViewModel
             {
                 Module = module,
                 QuizQuestionCount = questionCounts.GetValueOrDefault(module),
                 Attempts = moduleAttempts.Count,
-                BestPercentage = moduleAttempts.Count == 0 ? 0 : moduleAttempts.Max(attempt => attempt.Percentage),
+                BestPercentage = bestPercentage,
+                Stars = CalculateStars(bestPercentage),
                 Passed = moduleAttempts.Any(attempt => attempt.Passed),
                 Unlocked = unlocked.Contains(module),
                 PointsEarned = moduleAttempts.Sum(attempt => attempt.PointsAwarded),
@@ -188,6 +189,14 @@ public class ProgressService : IProgressService
     {
         var points = score * PointsPerCorrectAnswer;
         return total > 0 && score == total ? points + PerfectScoreBonus : points;
+    }
+
+    public static int CalculateStars(int percentage)
+    {
+        if (percentage >= 90) return 3;
+        if (percentage >= 70) return 2;
+        if (percentage >= 40) return 1;
+        return 0;
     }
 
     private const int MinModule = 1;

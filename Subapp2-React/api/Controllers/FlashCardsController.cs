@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using QuizCraft.Api.DTOs;
+using QuizCraft.Api.Infrastructure;
 using QuizCraft.Api.Models;
 using QuizCraft.Api.Repositories;
 using QuizCraft.Api.Services;
@@ -15,12 +16,18 @@ public class FlashCardsController : ControllerBase
 {
     private readonly IFlashCardRepository _repository;
     private readonly IGameRoundService _gameRounds;
+    private readonly IProgressService _progressService;
     private readonly ILogger<FlashCardsController> _logger;
 
-    public FlashCardsController(IFlashCardRepository repository, IGameRoundService gameRounds, ILogger<FlashCardsController> logger)
+    public FlashCardsController(
+        IFlashCardRepository repository,
+        IGameRoundService gameRounds,
+        IProgressService progressService,
+        ILogger<FlashCardsController> logger)
     {
         _repository = repository;
         _gameRounds = gameRounds;
+        _progressService = progressService;
         _logger = logger;
     }
 
@@ -39,6 +46,12 @@ public class FlashCardsController : ControllerBase
     [HttpGet("play")]
     public async Task<ActionResult<List<FlashCardDto>>> Play([FromQuery, Required, Range(GameRules.MinModule, GameRules.MaxModule)] int module)
     {
+        var userId = User.GetUserId();
+        if (userId != null)
+        {
+            await _progressService.EnsureModuleUnlockedAsync(userId, module);
+        }
+
         return Ok(await _gameRounds.GetFlashCardRoundAsync(module));
     }
 
