@@ -4,6 +4,8 @@ QuizCraft is a gamified learning platform developed as part of the ITPE3200 cour
 
 The platform helps students learn course material through interactive activities, quizzes, flashcards and progress tracking. Students can earn points, complete learning activities and unlock modules as they progress.
 
+> **Group project** in ITPE3200 Web Applications at OsloMet, autumn 2026.
+
 ## Project structure
 
 The project contains two web applications:
@@ -92,3 +94,37 @@ dotnet test
 The project is developed collaboratively using Git and GitHub. Each subapplication has its own README with more detailed setup, architecture and functionality information.
 
 AI tools were used during development for explanations, suggestions and assistance. The group reviewed and adapted AI-generated suggestions.
+
+## My contributions
+
+I worked across the full stack: backend, frontend, testing, configuration and documentation.
+
+### Backend (C#, ASP.NET Core, EF Core)
+- Built the **Materials feature** in the MVC app: controller, repository and view models with full CRUD
+- Wrote the **search and filtering** logic as a single EF Core query (module, type and text)
+- Implemented **server-side access rules** for guests in the controllers
+- Used the **repository pattern** with dependency injection, so the logic could be tested without a database
+
+### Frontend (React, Razor, CSS)
+- Set up the **React app** with React Router and the routing structure
+- Built the **responsive layout**: a sidebar that turns into a drawer on mobile, a top bar and a home page
+- Built the **Razor views** for listing, creating, editing and deleting materials
+- Designed the **home pages** in both apps
+
+### Authentication
+- Implemented **client-side authentication** in React: `AuthContext`, `AuthProvider` (JWT stored with an expiry check and role handling), an auth service and a validated login page
+
+### Testing
+- Wrote **12 unit tests** for the Materials controller (xUnit + Moq)
+- Tested both apps from a clean setup and documented CRUD flows with the browser's Network tab
+
+### Configuration
+- Found and fixed a **startup crash on new machines** by adding development configuration for the JWT key and the seeded admin account
+
+### Documentation and design
+- Wrote the sections on **database design, CRUD traceability, security and testing**
+- Designed the **ER diagram** and the **UML activity diagram**
+
+## Team
+
+Built as a group of 5 students. See the contributors list for everyone involved.
